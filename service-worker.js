@@ -1,4 +1,4 @@
-const CACHE='turnos4x4-5.11.7-vacaciones-sin-leyenda-prueba21';
+const CACHE='turnos4x4-5.11.7-vacaciones-distintivos-inferiores-prueba22';
 const ASSETS=[
   './',
   './index.html',

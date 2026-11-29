@@ -18128,6 +18128,68 @@ body.light #thirdVacationModal .third-vac-actions > #thirdVacClear {
 #thirdVacationModal .coverage-editor-status{padding:8px 10px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);color:var(--text);font-weight:800;font-size:11px;line-height:1.45;}
 @media(max-width:360px){#thirdVacationModal .coverage-person-chip{font-size:9px;}#thirdVacationModal .coverage-legend{gap:6px;}#thirdVacationModal .third-vac-item-actions{gap:5px;}}
 </style>
+<style id="vacation-badges-bottom-v5117-p22">
+/* V5.11.7 Prueba 22: distintivos de vacaciones en el borde inferior.
+   M/N/F, fecha, colores, feriados y datos sin cambios. */
+.day .third-vac-tags,
+.day.holiday .third-vac-tags,
+.day.license-day .third-vac-tags{
+  top:auto!important;
+  bottom:4px;
+  left:3px;
+  right:auto;
+  max-width:calc(100% - 7px);
+  width:max-content;
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  flex-wrap:nowrap;
+  gap:1px;
+  overflow:hidden;
+}
+.day.vacation-day .third-vac-tags,
+.day.vacation-day.holiday .third-vac-tags,
+.day.vacation-day.license-day .third-vac-tags{
+  /* V queda siempre abajo a la derecha, con espacio reservado para T1-T5. */
+  max-width:calc(100% - 29px);
+}
+.day .vacation-badge,
+.day.today .vacation-badge{
+  top:auto;
+  bottom:4px;
+  right:4px;
+}
+.day .third-vac-tag{
+  flex:0 0 auto;
+  min-width:13px;
+  min-height:12px;
+  padding:0 2px;
+}
+.day .third-vac-cover-mark{
+  flex:0 0 auto;
+  min-width:11px;
+  height:12px;
+  font-size:8px;
+  padding:0 1px;
+}
+/* Eventos de Agenda: en días con vacaciones, subir el indicador para
+   no superponerlo con la franja inferior de vacaciones. */
+.day:is(.vacation-day,.third-vac-day) .event-dots{
+  bottom:22px;
+  left:3px;
+  z-index:3;
+}
+/* Solo los días con vacaciones propias y de terceros simultáneamente
+   requieren distintivos más pequeños en pantallas muy estrechas. */
+@media(max-width:380px){
+  .day.vacation-day .third-vac-tags{max-width:calc(100% - 26px);left:2px;gap:0}
+  .day.vacation-day .third-vac-tag{min-width:12px;font-size:6.5px;padding:0 1px}
+  .day.vacation-day .third-vac-cover-mark{min-width:8px;font-size:7px;padding:0 1px}
+  .day.vacation-day .vacation-badge{right:3px;bottom:3px;width:19px;height:17px}
+  .day:is(.vacation-day,.third-vac-day) .event-dots{bottom:20px}
+}
+</style>
 </head>
 <body class="notranslate">
 <!-- V5.11.6 Prueba 2 · Recordatorio mensual de soporte: sin modificar registros de usuario. -->
@@ -19709,8 +19771,8 @@ body.light #thirdVacationModal .third-vac-actions > #thirdVacClear {
 'use strict';
 
 const CURRENT_VERSION='5.11.7';
-const CURRENT_BUILD='5.11.7-vacaciones-sin-leyenda-prueba21'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=21; // Secuencia creciente de compilaciones dentro de 5.11.7.
+const CURRENT_BUILD='5.11.7-vacaciones-distintivos-inferiores-prueba22'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=22; // Secuencia creciente de compilaciones dentro de 5.11.7.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
