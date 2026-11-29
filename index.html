@@ -17455,6 +17455,53 @@ body.light #telegramNewsOverlay .telegram-news-pill{color:#126aa7;background:#e3
 #telegramNewsOverlay .telegram-news-secondary:focus-visible,
 #telegramNewsOverlay .telegram-news-primary:focus-visible{outline:3px solid #56d5fb;outline-offset:3px;}
 </style>
+
+<style id="v5117-iphone-agenda-viewport">
+/* V5.11.7 PRUEBA 1 · iPhone (Safari/PWA): Agenda sin autozoom de foco.
+   WebKit amplía la página al enfocar campos con letras menores a 16px.
+   No restringimos el zoom manual ni los ajustes de accesibilidad. */
+@supports (-webkit-touch-callout: none) {
+  #agendaSheet .agenda-form input:not([type="time"]),
+  #agendaSheet .agenda-form textarea,
+  #agendaSheet .agenda-form select,
+  #agendaSheet .agenda-search-shell input,
+  #agendaSheet .agenda-search-shell select {
+    font-size:16px !important;
+    min-width:0;
+  }
+  #agendaSheet .sheet {
+    max-width:100%;
+    min-width:0;
+    overflow-x:hidden;
+    -webkit-overflow-scrolling:touch;
+  }
+  #agendaSheet .form-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+  #agendaSheet .form-field,
+  #agendaSheet .agenda-panel,
+  #agendaSheet .agenda-search-shell {min-width:0;}
+}
+/* Safari permite rotación aunque el manifest solicite portrait-primary.
+   Al rotar, Agenda conserva su scroll y no se desborda horizontalmente. */
+@media (orientation:landscape) and (max-height:540px) {
+  #agendaSheet.sheet-backdrop {
+    padding-top:calc(env(safe-area-inset-top) + 1px);
+    padding-left:env(safe-area-inset-left);
+    padding-right:env(safe-area-inset-right);
+  }
+  #agendaSheet .sheet {
+    width:100%;
+    min-width:0;
+    height:calc(100dvh - env(safe-area-inset-top) - 1px);
+    max-height:calc(100dvh - env(safe-area-inset-top) - 1px);
+    padding-bottom:calc(112px + env(safe-area-inset-bottom));
+    overflow-y:auto;
+    overflow-x:hidden;
+  }
+  #agendaSheet .agenda-fixed-actions {
+    bottom:max(4px,env(safe-area-inset-bottom));
+  }
+}
+</style>
 </head>
 <body class="notranslate">
 <!-- V5.11.6 Prueba 2 · Recordatorio mensual de soporte: sin modificar registros de usuario. -->
@@ -18867,9 +18914,9 @@ body.light #telegramNewsOverlay .telegram-news-pill{color:#126aa7;background:#e3
 (() => {
 'use strict';
 
-const CURRENT_VERSION='5.11.6';
-const CURRENT_BUILD='5.11.6-qr-siempre-visible-prueba3'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=3; // Secuencia creciente de compilaciones dentro de 5.11.6.
+const CURRENT_VERSION='5.11.7';
+const CURRENT_BUILD='5.11.7-ios-agenda-responsive-prueba1'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=1; // Secuencia creciente de compilaciones dentro de 5.11.7.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -22969,7 +23016,14 @@ function openAgenda(d){
  agendaSheet.querySelector('.sheet')?.scrollTo({top:0,behavior:'instant'});
  if(!appHistoryApplying)rememberAppView('agenda');
 }
-function closeAgenda(){agendaSheet.classList.remove('open');document.body.style.overflow=''}
+function closeAgenda(){
+ // iOS: soltar el foco antes de ocultar Agenda evita conservar el teclado y
+ // dimensiones del viewport visual luego de cerrar el panel.
+ const focused=document.activeElement;
+ if(focused&&agendaSheet.contains(focused)&&focused.matches?.('input,select,textarea'))focused.blur();
+ agendaSheet.classList.remove('open');
+ document.body.style.overflow='';
+}
 
 const APP_NAV_STATE_KEY='turno4x4View';
 let appHistoryApplying=false;
@@ -26307,5 +26361,20 @@ body.light .agenda-time-actions #agendaTimeClear { color:#9c4338; }
 }
 </style>
 
+
+<script id="v5117-iphone-agenda-rotation">
+(() => {
+  const isIPhone=/iPhone|iPod/.test(navigator.userAgent);
+  if(!isIPhone)return;
+  const sheet=document.getElementById('agendaSheet');
+  if(!sheet)return;
+  const releaseKeyboardOnRotate=()=>{
+    if(!sheet.classList.contains('open'))return;
+    const el=document.activeElement;
+    if(el && sheet.contains(el) && el.matches?.('input,select,textarea'))el.blur();
+  };
+  window.addEventListener('orientationchange',releaseKeyboardOnRotate,{passive:true});
+})();
+</script>
 </body>
 </html>

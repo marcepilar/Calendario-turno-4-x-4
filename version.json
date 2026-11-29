@@ -1,6 +1,6 @@
 {
-  "version": "5.11.6",
-  "build": "5.11.6-qr-siempre-visible-prueba3",
+  "version": "5.11.7",
+  "build": "5.11.7-ios-agenda-responsive-prueba1",
   "updateCheck": "version-and-build",
-  "buildNumber": 3
+  "buildNumber": 1
 }

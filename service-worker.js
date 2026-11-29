@@ -1,4 +1,4 @@
-const CACHE='turnos4x4-5.11.6-qr-siempre-visible-prueba3';
+const CACHE='turnos4x4-5.11.7-agenda-iphone-prueba1';
 const ASSETS=[
   './',
   './index.html',
