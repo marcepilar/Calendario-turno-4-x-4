@@ -18133,18 +18133,18 @@ body.light #thirdVacationModal .third-vac-actions > #thirdVacClear {
 <div id="thirdVacUpgradeOverlay" hidden aria-hidden="true" data-no-i18n>
  <section class="third-vac-upgrade-panel" role="dialog" aria-modal="true" aria-labelledby="thirdVacUpgradeTitle" aria-describedby="thirdVacUpgradeDesc" tabindex="-1">
   <button id="thirdVacUpgradeX" class="third-vac-upgrade-close" type="button" aria-label="Cerrar">×</button>
-  <div class="third-vac-upgrade-art" aria-hidden="true">✨</div>
-  <span id="thirdVacUpgradePill" class="third-vac-upgrade-pill">NUEVA MEJORA</span>
-  <h2 id="thirdVacUpgradeTitle" class="third-vac-upgrade-title">Vacaciones de terceros mejoró</h2>
-  <p id="thirdVacUpgradeDesc" class="third-vac-upgrade-desc">Ahora vas a ver coberturas más claras y un resumen más práctico para seguir cada período.</p>
-  <ul class="third-vac-upgrade-points" aria-label="Mejoras incluidas">
-    <li><span aria-hidden="true">✓</span><b id="thirdVacUpgradePoint1">Marcas de cobertura más limpias en el calendario.</b></li>
-    <li><span aria-hidden="true">📋</span><b id="thirdVacUpgradePoint2">Resumen visual de jornadas asignadas, pendientes y francos.</b></li>
-    <li><span aria-hidden="true">👥</span><b id="thirdVacUpgradePoint3">Coberturas internas y tercerizadas mejor diferenciadas.</b></li>
+  <div class="third-vac-upgrade-art" aria-hidden="true">👥</div>
+  <span id="thirdVacUpgradePill" class="third-vac-upgrade-pill">NUEVA FUNCIÓN</span>
+  <h2 id="thirdVacUpgradeTitle" class="third-vac-upgrade-title">¡Agregamos Vacaciones de terceros!</h2>
+  <p id="thirdVacUpgradeDesc" class="third-vac-upgrade-desc">Registrá las vacaciones de compañeros de otros turnos sin modificar tu calendario.</p>
+  <ul class="third-vac-upgrade-points" aria-label="Qué podés hacer">
+    <li><span aria-hidden="true">📅</span><b id="thirdVacUpgradePoint1">Elegí el turno T1 a T5, las fechas y un nombre opcional.</b></li>
+    <li><span aria-hidden="true">🎨</span><b id="thirdVacUpgradePoint2">Identificá cada turno con un color en el calendario.</b></li>
+    <li><span aria-hidden="true">🤝</span><b id="thirdVacUpgradePoint3">Anotá quién cubre: personal interno o una empresa tercerizada.</b></li>
   </ul>
-  <button id="thirdVacUpgradeGo" class="third-vac-upgrade-primary" type="button">Ver mejora en Ayuda</button>
+  <button id="thirdVacUpgradeGo" class="third-vac-upgrade-primary" type="button">Ver cómo funciona en Ayuda</button>
   <button id="thirdVacUpgradeDone" class="third-vac-upgrade-secondary" type="button">Entendido</button>
-  <p id="thirdVacUpgradeFoot" class="third-vac-upgrade-foot">Este aviso se muestra una sola vez en este dispositivo.</p>
+  <p id="thirdVacUpgradeFoot" class="third-vac-upgrade-foot">Este aviso aparecerá solo una vez en este navegador.</p>
  </section>
 </div>
 
@@ -19708,8 +19708,8 @@ body.light #thirdVacationModal .third-vac-actions > #thirdVacClear {
 'use strict';
 
 const CURRENT_VERSION='5.11.7';
-const CURRENT_BUILD='5.11.7-aviso-mejora-prueba17'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=17; // Secuencia creciente de compilaciones dentro de 5.11.7.
+const CURRENT_BUILD='5.11.7-nueva-funcion-aviso-prueba18'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=18; // Secuencia creciente de compilaciones dentro de 5.11.7.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -27590,26 +27590,20 @@ body.light .agenda-time-actions #agendaTimeClear { color:#9c4338; }
 })();
 </script>
 
-<script id="third-vac-improvement-once-v5117-p17">
+<script id="third-vac-new-feature-once-v5117-p18">
 (()=>{
  'use strict';
- const SEEN_KEY='turno4x4.thirdVacImprovementSeen.v1';
+ const SEEN_KEY='turno4x4.thirdVacFeatureAnnouncementSeen.v1';
  const LANGUAGE_KEY='turno4x4.language.v1';
  const el=document.getElementById('thirdVacUpgradeOverlay');
  if(!el)return;
- const labels={
-  es:{pill:'NUEVA MEJORA',title:'Vacaciones de terceros mejoró',desc:'Ahora vas a ver coberturas más claras y un resumen más práctico para seguir cada período.',p1:'Marcas de cobertura más limpias en el calendario.',p2:'Resumen visual de jornadas asignadas, pendientes y francos.',p3:'Coberturas internas y tercerizadas mejor diferenciadas.',primary:'Ver mejora en Ayuda',secondary:'Entendido',foot:'Este aviso se muestra una sola vez en este dispositivo.',close:'Cerrar'},
-  en:{pill:'NEW IMPROVEMENT',title:'Coworkers’ vacations has improved',desc:'You will now see clearer coverage and a more practical summary to track each period.',p1:'Cleaner coverage markers in the calendar.',p2:'Visual summary of assigned workdays, pending workdays and days off.',p3:'Internal and outsourced coverage more clearly differentiated.',primary:'See improvement in Help',secondary:'Got it',foot:'This notice is shown only once on this device.',close:'Close'},
-  pt:{pill:'NOVA MELHORIA',title:'Férias de colegas melhorou',desc:'Agora você verá coberturas mais claras e um resumo mais prático para acompanhar cada período.',p1:'Marcas de cobertura mais limpas no calendário.',p2:'Resumo visual de jornadas atribuídas, pendentes e folgas.',p3:'Coberturas internas e terceirizadas melhor diferenciadas.',primary:'Ver melhoria na Ajuda',secondary:'Entendi',foot:'Este aviso é exibido apenas uma vez neste dispositivo.',close:'Fechar'},
-  fr:{pill:'NOUVELLE AMÉLIORATION',title:'Les vacances des collègues ont été améliorées',desc:'Vous verrez désormais des remplacements plus clairs et un résumé plus pratique pour suivre chaque période.',p1:'Repères de remplacement plus propres dans le calendrier.',p2:'Résumé visuel des journées attribuées, en attente et des repos.',p3:'Remplacements internes et externalisés mieux différenciés.',primary:'Voir l’amélioration dans Aide',secondary:'Compris',foot:'Cet avis ne s’affiche qu’une seule fois sur cet appareil.',close:'Fermer'},
-  de:{pill:'NEUE VERBESSERUNG',title:'Kollegenurlaub wurde verbessert',desc:'Du siehst jetzt klarere Abdeckungen und eine praktischere Zusammenfassung für jeden Zeitraum.',p1:'Sauberere Abdeckungsmarkierungen im Kalender.',p2:'Visuelle Zusammenfassung von zugewiesenen, offenen und freien Tagen.',p3:'Interne und externe Abdeckungen besser unterschieden.',primary:'Verbesserung in Hilfe ansehen',secondary:'Verstanden',foot:'Dieser Hinweis wird auf diesem Gerät nur einmal angezeigt.',close:'Schließen'},
-  it:{pill:'NUOVO MIGLIORAMENTO',title:'Le ferie dei colleghi sono migliorate',desc:'Ora vedrai coperture più chiare e un riepilogo più pratico per seguire ogni periodo.',p1:'Indicatori di copertura più puliti nel calendario.',p2:'Riepilogo visivo di giornate assegnate, pendenti e riposi.',p3:'Coperture interne ed esternalizzate meglio differenziate.',primary:'Vedi miglioramento in Aiuto',secondary:'Ho capito',foot:'Questo avviso viene mostrato una sola volta su questo dispositivo.',close:'Chiudi'}
- };
+ const labels={"es":{"pill":"NUEVA FUNCIÓN","title":"¡Agregamos Vacaciones de terceros!","desc":"Registrá las vacaciones de compañeros de otros turnos sin modificar tu calendario.","p1":"Elegí el turno T1 a T5, las fechas y un nombre opcional.","p2":"Identificá cada turno con un color en el calendario.","p3":"Anotá quién cubre: personal interno o una empresa tercerizada.","primary":"Ver cómo funciona en Ayuda","secondary":"Entendido","foot":"Este aviso aparecerá solo una vez en este navegador.","close":"Cerrar","items":"Qué podés hacer"},"en":{"pill":"NEW FEATURE","title":"Introducing Coworkers’ Vacations!","desc":"Record other shift workers’ vacations without changing your own calendar.","p1":"Choose a T1–T5 shift, dates and an optional name.","p2":"Use a different calendar color to identify each shift.","p3":"Record who covers: a coworker or an outside contractor.","primary":"See how it works in Help","secondary":"Got it","foot":"This notice will appear only once in this browser.","close":"Close","items":"What you can do"},"pt":{"pill":"NOVA FUNÇÃO","title":"Chegaram as Férias de colegas!","desc":"Registre as férias de colegas de outros turnos sem alterar seu calendário.","p1":"Escolha o turno T1 a T5, as datas e um nome opcional.","p2":"Identifique cada turno com uma cor no calendário.","p3":"Registre quem fará a cobertura: colega ou empresa terceirizada.","primary":"Veja como funciona na Ajuda","secondary":"Entendi","foot":"Este aviso aparecerá apenas uma vez neste navegador.","close":"Fechar","items":"O que você pode fazer"},"fr":{"pill":"NOUVELLE FONCTION","title":"Nouveau : Vacances des collègues !","desc":"Enregistrez les congés des collègues des autres équipes sans modifier votre calendrier.","p1":"Choisissez une équipe T1 à T5, les dates et un nom facultatif.","p2":"Identifiez chaque équipe avec une couleur dans le calendrier.","p3":"Indiquez le remplaçant : collègue ou entreprise externe.","primary":"Voir le fonctionnement dans Aide","secondary":"Compris","foot":"Cet avis ne s’affichera qu’une fois dans ce navigateur.","close":"Fermer","items":"Fonctionnalités"},"de":{"pill":"NEUE FUNKTION","title":"Neu: Urlaub von Kollegen!","desc":"Trage den Urlaub von Kollegen anderer Schichten ein, ohne deinen Kalender zu ändern.","p1":"Wähle Schicht T1 bis T5, Datum und optional einen Namen.","p2":"Kennzeichne jede Schicht mit einer eigenen Farbe im Kalender.","p3":"Halte die Vertretung fest: intern oder durch eine Fremdfirma.","primary":"Anleitung in Hilfe ansehen","secondary":"Verstanden","foot":"Dieser Hinweis erscheint in diesem Browser nur einmal.","close":"Schließen","items":"Das ist möglich"},"it":{"pill":"NUOVA FUNZIONE","title":"Arrivano le Ferie dei colleghi!","desc":"Registra le ferie dei colleghi di altri turni senza modificare il tuo calendario.","p1":"Scegli il turno da T1 a T5, le date e un nome facoltativo.","p2":"Distingui ogni turno con un colore nel calendario.","p3":"Indica chi copre: un collega o una ditta esterna.","primary":"Scopri come funziona in Aiuto","secondary":"Ho capito","foot":"Questo avviso apparirà una sola volta in questo browser.","close":"Chiudi","items":"Cosa puoi fare"}};
  let lang='es';
  try{lang=localStorage.getItem(LANGUAGE_KEY)||'es';}catch(_){ }
  const L=labels[lang]||labels.es;
  [['thirdVacUpgradePill',L.pill],['thirdVacUpgradeTitle',L.title],['thirdVacUpgradeDesc',L.desc],['thirdVacUpgradePoint1',L.p1],['thirdVacUpgradePoint2',L.p2],['thirdVacUpgradePoint3',L.p3],['thirdVacUpgradeGo',L.primary],['thirdVacUpgradeDone',L.secondary],['thirdVacUpgradeFoot',L.foot]].forEach(([id,val])=>{const n=document.getElementById(id);if(n)n.textContent=val;});
  const x=document.getElementById('thirdVacUpgradeX'); if(x)x.setAttribute('aria-label',L.close);
+ const list=el.querySelector('.third-vac-upgrade-points');if(list)list.setAttribute('aria-label',L.items);
  const dialog=el.querySelector('[role="dialog"]');
  const closeBtn=document.getElementById('thirdVacUpgradeX');
  const primaryBtn=document.getElementById('thirdVacUpgradeGo');

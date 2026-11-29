@@ -1,6 +1,6 @@
 {
   "version": "5.11.7",
-  "build": "5.11.7-aviso-mejora-prueba17",
+  "build": "5.11.7-nueva-funcion-aviso-prueba18",
   "updateCheck": "version-and-build",
-  "buildNumber": 17
+  "buildNumber": 18
 }
