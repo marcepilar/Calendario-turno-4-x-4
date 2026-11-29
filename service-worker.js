@@ -1,4 +1,4 @@
-const CACHE='turnos4x4-5.11.7-nueva-funcion-aviso-prueba18';
+const CACHE='turnos4x4-5.11.7-cartel-compacto-prueba19';
 const ASSETS=[
   './',
   './index.html',

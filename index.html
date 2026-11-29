@@ -17449,27 +17449,28 @@ body.light #telegramNewsOverlay .telegram-news-pill{color:#126aa7;background:#e3
 </style>
 <style id="third-vac-improvement-once-style">
 #thirdVacUpgradeOverlay[hidden]{display:none!important}
-#thirdVacUpgradeOverlay{position:fixed;inset:0;z-index:62000;background:rgba(4,10,22,.68);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);display:grid;place-items:center;padding:18px;animation:telegramNewsBackdrop .22s ease-out both}
-#thirdVacUpgradeOverlay .third-vac-upgrade-panel{box-sizing:border-box;position:relative;width:min(100%,430px);max-height:min(88vh,720px);overflow:auto;border-radius:28px;border:1px solid rgba(133,197,255,.28);background:linear-gradient(180deg,rgba(10,38,76,.96),rgba(8,27,58,.97));box-shadow:0 18px 44px rgba(0,0,0,.42);padding:22px 20px 18px;color:#eef6ff;text-align:center;animation:telegramNewsPanel .33s cubic-bezier(.16,1,.3,1) both}
-#thirdVacUpgradeOverlay .third-vac-upgrade-close{position:absolute;right:14px;top:14px;width:42px;height:42px;border:none;border-radius:14px;background:rgba(11,32,67,.95);color:#fff;font-size:28px;line-height:1;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.28)}
-#thirdVacUpgradeOverlay .third-vac-upgrade-art{width:66px;height:66px;border-radius:20px;display:grid;place-items:center;margin:0 auto 10px;font-size:35px;background:radial-gradient(circle at 30% 30%,#5ae2d4,#2595ff 75%);box-shadow:0 14px 30px rgba(27,129,255,.30)}
-#thirdVacUpgradeOverlay .third-vac-upgrade-pill{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:7px 12px;border-radius:999px;border:1px solid rgba(141,204,255,.28);background:rgba(255,255,255,.08);color:#cfe9ff;font-size:12px;font-weight:900;letter-spacing:.04em;text-transform:uppercase}
-#thirdVacUpgradeOverlay .third-vac-upgrade-title{font-size:26px;line-height:1.12;margin:12px 0 8px;font-weight:900;color:#fff}
-#thirdVacUpgradeOverlay .third-vac-upgrade-desc{font-size:15px;line-height:1.5;color:#dbeaff;margin:0 0 14px}
-#thirdVacUpgradeOverlay .third-vac-upgrade-points{text-align:left;display:grid;gap:8px;margin:0 0 16px;padding:0;list-style:none}
-#thirdVacUpgradeOverlay .third-vac-upgrade-points li{display:flex;gap:10px;align-items:flex-start;border:1px solid rgba(120,184,255,.16);background:rgba(255,255,255,.05);border-radius:14px;padding:10px 11px;color:#eef6ff;font-size:14px;line-height:1.4}
-#thirdVacUpgradeOverlay .third-vac-upgrade-points li span{font-size:18px;line-height:1;flex:none;margin-top:1px}
-#thirdVacUpgradeOverlay .third-vac-upgrade-primary,#thirdVacUpgradeOverlay .third-vac-upgrade-secondary{width:100%;border:none;border-radius:18px;padding:14px 16px;font-weight:900;font-size:16px;cursor:pointer;font-family:inherit}
+#thirdVacUpgradeOverlay{position:fixed;inset:0;z-index:62000;background:rgba(4,10,22,.68);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);display:grid;place-items:center;padding:max(10px,env(safe-area-inset-top,0px)) 12px max(10px,env(safe-area-inset-bottom,0px));animation:telegramNewsBackdrop .22s ease-out both}
+#thirdVacUpgradeOverlay .third-vac-upgrade-panel{box-sizing:border-box;position:relative;width:min(100%,430px);max-height:calc(100dvh - max(20px,env(safe-area-inset-top,0px)) - max(20px,env(safe-area-inset-bottom,0px)));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-radius:25px;border:1px solid rgba(133,197,255,.32);background:linear-gradient(180deg,rgba(10,38,76,.98),rgba(8,27,58,.99));box-shadow:0 18px 44px rgba(0,0,0,.42);padding:17px 17px 15px;color:#eef6ff;text-align:center;animation:telegramNewsPanel .33s cubic-bezier(.16,1,.3,1) both}
+#thirdVacUpgradeOverlay .third-vac-upgrade-close{position:absolute;right:12px;top:12px;width:38px;height:38px;border:none;border-radius:12px;background:rgba(11,32,67,.95);color:#fff;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.20)}
+#thirdVacUpgradeOverlay .third-vac-upgrade-art{width:58px;height:58px;border-radius:17px;display:grid;place-items:center;margin:0 auto 8px;font-size:31px;background:radial-gradient(circle at 30% 30%,#5ae2d4,#2595ff 75%);box-shadow:0 10px 24px rgba(27,129,255,.27)}
+#thirdVacUpgradeOverlay .third-vac-upgrade-pill{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:5px 11px;border-radius:999px;border:1px solid rgba(141,204,255,.28);background:rgba(255,255,255,.08);color:#cfe9ff;font-size:11px;font-weight:900;letter-spacing:.04em;text-transform:uppercase}
+#thirdVacUpgradeOverlay .third-vac-upgrade-title{font-size:clamp(21px,5.8vw,24px);line-height:1.13;margin:9px 0 6px;font-weight:900;color:#fff}
+#thirdVacUpgradeOverlay .third-vac-upgrade-desc{font-size:14px;line-height:1.4;color:#dbeaff;margin:0 0 10px}
+#thirdVacUpgradeOverlay .third-vac-upgrade-points{text-align:left;display:grid;gap:6px;margin:0 0 12px;padding:0;list-style:none}
+#thirdVacUpgradeOverlay .third-vac-upgrade-points li{display:flex;gap:9px;align-items:flex-start;border:1px solid rgba(120,184,255,.16);background:rgba(255,255,255,.05);border-radius:13px;padding:9px 10px;color:#eef6ff;font-size:13px;line-height:1.32}
+#thirdVacUpgradeOverlay .third-vac-upgrade-points li span{font-size:17px;line-height:1;flex:none;margin-top:1px}
+#thirdVacUpgradeOverlay .third-vac-upgrade-primary,#thirdVacUpgradeOverlay .third-vac-upgrade-secondary{width:100%;min-height:45px;border:none;border-radius:15px;padding:10px 12px;font-weight:900;font-size:14px;cursor:pointer;font-family:inherit}
 #thirdVacUpgradeOverlay .third-vac-upgrade-primary{background:linear-gradient(135deg,#56e0c9,#4ed3a6);color:#fff;box-shadow:0 12px 28px rgba(86,224,201,.28)}
-#thirdVacUpgradeOverlay .third-vac-upgrade-secondary{background:rgba(255,255,255,.08);color:#edf6ff;border:1px solid rgba(143,198,255,.2);margin-top:10px}
-#thirdVacUpgradeOverlay .third-vac-upgrade-foot{font-size:12px;line-height:1.45;color:#b7d5ef;margin:12px 0 0}
+#thirdVacUpgradeOverlay .third-vac-upgrade-secondary{background:rgba(255,255,255,.08);color:#edf6ff;border:1px solid rgba(143,198,255,.2);margin-top:7px}
+#thirdVacUpgradeOverlay .third-vac-upgrade-foot{font-size:11px;line-height:1.3;color:#b7d5ef;margin:9px 0 0}
 body.light #thirdVacUpgradeOverlay .third-vac-upgrade-panel{background:linear-gradient(180deg,#f7fbff,#edf5ff);color:#143256;border-color:rgba(77,126,182,.22)}
 body.light #thirdVacUpgradeOverlay .third-vac-upgrade-title{color:#12355a}
 body.light #thirdVacUpgradeOverlay .third-vac-upgrade-desc,body.light #thirdVacUpgradeOverlay .third-vac-upgrade-points li,body.light #thirdVacUpgradeOverlay .third-vac-upgrade-foot{color:#2a4768}
 body.light #thirdVacUpgradeOverlay .third-vac-upgrade-pill{background:#e7f4ff;color:#176aa7;border-color:#b8d9f5}
 body.light #thirdVacUpgradeOverlay .third-vac-upgrade-points li{background:#f8fbff;border-color:#d8e8f8}
 body.light #thirdVacUpgradeOverlay .third-vac-upgrade-secondary{background:#f3f8ff;color:#163a61;border-color:#d5e4f4}
-@media(max-height:620px){#thirdVacUpgradeOverlay .third-vac-upgrade-panel{padding:18px 18px 15px}#thirdVacUpgradeOverlay .third-vac-upgrade-title{font-size:23px}#thirdVacUpgradeOverlay .third-vac-upgrade-desc{font-size:14px;margin-bottom:12px}}
+@media(max-height:620px){#thirdVacUpgradeOverlay .third-vac-upgrade-panel{padding:12px 13px 12px}#thirdVacUpgradeOverlay .third-vac-upgrade-art{width:49px;height:49px;font-size:27px;margin-bottom:5px}#thirdVacUpgradeOverlay .third-vac-upgrade-title{font-size:20px}#thirdVacUpgradeOverlay .third-vac-upgrade-desc{font-size:13px;margin-bottom:8px}#thirdVacUpgradeOverlay .third-vac-upgrade-points li{padding:7px 8px}#thirdVacUpgradeOverlay .third-vac-upgrade-points{gap:5px;margin-bottom:8px}}
+@media(max-height:580px){#thirdVacUpgradeOverlay .third-vac-upgrade-foot{display:none}}
 #thirdVacUpgradeOverlay .third-vac-upgrade-close:focus-visible,
 #thirdVacUpgradeOverlay .third-vac-upgrade-primary:focus-visible,
 #thirdVacUpgradeOverlay .third-vac-upgrade-secondary:focus-visible{outline:3px solid #56d5fb;outline-offset:3px}
@@ -19708,8 +19709,8 @@ body.light #thirdVacationModal .third-vac-actions > #thirdVacClear {
 'use strict';
 
 const CURRENT_VERSION='5.11.7';
-const CURRENT_BUILD='5.11.7-nueva-funcion-aviso-prueba18'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=18; // Secuencia creciente de compilaciones dentro de 5.11.7.
+const CURRENT_BUILD='5.11.7-cartel-compacto-prueba19'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=19; // Secuencia creciente de compilaciones dentro de 5.11.7.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -27590,10 +27591,10 @@ body.light .agenda-time-actions #agendaTimeClear { color:#9c4338; }
 })();
 </script>
 
-<script id="third-vac-new-feature-once-v5117-p18">
+<script id="third-vac-new-feature-once-v5117-p19">
 (()=>{
  'use strict';
- const SEEN_KEY='turno4x4.thirdVacFeatureAnnouncementSeen.v1';
+ const SEEN_KEY='turno4x4.thirdVacFeatureAnnouncementSeen.v2';
  const LANGUAGE_KEY='turno4x4.language.v1';
  const el=document.getElementById('thirdVacUpgradeOverlay');
  if(!el)return;
@@ -27686,7 +27687,7 @@ body.light .agenda-time-actions #agendaTimeClear { color:#9c4338; }
  }
  function displayIfDue(){
    // Prioridad del único aviso de mejora; el recordatorio mensual queda pendiente.
-   try{if(window.__thirdVacUpgradeShownThisSession || localStorage.getItem('turno4x4.thirdVacImprovementSeen.v1')!=='true')return;}catch(_){}
+   try{if(window.__thirdVacUpgradeShownThisSession || localStorage.getItem('turno4x4.thirdVacFeatureAnnouncementSeen.v2')!=='true')return;}catch(_){}
    if(document.hidden||!el.hidden||!reminderIsDue())return;
    const splash=document.getElementById('splash');
    // No tapar la presentación inicial ni marcar la fecha si el inicio falla.
