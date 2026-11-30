@@ -18217,6 +18217,31 @@ body.light #thirdVacationModal .third-vac-actions > #thirdVacClear {
 #thirdVacationModal .third-vac-modal-window.third-vac-transfer-expanded .third-vac-list{max-height:180px!important;}
 @media(max-width:350px){#thirdVacationModal .third-vac-transfer-title small{font-size:9px;}#thirdVacationModal .third-vac-transfer-actions button{font-size:10px;}}
 </style>
+<style id="v5118-p3-help-and-chips">
+/* NUEVO desaparece al ser leído también dentro de la guía; no sólo en el botón ?. */
+#helpModal .help-third-vac-new-tag[hidden],
+#helpModal .help-third-vac-inline-new[hidden],
+#helpModal .help-whatsnew-tag[hidden],
+#helpModal .help-news-entry-unread[hidden]{display:none!important}
+/* Mismo cuerpo, color e interlineado que las otras instrucciones de Ayuda. */
+#helpModal .help-third-vac-section .help-card .coverage-help-text{
+  margin:0 0 10px;color:var(--muted);line-height:1.5;
+}
+/* Vacaciones de terceros: globitos +2/+3 px, manteniendo la ubicación inferior. */
+.day .third-vac-tags{gap:1px}
+.day .third-vac-tag{
+  min-width:17px;min-height:15px;padding:0 2px;
+  font-size:8px;line-height:1.05;border-radius:6px;
+}
+.day .third-vac-tags .third-vac-more{min-width:14px;min-height:15px;font-size:7px}
+.day .third-vac-cover-mark{height:14px;min-width:11px}
+@media(max-width:380px){
+  /* Con V y T simultáneas, reservar espacio para ambos globitos. */
+  .day.vacation-day .third-vac-tag{min-width:14px;min-height:14px;font-size:7px;padding:0 1px}
+  .day.vacation-day .third-vac-tags .third-vac-more{min-width:11px;min-height:14px;font-size:6.5px}
+  .day.vacation-day .third-vac-cover-mark{min-width:8px;height:13px;font-size:7px;padding:0 1px}
+}
+</style>
 </head>
 <body class="notranslate">
 <!-- V5.11.6 Prueba 2 · Recordatorio mensual de soporte: sin modificar registros de usuario. -->
@@ -18897,9 +18922,9 @@ body.light #thirdVacationModal .third-vac-actions > #thirdVacClear {
           <p>Para pasar estas vacaciones a otro teléfono, abrí <strong>Compartir vacaciones de terceros</strong>, tocá <strong>GENERAR ARCHIVO</strong> y enviá el archivo JSON. En el otro teléfono abrí el mismo apartado y elegí <strong>IMPORTAR ARCHIVO</strong>. Revisá el resumen antes de confirmar. Solo se agregan registros nuevos; no se reemplazan datos existentes.</p>
           
           <p class="help-tip">El selector de fechas respeta los temas Claro, Dark y Dark Blue y funciona en los seis idiomas.</p>
+          <p class="coverage-help-text">Coberturas: en cada período de vacaciones tocá Asignar cobertura. Elegí personal interno (turno y nombre opcional) o empresa tercerizada (empresa obligatoria y persona opcional), cargá las fechas efectivas y guardá. Podés dividir un período entre varios responsables. El calendario identifica días con cobertura mediante ✓ y el detalle muestra quién cubre. El resumen de jornadas programadas distingue días asignados y sin asignar según el ciclo original; los francos no se consideran pendientes. Esta información se incluye en las copias de seguridad; no modifica turnos ni asigna reemplazos automáticamente.</p>
         </div>
-      
-        <p class="coverage-help-text">Coberturas: en cada período de vacaciones tocá Asignar cobertura. Elegí personal interno (turno y nombre opcional) o empresa tercerizada (empresa obligatoria y persona opcional), cargá las fechas efectivas y guardá. Podés dividir un período entre varios responsables. El calendario identifica días con cobertura mediante ✓ y el detalle muestra quién cubre. El resumen de jornadas programadas distingue días asignados y sin asignar según el ciclo original; los francos no se consideran pendientes. Esta información se incluye en las copias de seguridad; no modifica turnos ni asigna reemplazos automáticamente.</p></section>
+      </section>
 
       <section id="help-workday" class="help-section">
         <div class="help-section-title"><span>6</span><div><b>Jornada</b><small>Cambios de turno y horas extra</small></div></div>
@@ -19826,8 +19851,8 @@ body.light #thirdVacationModal .third-vac-actions > #thirdVacClear {
 'use strict';
 
 const CURRENT_VERSION='5.11.8';
-const CURRENT_BUILD='5.11.8-compartir-vacaciones-prueba2'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=2; // Secuencia creciente de compilaciones dentro de 5.11.8.
+const CURRENT_BUILD='5.11.8-ajustes-ayuda-globitos-prueba3'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=3; // Secuencia creciente de compilaciones dentro de 5.11.8.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -25427,8 +25452,8 @@ const HELP_NEWS=[
  {version:'5.8.3',title:'Gestos y cambios de turno',description:'Un toque selecciona el día; dos toques abren Jornada; mantener 450 ms abre Agenda. Se amplió la explicación de cambios de turno.'},
  {version:'5.8.4',title:'Avisos automáticos de novedades',description:'Cuando agreguemos nuevas funciones, Ayuda mostrará el aviso NUEVO hasta que leas las novedades. Las correcciones sin novedades no volverán a activarlo.'},
  {version:'5.11.7',title:'Vacaciones de terceros',description:'Nueva función: registrá vacaciones de compañeros T1 a T5, elegí colores y asigná cobertura con personal interno o empresas tercerizadas, sin cambiar los turnos del calendario.'},
- {version:'5.11.8',title:'Compartir vacaciones entre teléfonos',description:'Ahora podés generar un archivo con vacaciones de terceros, coberturas y colores e importarlo en otro teléfono sin borrar sus registros.'},
- {version:'5.11.7.1',title:'Vacaciones de terceros: cómo se usa',description:'En Configuración, elegí el turno T1–T5 y las fechas, guardá el período y asigná la cobertura interna o tercerizada cuando corresponda.'}
+ {version:'5.11.7.1',title:'Vacaciones de terceros: cómo se usa',description:'En Configuración, elegí el turno T1–T5 y las fechas, guardá el período y asigná la cobertura interna o tercerizada cuando corresponda.'},
+ {version:'5.11.8',title:'Compartir vacaciones entre teléfonos',description:'Ahora podés generar un archivo con vacaciones de terceros, coberturas y colores e importarlo en otro teléfono sin borrar sus registros.'}
 ];
 function compareHelpNewsVersion(a,b){
  const aa=String(a||'0').split('.').map(v=>Number(v)||0);
@@ -25453,9 +25478,13 @@ function pendingHelpNews(){
  return HELP_NEWS.filter(item=>compareHelpNewsVersion(item.version,last)>0);
 }
 function syncHelpWhatsNewBadge(){
+ const hasPending=pendingHelpNews().length>0;
  const badge=document.getElementById('helpWhatsNewBadge');
- if(!badge)return;
- badge.hidden=pendingHelpNews().length===0;
+ if(badge)badge.hidden=!hasPending;
+ // Las etiquetas destacadas de Ayuda eran estáticas y seguían mostrando NUEVO
+ // incluso después de marcar las novedades como leídas.
+ document.querySelectorAll('#helpModal .help-third-vac-new-tag, #helpModal .help-third-vac-inline-new, #helpModal .help-whatsnew-tag')
+  .forEach(tag=>{tag.hidden=!hasPending;});
 }
 function renderHelpNewsHistory(){
  const root=document.getElementById('helpNewsEntries');
@@ -25476,16 +25505,16 @@ function renderHelpNewsHistory(){
  // Al cambiar el idioma, la sección se vuelve a crear si Ayuda está abierta.
 }
 function markHelpNewsRead(){
- const last=HELP_NEWS[HELP_NEWS.length-1];
- if(!last)return;
- try{localStorage.setItem(HELP_NEWS_STORAGE_KEY,last.version);}catch{}
+ const latest=HELP_NEWS.reduce((best,note)=>!best||compareHelpNewsVersion(note.version,best.version)>0?note:best,null);
+ if(!latest)return;
+ try{localStorage.setItem(HELP_NEWS_STORAGE_KEY,latest.version);}catch{}
  syncHelpWhatsNewBadge();
 }
 syncHelpWhatsNewBadge();
 helpBtn.onclick=()=>{
  $('#helpModal')?.classList.remove('help-author-focus');
- renderHelpNewsHistory();
  markHelpNewsRead();
+ renderHelpNewsHistory();
  const hv=$('#helpVersionLabel');
  if(hv)hv.textContent=CURRENT_VERSION;
  const cv=$('#copyrightVersionLabel');
