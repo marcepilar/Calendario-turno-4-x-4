@@ -18190,6 +18190,33 @@ body.light #thirdVacationModal .third-vac-actions > #thirdVacClear {
   .day:is(.vacation-day,.third-vac-day) .event-dots{bottom:20px}
 }
 </style>
+<style id="third-vac-transfer-v5118-p2">
+#thirdVacationModal .third-vac-transfer{flex:0 0 auto!important;min-height:0;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:13px;overflow:hidden;}
+#thirdVacationModal .third-vac-transfer>summary{display:flex;align-items:center;gap:9px;padding:9px 11px;min-height:45px;list-style:none;cursor:pointer;}
+#thirdVacationModal .third-vac-transfer>summary::-webkit-details-marker{display:none;}
+#thirdVacationModal .third-vac-transfer-title{min-width:0;display:flex;flex:1;flex-direction:column;gap:3px;}
+#thirdVacationModal .third-vac-transfer-title b{font-size:12px;line-height:1.2;font-weight:900;}
+#thirdVacationModal .third-vac-transfer-title small{font-size:10px;line-height:1.25;color:var(--muted);font-weight:500;}
+#thirdVacationModal .third-vac-transfer-chevron{font-size:19px;line-height:1;color:var(--muted);transition:transform .15s;}
+#thirdVacationModal .third-vac-transfer[open] .third-vac-transfer-chevron{transform:rotate(180deg);}
+#thirdVacationModal .third-vac-transfer-content{display:flex;flex-direction:column;gap:10px;padding:11px;border-top:1px solid var(--line);}
+#thirdVacationModal .third-vac-transfer-content>p{margin:0;font-size:11px;line-height:1.5;color:var(--muted);}
+#thirdVacationModal .third-vac-transfer-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+#thirdVacationModal .third-vac-transfer-actions button{font-family:inherit;min-height:46px;border-radius:12px;font-weight:900;font-size:11px;line-height:1.2;padding:8px 7px;white-space:normal;}
+#thirdVacationModal .third-vac-transfer-actions .btn-secondary{background:var(--panel3);color:var(--text);border:1px solid var(--line);box-shadow:none;}
+#thirdVacationModal .third-vac-transfer-actions .btn-primary{background:linear-gradient(115deg,#38cebb,#45d0a8);color:#052f33;border:1px solid rgba(255,255,255,.18);box-shadow:none;}
+#thirdVacationModal .third-vac-import-preview[hidden]{display:none!important;}
+#thirdVacationModal .third-vac-import-preview{display:flex;flex-direction:column;gap:8px;padding:11px;border-radius:12px;background:var(--panel);border:1px solid var(--line);}
+#thirdVacationModal .third-vac-import-preview>b{font-size:13px;}
+#thirdVacationModal .third-vac-import-preview p{margin:0;font-size:11px;color:var(--muted);line-height:1.45;white-space:pre-line;}
+#thirdVacationModal .third-vac-import-colors{display:flex;align-items:center;gap:8px;font-size:11px;line-height:1.35;font-weight:700;color:var(--text);}
+#thirdVacationModal .third-vac-import-colors input{accent-color:#40cdb5;width:20px;height:20px;flex:none;}
+#thirdVacationModal .third-vac-transfer-status:not(:empty){padding:8px 10px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text);font-size:11px;}
+#thirdVacationModal .third-vac-modal-window.third-vac-transfer-expanded{overflow-y:auto!important;overscroll-behavior:contain;}
+#thirdVacationModal .third-vac-modal-window.third-vac-transfer-expanded>.third-vac-list-panel{flex:0 0 auto!important;min-height:75px;}
+#thirdVacationModal .third-vac-modal-window.third-vac-transfer-expanded .third-vac-list{max-height:180px!important;}
+@media(max-width:350px){#thirdVacationModal .third-vac-transfer-title small{font-size:9px;}#thirdVacationModal .third-vac-transfer-actions button{font-size:10px;}}
+</style>
 </head>
 <body class="notranslate">
 <!-- V5.11.6 Prueba 2 · Recordatorio mensual de soporte: sin modificar registros de usuario. -->
@@ -18867,6 +18894,8 @@ body.light #thirdVacationModal .third-vac-actions > #thirdVacClear {
           <p>También podés consultar las vacaciones de terceros en el detalle del día y localizar los días señalados en la vista anual.</p>
           <p>Tu turno M/N/F, tus vacaciones personales V y tus estadísticas no cambian.</p>
           <p>Los datos se guardan en este dispositivo y se incluyen en las copias de seguridad. No hay sincronización automática entre teléfonos.</p>
+          <p>Para pasar estas vacaciones a otro teléfono, abrí <strong>Compartir vacaciones de terceros</strong>, tocá <strong>GENERAR ARCHIVO</strong> y enviá el archivo JSON. En el otro teléfono abrí el mismo apartado y elegí <strong>IMPORTAR ARCHIVO</strong>. Revisá el resumen antes de confirmar. Solo se agregan registros nuevos; no se reemplazan datos existentes.</p>
+          
           <p class="help-tip">El selector de fechas respeta los temas Claro, Dark y Dark Blue y funciona en los seis idiomas.</p>
         </div>
       
@@ -19354,6 +19383,32 @@ body.light #thirdVacationModal .third-vac-actions > #thirdVacClear {
         <div id="thirdVacColorPalette" class="third-vac-color-palette" role="group" aria-label="Paleta de colores"></div>
       </div>
     </details>
+    <details class="third-vac-transfer" id="thirdVacTransferPanel" data-no-i18n>
+      <summary>
+        <span class="third-vac-transfer-title"><b id="thirdVacTransferTitle">📤 Compartir vacaciones de terceros</b><small id="thirdVacTransferSubtitle">Pasá los períodos a otro teléfono mediante un archivo.</small></span>
+        <span class="third-vac-transfer-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="third-vac-transfer-content">
+        <p id="thirdVacTransferHint">Incluye turnos, fechas, nombres, coberturas y colores. No incluye Agenda ni vacaciones propias.</p>
+        <div class="third-vac-transfer-actions">
+          <button id="thirdVacExportBtn" type="button" class="btn-primary">📤 GENERAR ARCHIVO</button>
+          <button id="thirdVacImportBtn" type="button" class="btn-secondary">📥 IMPORTAR ARCHIVO</button>
+        </div>
+        <input id="thirdVacImportFile" type="file" accept=".json,application/json" hidden aria-label="Archivo de vacaciones de terceros">
+        <p id="thirdVacTransferPrivacy">El archivo contiene datos de personas. Compartilo solo con quien corresponda.</p>
+        <div id="thirdVacImportPreview" class="third-vac-import-preview" hidden>
+          <b id="thirdVacImportTitle">Revisar importación</b>
+          <p id="thirdVacImportSummary"></p>
+          <label class="third-vac-import-colors"><input id="thirdVacImportColors" type="checkbox" checked><span id="thirdVacImportColorsLabel">Aplicar también los colores del archivo</span></label>
+          <p id="thirdVacImportPolicy">Se agregan registros nuevos. No se borran ni reemplazan los existentes.</p>
+          <div class="third-vac-transfer-actions">
+            <button type="button" class="btn-secondary" id="thirdVacImportCancel">CANCELAR</button>
+            <button type="button" class="btn-primary" id="thirdVacImportConfirm">IMPORTAR</button>
+          </div>
+        </div>
+        <p id="thirdVacTransferStatus" class="third-vac-transfer-status" role="status" aria-live="polite"></p>
+      </div>
+    </details>
     <section class="third-vac-list-panel">
       <div class="third-vac-section-title"><b>Compañeros registrados</b><span id="thirdVacSavedCount">0</span></div>
       <div id="thirdVacList" class="third-vac-list"></div>
@@ -19771,8 +19826,8 @@ body.light #thirdVacationModal .third-vac-actions > #thirdVacClear {
 'use strict';
 
 const CURRENT_VERSION='5.11.8';
-const CURRENT_BUILD='5.11.8-boton-terceros-alto-prueba1'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=1; // Secuencia creciente de compilaciones dentro de 5.11.8.
+const CURRENT_BUILD='5.11.8-compartir-vacaciones-prueba2'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=2; // Secuencia creciente de compilaciones dentro de 5.11.8.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -25372,6 +25427,7 @@ const HELP_NEWS=[
  {version:'5.8.3',title:'Gestos y cambios de turno',description:'Un toque selecciona el día; dos toques abren Jornada; mantener 450 ms abre Agenda. Se amplió la explicación de cambios de turno.'},
  {version:'5.8.4',title:'Avisos automáticos de novedades',description:'Cuando agreguemos nuevas funciones, Ayuda mostrará el aviso NUEVO hasta que leas las novedades. Las correcciones sin novedades no volverán a activarlo.'},
  {version:'5.11.7',title:'Vacaciones de terceros',description:'Nueva función: registrá vacaciones de compañeros T1 a T5, elegí colores y asigná cobertura con personal interno o empresas tercerizadas, sin cambiar los turnos del calendario.'},
+ {version:'5.11.8',title:'Compartir vacaciones entre teléfonos',description:'Ahora podés generar un archivo con vacaciones de terceros, coberturas y colores e importarlo en otro teléfono sin borrar sus registros.'},
  {version:'5.11.7.1',title:'Vacaciones de terceros: cómo se usa',description:'En Configuración, elegí el turno T1–T5 y las fechas, guardá el período y asigná la cobertura interna o tercerizada cuando corresponda.'}
 ];
 function compareHelpNewsVersion(a,b){
@@ -26978,6 +27034,171 @@ function reportDownload(){
 }
 reportGenerateBtn.onclick=reportDownload;
 
+
+/* V5.11.8 Prueba 2 · compartir vacaciones de terceros sin servidor */
+
+Object.assign(I18N.en,{"Compartir vacaciones entre teléfonos": "Share coworkers’ vacations between phones", "Ahora podés generar un archivo con vacaciones de terceros, coberturas y colores e importarlo en otro teléfono sin borrar sus registros.": "You can now generate a file with coworkers’ vacations, coverage and colors and import it on another phone without deleting existing records.", "Para pasar estas vacaciones a otro teléfono, abrí Compartir vacaciones de terceros, tocá GENERAR ARCHIVO y enviá el archivo JSON. En el otro teléfono abrí el mismo apartado y elegí IMPORTAR ARCHIVO. Revisá el resumen antes de confirmar. Solo se agregan registros nuevos; no se reemplazan datos existentes.": "To transfer these vacations to another phone, open Share coworkers’ vacations, tap GENERATE FILE and send the JSON file. On the other phone, open the same section and choose IMPORT FILE. Review the summary before confirming. Only new records are added; existing data is not replaced."});
+Object.assign(I18N.pt,{"Compartir vacaciones entre teléfonos": "Compartilhar férias de colegas entre celulares", "Ahora podés generar un archivo con vacaciones de terceros, coberturas y colores e importarlo en otro teléfono sin borrar sus registros.": "Agora é possível gerar um arquivo com férias de colegas, coberturas e cores e importá-lo em outro celular sem apagar registros existentes.", "Para pasar estas vacaciones a otro teléfono, abrí Compartir vacaciones de terceros, tocá GENERAR ARCHIVO y enviá el archivo JSON. En el otro teléfono abrí el mismo apartado y elegí IMPORTAR ARCHIVO. Revisá el resumen antes de confirmar. Solo se agregan registros nuevos; no se reemplazan datos existentes.": "Para transferir estas férias para outro celular, abra Compartilhar férias de colegas, toque em GERAR ARQUIVO e envie o arquivo JSON. No outro celular, abra a mesma seção e selecione IMPORTAR ARQUIVO. Confira o resumo antes de confirmar. Somente novos registros são adicionados; os dados existentes não são substituídos."});
+Object.assign(I18N.fr,{"Compartir vacaciones entre teléfonos": "Partager les congés des collègues entre téléphones", "Ahora podés generar un archivo con vacaciones de terceros, coberturas y colores e importarlo en otro teléfono sin borrar sus registros.": "Vous pouvez maintenant créer un fichier de congés des collègues, remplacements et couleurs et l’importer sur un autre téléphone sans effacer les données présentes.", "Para pasar estas vacaciones a otro teléfono, abrí Compartir vacaciones de terceros, tocá GENERAR ARCHIVO y enviá el archivo JSON. En el otro teléfono abrí el mismo apartado y elegí IMPORTAR ARCHIVO. Revisá el resumen antes de confirmar. Solo se agregan registros nuevos; no se reemplazan datos existentes.": "Pour transférer ces congés vers un autre téléphone, ouvrez Partager les congés des collègues, touchez CRÉER LE FICHIER et envoyez le fichier JSON. Sur l’autre téléphone, ouvrez la même section et choisissez IMPORTER. Vérifiez le résumé avant de confirmer. Seuls les nouveaux enregistrements sont ajoutés."});
+Object.assign(I18N.de,{"Compartir vacaciones entre teléfonos": "Kollegenurlaub zwischen Telefonen teilen", "Ahora podés generar un archivo con vacaciones de terceros, coberturas y colores e importarlo en otro teléfono sin borrar sus registros.": "Du kannst nun eine Datei mit Kollegenurlaub, Vertretungen und Farben erstellen und auf einem anderen Telefon importieren, ohne vorhandene Einträge zu löschen.", "Para pasar estas vacaciones a otro teléfono, abrí Compartir vacaciones de terceros, tocá GENERAR ARCHIVO y enviá el archivo JSON. En el otro teléfono abrí el mismo apartado y elegí IMPORTAR ARCHIVO. Revisá el resumen antes de confirmar. Solo se agregan registros nuevos; no se reemplazan datos existentes.": "Um den Kollegenurlaub auf ein anderes Telefon zu übertragen, öffne Kollegenurlaub teilen, tippe auf DATEI ERSTELLEN und sende die JSON-Datei. Auf dem anderen Telefon öffnest du denselben Bereich und wählst DATEI IMPORTIEREN. Prüfe die Übersicht vor dem Bestätigen. Nur neue Einträge werden ergänzt."});
+Object.assign(I18N.it,{"Compartir vacaciones entre teléfonos": "Condividere le ferie dei colleghi tra telefoni", "Ahora podés generar un archivo con vacaciones de terceros, coberturas y colores e importarlo en otro teléfono sin borrar sus registros.": "Ora puoi generare un file con ferie dei colleghi, coperture e colori e importarlo su un altro telefono senza cancellare i dati esistenti.", "Para pasar estas vacaciones a otro teléfono, abrí Compartir vacaciones de terceros, tocá GENERAR ARCHIVO y enviá el archivo JSON. En el otro teléfono abrí el mismo apartado y elegí IMPORTAR ARCHIVO. Revisá el resumen antes de confirmar. Solo se agregan registros nuevos; no se reemplazan datos existentes.": "Per trasferire queste ferie su un altro telefono, apri Condividi le ferie dei colleghi, tocca GENERA FILE e invia il file JSON. Sull’altro telefono apri la stessa sezione e scegli IMPORTA FILE. Controlla il riepilogo prima di confermare. Vengono aggiunti solo nuovi record."});
+
+(()=>{
+ 'use strict';
+ const FORMAT='calendario4x4-third-vacations-transfer';
+ const VERSION=1;
+ const MAX_BYTES=2*1024*1024;
+ const MAX_ITEMS=1000;
+ const el=id=>document.getElementById(id);
+ const panel=el('thirdVacTransferPanel');
+ if(!panel)return;
+ const STRINGS={
+  es:{title:'📤 Compartir vacaciones de terceros',subtitle:'Pasá los períodos a otro teléfono mediante un archivo.',hint:'Incluye turnos, fechas, nombres, coberturas y colores. No incluye Agenda ni vacaciones propias.',generate:'📤 GENERAR ARCHIVO',receive:'📥 IMPORTAR ARCHIVO',privacy:'El archivo contiene datos de personas. Compartilo solo con quien corresponda.',review:'Revisar importación',palette:'Aplicar también los colores del archivo',policy:'Se agregan registros nuevos. No se borran ni reemplazan los existentes.',cancel:'CANCELAR',confirm:'IMPORTAR',summary:(total,add,dup,conflict)=>`Períodos en el archivo: ${total}\nNuevos para agregar: ${add}\nYa existentes: ${dup}\nCoincidencias con cambios (no se reemplazan): ${conflict}`,saved:'Archivo generado para compartir o guardar.',shareCancelled:'Compartir cancelado. Podés generar el archivo de nuevo.',empty:'No hay períodos para compartir.',invalid:'El archivo no es válido o no corresponde a Vacaciones de terceros.',large:'El archivo supera el límite de 2 MB.',imported:(n,d,c)=>`${n} períodos agregados, ${d} duplicados omitidos, ${c} coincidencias con cambios sin reemplazar.`,noChanges:'No hay períodos nuevos. Podés aplicar los colores si lo necesitás.',error:'No se pudo completar la operación. Comprobá el almacenamiento disponible.',failedShare:'No se pudo abrir el menú para compartir. El archivo se descargó.',colors:'Colores por turno'},
+  en:{title:'📤 Share coworkers’ vacations',subtitle:'Transfer periods to another phone using a file.',hint:'Includes shifts, dates, names, coverage and colors. Does not include Agenda or personal vacations.',generate:'📤 GENERATE FILE',receive:'📥 IMPORT FILE',privacy:'This file contains personal data. Share only with authorized people.',review:'Review import',palette:'Also apply colors from the file',policy:'New periods are added. Existing data is never deleted or overwritten.',cancel:'CANCEL',confirm:'IMPORT',summary:(t,a,d,c)=>`Periods in file: ${t}\nNew: ${a}\nAlready on device: ${d}\nChanged matches (not overwritten): ${c}`,saved:'File generated to share or save.',shareCancelled:'Sharing canceled. You can generate the file again.',empty:'There are no periods to share.',invalid:'Invalid file or not a coworkers’ vacations file.',large:'The file exceeds 2 MB.',imported:(n,d,c)=>`${n} periods added, ${d} duplicates skipped, ${c} changed matches left unchanged.`,noChanges:'No new periods. You can still apply the colors.',error:'Could not complete the operation. Check available storage.',failedShare:'The share menu was unavailable. The file was downloaded.',colors:'Shift colors'},
+  pt:{title:'📤 Compartilhar férias de colegas',subtitle:'Transfira períodos para outro celular por arquivo.',hint:'Inclui turnos, datas, nomes, coberturas e cores. Não inclui Agenda nem férias pessoais.',generate:'📤 GERAR ARQUIVO',receive:'📥 IMPORTAR ARQUIVO',privacy:'Este arquivo contém dados pessoais. Compartilhe apenas com pessoas autorizadas.',review:'Revisar importação',palette:'Aplicar também as cores do arquivo',policy:'Novos períodos são adicionados. Os dados existentes não são apagados nem substituídos.',cancel:'CANCELAR',confirm:'IMPORTAR',summary:(t,a,d,c)=>`Períodos no arquivo: ${t}\nNovos: ${a}\nJá existentes: ${d}\nCoincidências alteradas (não substituídas): ${c}`,saved:'Arquivo gerado para compartilhar ou salvar.',shareCancelled:'Compartilhamento cancelado.',empty:'Não há períodos para compartilhar.',invalid:'Arquivo inválido ou não pertence às férias de colegas.',large:'O arquivo ultrapassa 2 MB.',imported:(n,d,c)=>`${n} períodos adicionados, ${d} duplicados ignorados, ${c} coincidências não substituídas.`,noChanges:'Não há períodos novos. Você ainda pode aplicar as cores.',error:'Não foi possível concluir. Verifique o armazenamento.',failedShare:'O compartilhamento não abriu. O arquivo foi baixado.',colors:'Cores dos turnos'},
+  fr:{title:'📤 Partager les congés des collègues',subtitle:'Transférez les périodes vers un autre téléphone.',hint:'Inclut équipes, dates, noms, remplacements et couleurs. N’inclut ni Agenda ni congés personnels.',generate:'📤 CRÉER LE FICHIER',receive:'📥 IMPORTER',privacy:'Ce fichier contient des données personnelles. Partagez-le uniquement avec des personnes autorisées.',review:'Vérifier l’importation',palette:'Appliquer aussi les couleurs du fichier',policy:'Les nouvelles périodes sont ajoutées. Aucune donnée existante n’est supprimée ou remplacée.',cancel:'ANNULER',confirm:'IMPORTER',summary:(t,a,d,c)=>`Périodes du fichier : ${t}\nNouvelles : ${a}\nDéjà présentes : ${d}\nCorrespondances modifiées non remplacées : ${c}`,saved:'Fichier prêt à partager ou enregistrer.',shareCancelled:'Partage annulé.',empty:'Aucune période à partager.',invalid:'Fichier invalide ou non destiné aux congés des collègues.',large:'Fichier supérieur à 2 Mo.',imported:(n,d,c)=>`${n} périodes ajoutées, ${d} doublons ignorés, ${c} correspondances conservées.`,noChanges:'Aucune nouvelle période. Les couleurs peuvent être appliquées.',error:'Opération impossible. Vérifiez le stockage.',failedShare:'Le partage a échoué. Le fichier a été téléchargé.',colors:'Couleurs des équipes'},
+  de:{title:'📤 Kollegenurlaub teilen',subtitle:'Zeiträume per Datei auf ein anderes Telefon übertragen.',hint:'Enthält Schichten, Daten, Namen, Vertretungen und Farben. Keine Agenda oder eigenen Urlaubszeiten.',generate:'📤 DATEI ERSTELLEN',receive:'📥 DATEI IMPORTIEREN',privacy:'Die Datei enthält personenbezogene Daten. Nur mit berechtigten Personen teilen.',review:'Import prüfen',palette:'Farben aus der Datei ebenfalls übernehmen',policy:'Neue Zeiträume werden ergänzt. Vorhandene Daten werden nicht gelöscht oder ersetzt.',cancel:'ABBRECHEN',confirm:'IMPORTIEREN',summary:(t,a,d,c)=>`Zeiträume in Datei: ${t}\nNeue: ${a}\nBereits vorhanden: ${d}\nGeänderte Übereinstimmungen (nicht überschrieben): ${c}`,saved:'Datei zum Teilen oder Speichern erstellt.',shareCancelled:'Teilen abgebrochen.',empty:'Keine Zeiträume zum Teilen.',invalid:'Ungültige Datei oder kein Kollegenurlaubs-Dokument.',large:'Datei größer als 2 MB.',imported:(n,d,c)=>`${n} Zeiträume hinzugefügt, ${d} Duplikate übersprungen, ${c} Änderungen nicht überschrieben.`,noChanges:'Keine neuen Zeiträume. Farben können übernommen werden.',error:'Aktion fehlgeschlagen. Speicher prüfen.',failedShare:'Teilen nicht möglich. Datei wurde heruntergeladen.',colors:'Schichtfarben'},
+  it:{title:'📤 Condividi le ferie dei colleghi',subtitle:'Trasferisci i periodi su un altro telefono con un file.',hint:'Include turni, date, nomi, coperture e colori. Esclude Agenda e ferie personali.',generate:'📤 GENERA FILE',receive:'📥 IMPORTA FILE',privacy:'Il file contiene dati personali. Condividilo solo con persone autorizzate.',review:'Controlla importazione',palette:'Applica anche i colori del file',policy:'I nuovi periodi vengono aggiunti. I dati esistenti non vengono eliminati o sostituiti.',cancel:'ANNULLA',confirm:'IMPORTA',summary:(t,a,d,c)=>`Periodi nel file: ${t}\nNuovi: ${a}\nGià presenti: ${d}\nCorrispondenze modificate (non sovrascritte): ${c}`,saved:'File pronto per condivisione o salvataggio.',shareCancelled:'Condivisione annullata.',empty:'Nessun periodo da condividere.',invalid:'File non valido o non relativo alle ferie dei colleghi.',large:'File più grande di 2 MB.',imported:(n,d,c)=>`${n} periodi aggiunti, ${d} duplicati saltati, ${c} corrispondenze non sovrascritte.`,noChanges:'Nessun nuovo periodo. Puoi comunque applicare i colori.',error:'Operazione non riuscita. Controlla la memoria.',failedShare:'Condivisione non disponibile. File scaricato.',colors:'Colori turni'}
+ };
+ const lang=()=>STRINGS[appLanguage]?appLanguage:'es';
+ const T=()=>STRINGS[lang()];
+ const status=msg=>{el('thirdVacTransferStatus').textContent=msg||'';};
+ let staged=null;
+ const FILENAME=()=>`turnos4x4-vacaciones-terceros-${dateKey(new Date())}.json`;
+ const signature=v=>JSON.stringify([v.turn,v.start,v.end,v.name,(v.coverages||[]).map(c=>[c.type,c.turn,c.company,c.person,c.start,c.end]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)))]);
+ const validDay=iso=>{
+   if(typeof iso!=='string'||!/^(19|20|21)\d\d-\d\d-\d\d$/.test(iso))return false;
+   const [y,m,d]=iso.split('-').map(Number);
+   const dt=new Date(Date.UTC(y,m-1,d));
+   return dt.getUTCFullYear()===y&&dt.getUTCMonth()===m-1&&dt.getUTCDate()===d;
+ };
+ const makeId=()=>globalThis.crypto?.randomUUID?.()||`tv-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+ function refresh(){
+   const t=T();
+   for(const [id,value] of [
+     ['thirdVacTransferTitle',t.title],['thirdVacTransferSubtitle',t.subtitle],['thirdVacTransferHint',t.hint],
+     ['thirdVacExportBtn',t.generate],['thirdVacImportBtn',t.receive],['thirdVacTransferPrivacy',t.privacy],
+     ['thirdVacImportTitle',t.review],['thirdVacImportColorsLabel',t.palette],['thirdVacImportPolicy',t.policy],
+     ['thirdVacImportCancel',t.cancel],['thirdVacImportConfirm',t.confirm]])el(id).textContent=value;
+   if(staged)refreshPreview();
+ }
+ function download(file){
+   const url=URL.createObjectURL(file),a=document.createElement('a');
+   a.href=url;a.download=file.name;a.rel='noopener';document.body.append(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),10000);
+ }
+ async function exportFile(){
+   const items=loadThirdVacations().map(v=>thirdVacNormalize(v)).filter(Boolean);
+   if(!items.length){status(T().empty);return;}
+   const data={format:FORMAT,formatVersion:VERSION,exportedAt:new Date().toISOString(),appVersion:CURRENT_VERSION,thirdVacations:items,thirdVacationColors:thirdVacNormalizeColors(thirdVacColors)};
+   const file=new File([JSON.stringify(data,null,2)],FILENAME(),{type:'application/json'});
+   if(navigator.share && (!navigator.canShare || navigator.canShare({files:[file]}))){
+     try{await navigator.share({title:T().title,files:[file]});status(T().saved);return;}
+     catch(err){if(err?.name==='AbortError'){status(T().shareCancelled);return;}}
+     download(file);status(T().failedShare);return;
+   }
+   download(file);status(T().saved);
+ }
+ function validateImport(data){
+   if(!data||data.format!==FORMAT||data.formatVersion!==VERSION||!Array.isArray(data.thirdVacations)||data.thirdVacations.length>MAX_ITEMS)throw Error('format');
+   if(data.thirdVacationColors!==undefined && (!data.thirdVacationColors||typeof data.thirdVacationColors!=='object'||Array.isArray(data.thirdVacationColors)))throw Error('colors');
+   const periods=[];
+   for(const v of data.thirdVacations){
+     if(!v||typeof v!=='object'||Array.isArray(v)||!Object.prototype.hasOwnProperty.call(THIRD_TURN_LABELS,v.turn)||!validDay(v.start)||!validDay(v.end)||v.start>v.end||typeof v.name!=='string'||v.name.length>65||!Array.isArray(v.coverages)||v.coverages.length>500)throw Error('period');
+     for(const c of v.coverages){
+       if(!c||typeof c!=='object'||!['internal','external'].includes(c.type)||!validDay(c.start)||!validDay(c.end)||c.start>c.end||c.start<v.start||c.end>v.end)throw Error('coverage');
+       if(c.type==='internal'&&!Object.prototype.hasOwnProperty.call(THIRD_TURN_LABELS,c.turn))throw Error('turn');
+       if(c.type==='external'&&(typeof c.company!=='string'||!c.company.trim()||c.company.length>80))throw Error('company');
+       if(typeof c.person!=='string'||c.person.length>70)throw Error('person');
+     }
+     const normalized=thirdVacNormalize(v);
+     if(!normalized||normalized.coverages.length!==v.coverages.length)throw Error('normalize');
+     periods.push(normalized);
+   }
+   let colors=null;
+   if(data.thirdVacationColors!==undefined){
+     for(const [key,value] of Object.entries(data.thirdVacationColors)){
+       if(!Object.prototype.hasOwnProperty.call(THIRD_TURN_LABELS,key)||!thirdVacNormalizeColor(value))throw Error('invalidColor');
+     }
+     colors=thirdVacNormalizeColors(data.thirdVacationColors);
+   }
+   return {periods,colors};
+ }
+ function analyze(periods){
+   const existing=loadThirdVacations(),ids=new Map(existing.filter(v=>v.id).map(v=>[v.id,signature(v)]));
+   const sigs=new Set(existing.map(signature)), additions=[];
+   let duplicated=0,conflicts=0;
+   for(const v of periods){
+     const sig=signature(v);
+     if(v.id&&ids.has(v.id)){
+       if(ids.get(v.id)===sig)duplicated++;else conflicts++;
+       continue;
+     }
+     if(sigs.has(sig)){duplicated++;continue;}
+     additions.push(v);sigs.add(sig);if(v.id)ids.set(v.id,sig);
+   }
+   return {additions,duplicated,conflicts};
+ }
+ function refreshPreview(){
+   if(!staged)return;
+   const plan=analyze(staged.periods);
+   el('thirdVacImportSummary').textContent=T().summary(staged.periods.length,plan.additions.length,plan.duplicated,plan.conflicts);
+   el('thirdVacImportColors').disabled=!staged.colors;
+   el('thirdVacImportColors').closest('label').hidden=!staged.colors;
+ }
+ async function receiveFile(file){
+   staged=null;el('thirdVacImportPreview').hidden=true;
+   if(!file)return;
+   if(file.size>MAX_BYTES){status(T().large);return;}
+   try{
+     const raw=JSON.parse(await file.text());
+     staged=validateImport(raw);
+     el('thirdVacImportColors').checked=!!staged.colors;
+     refreshPreview();el('thirdVacImportPreview').hidden=false;status('');
+     el('thirdVacImportPreview').scrollIntoView({block:'nearest',behavior:'smooth'});
+   }catch(err){staged=null;status(T().invalid);}
+ }
+ function cancel(){staged=null;el('thirdVacImportPreview').hidden=true;status('');}
+ function commit(){
+   if(!staged)return;
+   // Re-analyze at commit time so another tab's records are not overwritten.
+   const plan=analyze(staged.periods);
+   if(!plan.additions.length&&!el('thirdVacImportColors').checked){status(T().noChanges);cancelPreviewOnly();return;}
+   try{
+     const existing=loadThirdVacations().slice();
+     const used=new Set(existing.map(x=>x.id));
+     const add=plan.additions.map(v=>{
+       let id=v.id;
+       if(!id||used.has(id)){id=makeId();while(used.has(id))id=makeId();}
+       used.add(id);
+       return {...v,id,coverages:v.coverages.map(c=>({...c,id:c.id||makeId()}))};
+     });
+     // One write for periods; colors are optional and explicitly selected by the user.
+     if(add.length)saveThirdVacations(existing.concat(add));
+     if(el('thirdVacImportColors').checked&&staged.colors)saveThirdVacColors(staged.colors);
+     renderThirdVacList();renderAll();renderYearIfOpen();renderStatsIfOpen();
+     status(T().imported(add.length,plan.duplicated,plan.conflicts));cancelPreviewOnly();
+   }catch(err){status(T().error);}
+ }
+ function cancelPreviewOnly(){staged=null;el('thirdVacImportPreview').hidden=true;}
+ panel.addEventListener('toggle',()=>{
+   const win=document.querySelector('#thirdVacationModal .third-vac-modal-window');
+   win?.classList.toggle('third-vac-transfer-expanded',panel.open);
+   if(panel.open)refresh();
+ });
+ el('thirdVacExportBtn').addEventListener('click',exportFile);
+ el('thirdVacImportBtn').addEventListener('click',()=>el('thirdVacImportFile').click());
+ el('thirdVacImportFile').addEventListener('change',async()=>{
+   const input=el('thirdVacImportFile'),file=input.files?.[0];input.value='';await receiveFile(file);
+ });
+ el('thirdVacImportConfirm').addEventListener('click',commit);
+ el('thirdVacImportCancel').addEventListener('click',cancel);
+ // Existing language system is preserved; refresh this non-translated interactive panel when language changes.
+ const originalApplyLanguage=applyLanguage;
+ applyLanguage=function(...args){const result=originalApplyLanguage(...args);refresh();return result;};
+ refresh();
+})();
+
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
 })();
 </script>
@@ -27888,5 +28109,7 @@ body.light .agenda-time-actions #agendaTimeClear { color:#9c4338; }
   window.addEventListener('orientationchange',releaseKeyboardOnRotate,{passive:true});
 })();
 </script>
+
+
 </body>
 </html>
