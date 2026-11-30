@@ -18663,6 +18663,22 @@ body.light #thirdVacationModal .third-vac-actions > #thirdVacClear {
       <button class="close-btn" data-close="helpModal" aria-label="Cerrar Ayuda">×</button>
     </div>
 
+    <!-- V5.11.8 Prueba 4: índice visible inmediatamente al abrir Ayuda. -->
+    <div class="help-index">
+      <button type="button" data-help-go="help-start">Inicio</button>
+      <button type="button" data-help-go="help-install">Instalar</button>
+      <button type="button" data-help-go="help-calendar">Calendario</button>
+      <button type="button" data-help-go="help-agenda">Agenda</button>
+      <button type="button" data-help-go="help-vacations">Vacaciones</button>
+      <button type="button" data-help-go="help-third-vac">Vacaciones de terceros</button>
+      <button type="button" data-help-go="help-workday">Jornada</button>
+      <button type="button" data-help-go="help-licenses">Licencias</button>
+      <button type="button" data-help-go="help-stats">Estadísticas</button>
+      <button type="button" data-help-go="help-pdf">Informes PDF</button>
+      <button type="button" data-help-go="help-settings">Configuración</button>
+      <button type="button" data-help-go="help-ip">Autor</button>
+    </div>
+
     <div class="help-intro">
       <div class="help-intro-logo">4×4</div>
       <div>
@@ -18735,21 +18751,6 @@ body.light #thirdVacationModal .third-vac-actions > #thirdVacClear {
         <b>Versión de la aplicación</b>
         <span>V<span id="versionLabel">5.9.5</span> · <span id="updateStatusText">Aplicación actualizada.</span></span>
       </div>
-    </div>
-
-    <div class="help-index">
-      <button type="button" data-help-go="help-start">Inicio</button>
-      <button type="button" data-help-go="help-install">Instalar</button>
-      <button type="button" data-help-go="help-calendar">Calendario</button>
-      <button type="button" data-help-go="help-agenda">Agenda</button>
-      <button type="button" data-help-go="help-vacations">Vacaciones</button>
-      <button type="button" data-help-go="help-third-vac">Vacaciones de terceros</button>
-      <button type="button" data-help-go="help-workday">Jornada</button>
-      <button type="button" data-help-go="help-licenses">Licencias</button>
-      <button type="button" data-help-go="help-stats">Estadísticas</button>
-      <button type="button" data-help-go="help-pdf">Informes PDF</button>
-      <button type="button" data-help-go="help-settings">Configuración</button>
-      <button type="button" data-help-go="help-ip">Autor</button>
     </div>
 
     <div class="help-content">
@@ -19851,8 +19852,8 @@ body.light #thirdVacationModal .third-vac-actions > #thirdVacClear {
 'use strict';
 
 const CURRENT_VERSION='5.11.8';
-const CURRENT_BUILD='5.11.8-ajustes-ayuda-globitos-prueba3'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=3; // Secuencia creciente de compilaciones dentro de 5.11.8.
+const CURRENT_BUILD='5.11.8-menu-ayuda-arriba-prueba4'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=4; // Secuencia creciente de compilaciones dentro de 5.11.8.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -25515,6 +25516,8 @@ helpBtn.onclick=()=>{
  $('#helpModal')?.classList.remove('help-author-focus');
  markHelpNewsRead();
  renderHelpNewsHistory();
+ const nav=$('#helpModal .help-index');
+ if(nav)nav.scrollLeft=0; // Reiniciar índice horizontal al abrir Ayuda.
  const hv=$('#helpVersionLabel');
  if(hv)hv.textContent=CURRENT_VERSION;
  const cv=$('#copyrightVersionLabel');
