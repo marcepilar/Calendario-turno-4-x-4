@@ -1,4 +1,4 @@
-const CACHE='turnos4x4-5.11.8-seleccion-dias-cobertura-prueba7';
+const CACHE='turnos4x4-5.11.8-francos-cobertura-prueba8';
 const ASSETS=[
   './',
   './index.html',

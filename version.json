@@ -1,6 +1,6 @@
 {
   "version": "5.11.8",
-  "build": "5.11.8-seleccion-dias-cobertura-prueba7",
+  "build": "5.11.8-francos-cobertura-prueba8",
   "updateCheck": "version-and-build",
-  "buildNumber": 7
+  "buildNumber": 8
 }
