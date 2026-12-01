@@ -1,6 +1,6 @@
 {
   "version": "5.11.9",
-  "build": "5.11.9-trineo-nevada-diaria-update-fix-prueba5",
+  "build": "5.11.9-trineo-nevada-update-fix-motorola-prueba6",
   "updateCheck": "version-and-build",
-  "buildNumber": 5
+  "buildNumber": 6
 }
