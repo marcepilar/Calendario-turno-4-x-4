@@ -1,4 +1,4 @@
-const CACHE='turnos4x4-5.11.8-menu-ayuda-arriba-prueba4';
+const CACHE='turnos4x4-5.11.8-transferencia-txt-prueba5';
 const ASSETS=[
   './',
   './index.html',
