@@ -1,6 +1,6 @@
 {
   "version": "5.11.9",
-  "build": "5.11.9-trineo-nevada-diaria-prueba4",
+  "build": "5.11.9-trineo-nevada-diaria-update-fix-prueba5",
   "updateCheck": "version-and-build",
-  "buildNumber": 4
+  "buildNumber": 5
 }

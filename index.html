@@ -19980,8 +19980,8 @@ body.light #thirdVacationModal #thirdVacCoverageLayer .coverage-picker-off-mark{
 'use strict';
 
 const CURRENT_VERSION='5.11.9';
-const CURRENT_BUILD='5.11.9-trineo-nevada-diaria-prueba4'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=4; // Secuencia creciente de compilaciones dentro de 5.11.9.
+const CURRENT_BUILD='5.11.9-trineo-nevada-diaria-update-fix-prueba5'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=5; // Secuencia creciente de compilaciones dentro de 5.11.9.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -26288,6 +26288,28 @@ let latestBuild=CURRENT_BUILD;
 let latestUpdateId='';
 let updateCheckPromise=null;
 const UPDATE_DISMISS_KEY='turno4x4.updateDismissedVersion';
+/*
+ * V5.11.9 Prueba 5: «Más tarde» se conserva entre aperturas.
+ * sessionStorage se borraba al cerrar la PWA, por lo que repetía el mismo aviso.
+ * Se guarda el identificador COMPLETO (versión|compilación), permitiendo avisar
+ * cuando haya una actualización distinta sin volver a insistir en la descartada.
+ */
+let updateDismissedFallback='';
+function getDismissedUpdateId(){
+ try{return localStorage.getItem(UPDATE_DISMISS_KEY)||updateDismissedFallback;}catch(_){
+  try{return sessionStorage.getItem(UPDATE_DISMISS_KEY)||updateDismissedFallback;}catch(__){return updateDismissedFallback;}
+ }
+}
+function setDismissedUpdateId(id){
+ updateDismissedFallback=String(id||'');
+ try{localStorage.setItem(UPDATE_DISMISS_KEY,updateDismissedFallback);}
+ catch(_){try{sessionStorage.setItem(UPDATE_DISMISS_KEY,updateDismissedFallback);}catch(__){}}
+}
+function clearDismissedUpdateId(){
+ updateDismissedFallback='';
+ try{localStorage.removeItem(UPDATE_DISMISS_KEY);}catch(_){}
+ try{sessionStorage.removeItem(UPDATE_DISMISS_KEY);}catch(_){}
+}
 
 function compareAppVersions(a,b){
  const left=String(a||'0').split('.').map(v=>Number.parseInt(v,10)||0);
@@ -26327,7 +26349,7 @@ async function checkUpdate(){
     latestVersion=remote;
     latestBuild=remoteBuild;
     latestUpdateId=remote+'|'+(remoteBuild||'');
-    const dismissed=sessionStorage.getItem(UPDATE_DISMISS_KEY);
+    const dismissed=getDismissedUpdateId();
     $('#updateVersionText').textContent=hasNewVersion
      ? `Versión ${remote} disponible.`
      : `Hay una actualización de V${remote} disponible.`;
@@ -26348,7 +26370,7 @@ async function checkUpdate(){
     latestUpdateId='';
     $('#updateBanner').classList.remove('show');
     settingsBtn.classList.remove('has-update');
-    sessionStorage.removeItem(UPDATE_DISMISS_KEY);
+    clearDismissedUpdateId();
     $('#updateStatusText').textContent='Aplicación actualizada.';
    }
   }catch(error){
@@ -26374,7 +26396,7 @@ function checkUpdatesOnResume(){
 }
 
 $('#updateLaterBtn').onclick=()=>{
- if(latestUpdateId)sessionStorage.setItem(UPDATE_DISMISS_KEY,latestUpdateId);
+ if(latestUpdateId)setDismissedUpdateId(latestUpdateId);
  $('#updateBanner').classList.remove('show');
 };
 
@@ -26383,7 +26405,7 @@ $('#updateNowBtn').onclick=async()=>{
  b.disabled=true;
  b.textContent='ACTUALIZANDO…';
  $('#updateBanner').classList.remove('show');
- sessionStorage.removeItem(UPDATE_DISMISS_KEY);
+ clearDismissedUpdateId();
  try{
   const reg=await navigator.serviceWorker?.getRegistration();
   if(reg){
