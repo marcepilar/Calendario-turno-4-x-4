@@ -1,6 +1,6 @@
 {
-  "version": "5.11.9",
-  "build": "5.11.9-estable-oficial-restaurada-build8",
+  "version": "5.11.10",
+  "build": "5.11.10-botones-planta-idioma-prueba1",
   "updateCheck": "version-and-build",
-  "buildNumber": 8
+  "buildNumber": 1
 }

@@ -18523,6 +18523,7 @@ body.light #thirdVacationModal #thirdVacCoverageLayer .coverage-picker-off-mark{
     <button id="languageCycleBtn" class="language-cycle-btn" type="button" aria-label="Seleccionar idioma" aria-haspopup="menu" aria-expanded="false" data-no-i18n="true">
       <span class="language-globe">🌐</span>
       <strong id="languageCycleLabel">ESPAÑOL</strong>
+      <span class="language-rectangle-chevron" aria-hidden="true">›</span>
     </button>
   </div>
 
@@ -19979,9 +19980,9 @@ body.light #thirdVacationModal #thirdVacCoverageLayer .coverage-picker-off-mark{
 (() => {
 'use strict';
 
-const CURRENT_VERSION='5.11.9';
-const CURRENT_BUILD='5.11.9-estable-oficial-restaurada-build8'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=8; // Secuencia creciente de compilaciones dentro de 5.11.9.
+const CURRENT_VERSION='5.11.10';
+const CURRENT_BUILD='5.11.10-botones-planta-idioma-prueba1'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=1; // Secuencia creciente de compilaciones dentro de 5.11.9.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -27577,7 +27578,7 @@ if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serv
     // Margen adicional: botones y bordes nunca contra la barra de navegación.
     const usable=Math.max(1,windowEl.clientHeight-top-bottom-7);
     const natural=Math.max(1,fitEl.scrollHeight);
-    const factor=Math.min(1,Math.max(0.68,usable/natural));
+    const factor=Math.min(1,Math.max(0.50,usable/natural));
     fitEl.style.zoom=String(Math.floor(factor*1000)/1000);
     windowEl.scrollTop=0;
     overlay.scrollTop=0;
@@ -28552,5 +28553,123 @@ body.light .agenda-time-actions #agendaTimeClear { color:#9c4338; }
  else window.addEventListener('load',afterReady,{once:true});
 })();
 </script>
+<style id="settings-planta-idioma-rectangulares-v51110-p1">
+/* V5.11.10 Prueba 1. SOLO los controles Planta/Ubicación e Idioma.
+   Respeta el ajuste dinámico de altura de la ventana de Configuración. */
+#settingsModal .plant-setting,
+#settingsModal .language-setting{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,48%)!important;
+  align-items:center!important;
+  gap:7px!important;
+  min-width:0!important;
+  min-height:45px!important;
+  padding:4px 8px!important;
+  margin:0 0 3px!important;
+  box-sizing:border-box!important;
+}
+#settingsModal .plant-setting-copy,
+#settingsModal .language-setting-copy {min-width:0!important;overflow:hidden;}
+#settingsModal .plant-setting-copy b,
+#settingsModal .language-setting-copy b{
+  font-size:10px!important;
+  line-height:1.15!important;
+  overflow-wrap:normal;
+}
+#settingsModal .plant-setting-copy small,
+#settingsModal .language-setting-copy small{font-size:7.3px!important;line-height:1.15!important;}
+#settingsModal #plantSelectBtn,
+#settingsModal #languageCycleBtn{
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  height:38px!important;
+  min-height:38px!important;
+  max-height:38px!important;
+  padding:0 9px!important;
+  margin:0!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:6px!important;
+  border-radius:11px!important;
+  border:1px solid rgba(113,180,248,.49)!important;
+  color:var(--text)!important;
+  background:linear-gradient(180deg,rgba(65,117,160,.54) 0%,rgba(21,62,103,.80) 48%,rgba(11,39,76,.96) 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(214,244,255,.18),inset 0 -1px 0 rgba(0,0,0,.20),0 3px 8px rgba(0,13,34,.22)!important;
+  text-shadow:0 1px 0 rgba(0,0,0,.20);
+  white-space:nowrap;
+  overflow:hidden;
+  transition:filter .12s ease,transform .12s ease;
+}
+#settingsModal #plantSelectBtn:active,
+#settingsModal #languageCycleBtn:active{transform:translateY(1px)!important;filter:brightness(1.15)!important;}
+#settingsModal #plantSelectBtn:focus-visible,
+#settingsModal #languageCycleBtn:focus-visible{outline:2px solid #56d7ed!important;outline-offset:2px!important;}
+#settingsModal #plantSelectBtn strong,
+#settingsModal #languageCycleBtn strong{
+  flex:1 1 auto;
+  min-width:0!important;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  text-align:center;
+  font-size:9.4px!important;
+  line-height:1.1;
+  font-weight:900!important;
+  letter-spacing:.01em;
+}
+#settingsModal #plantSelectBtn .plant-flag,
+#settingsModal #languageCycleBtn .language-globe{flex:0 0 auto;font-size:14px!important;line-height:1!important;}
+#settingsModal #plantSelectBtn .plant-chevron,
+#settingsModal #languageCycleBtn .language-rectangle-chevron{
+  flex:0 0 auto;
+  font-size:17px!important;
+  line-height:1!important;
+  font-weight:800;
+  color:#b9dcfc;
+  transform:none;
+}
+body.light #settingsModal #plantSelectBtn,
+body.light #settingsModal #languageCycleBtn{
+  background:linear-gradient(180deg,#f7fcff,#dcecf9 60%,#c5e0f2)!important;
+  color:#173350!important;
+  border-color:#86b9dc!important;
+  text-shadow:none;
+  box-shadow:inset 0 1px 0 #fff,0 3px 9px rgba(35,79,112,.13)!important;
+}
+body.light #settingsModal #plantSelectBtn .plant-chevron,
+body.light #settingsModal #languageCycleBtn .language-rectangle-chevron{color:#3575a5;}
+body.dark-blue #settingsModal #plantSelectBtn,
+body.dark-blue #settingsModal #languageCycleBtn{
+  background:linear-gradient(180deg,#2c5989,#143a6c 55%,#0e2850)!important;
+  border-color:rgba(107,182,253,.50)!important;
+}
+@media(max-width:345px){
+  #settingsModal .plant-setting,
+  #settingsModal .language-setting{
+    grid-template-columns:minmax(0,1fr) minmax(0,51%)!important;
+    padding-left:6px!important;
+    padding-right:6px!important;
+    gap:5px!important;
+  }
+  #settingsModal #plantSelectBtn,
+  #settingsModal #languageCycleBtn{padding:0 6px!important;gap:3px!important;}
+  #settingsModal #plantSelectBtn strong,
+  #settingsModal #languageCycleBtn strong{font-size:8.8px!important;letter-spacing:0!important;}
+  #settingsModal #plantSelectBtn .plant-flag,
+  #settingsModal #languageCycleBtn .language-globe{font-size:12px!important;}
+  #settingsModal #plantSelectBtn .plant-chevron,
+  #settingsModal #languageCycleBtn .language-rectangle-chevron{font-size:15px!important;}
+}
+/* Pantallas de poca altura: se evita quitar espacio a los botones inferiores. */
+@media(max-height:680px){
+  #settingsModal .plant-setting,
+  #settingsModal .language-setting{min-height:40px!important;padding-top:3px!important;padding-bottom:3px!important;margin-bottom:2px!important;}
+  #settingsModal #plantSelectBtn,
+  #settingsModal #languageCycleBtn{height:34px!important;min-height:34px!important;max-height:34px!important;}
+}
+</style>
+
 </body>
 </html>
