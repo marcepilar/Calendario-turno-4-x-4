@@ -1,6 +1,6 @@
 {
   "version": "5.11.8",
-  "build": "5.11.8-coberturas-marcadas-prueba6",
+  "build": "5.11.8-seleccion-dias-cobertura-prueba7",
   "updateCheck": "version-and-build",
-  "buildNumber": 6
+  "buildNumber": 7
 }

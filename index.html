@@ -18284,6 +18284,24 @@ body.light #thirdVacationModal .coverage-picker-days button.already-covered:not(
 body.light #thirdVacationModal .coverage-picker-legend-mark{background:#d8f5ec;color:#08726b;border-color:#40ad9f;}
 @media(max-width:360px){#thirdVacationModal .coverage-picker-days button.already-covered::after{right:2px;bottom:0;font-size:9px;width:10px;height:10px;}}
 </style>
+<style id="coverage-multidate-v5118-p7">
+#thirdVacationModal #thirdVacCoverageLayer .coverage-mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--panel2);border:1px solid var(--line);padding:5px;border-radius:13px;}
+#thirdVacationModal #thirdVacCoverageLayer .coverage-mode-switch button{border:1px solid transparent;border-radius:10px;background:transparent;color:var(--muted);padding:9px 5px;font-size:12px;font-weight:850;min-height:40px;line-height:1.25;}
+#thirdVacationModal #thirdVacCoverageLayer .coverage-mode-switch button.active{background:linear-gradient(110deg,#39cfbb,#46aef6);color:#072d36;border-color:rgba(255,255,255,.28);box-shadow:0 4px 14px rgba(39,170,205,.15);}
+#thirdVacationModal #thirdVacCoverageLayer .coverage-mode-hint{font-size:11px;line-height:1.4;color:var(--muted);margin:0;padding:0 3px;}
+#thirdVacationModal #thirdVacCoverageLayer[data-date-mode="days"] .coverage-range-only{display:none!important;}
+#thirdVacationModal #thirdVacCoverageLayer[data-date-mode="days"] .coverage-picker-actions{display:none!important;}
+#thirdVacationModal #thirdVacCoverageLayer[data-date-mode="range"] .coverage-multi-summary{display:none!important;}
+#thirdVacationModal #thirdVacCoverageLayer .coverage-multi-summary{display:flex;gap:7px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:11px;background:var(--panel2);padding:7px 9px;color:var(--text);font-size:11px;line-height:1.3;min-width:0;}
+#thirdVacationModal #thirdVacCoverageLayer .coverage-multi-summary span{overflow-wrap:anywhere;min-width:0;}
+#thirdVacationModal #thirdVacCoverageLayer .coverage-multi-summary button{flex:none;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font-size:10px;font-weight:850;padding:8px;min-height:34px;}
+#thirdVacationModal #thirdVacCoverageLayer .coverage-picker-days button.selected-multi:not(:disabled){background:#39ceb4!important;border-color:#39ceb4!important;color:#063039!important;box-shadow:inset 0 0 0 1px rgba(6,48,57,.2);}
+#thirdVacationModal #thirdVacCoverageLayer .coverage-picker-days button.covered-by-other:not(.selected-multi){opacity:.72;}
+#thirdVacationModal #thirdVacCoverageLayer .coverage-picker-days button.selected-multi::before{content:'•';position:absolute;bottom:0;right:4px;font-size:12px;line-height:1;color:#063039;}
+#thirdVacationModal #thirdVacCoverageLayer .coverage-picker-days button.already-covered.selected-multi::after{color:#07343b;}
+#thirdVacationModal #thirdVacCoverageLayer .coverage-picker-days button{touch-action:manipulation;}
+@media(max-width:360px){#thirdVacationModal #thirdVacCoverageLayer .coverage-mode-switch button{font-size:11px;min-height:38px;}#thirdVacationModal #thirdVacCoverageLayer .coverage-mode-hint{font-size:10px;}}
+</style>
 </head>
 <body class="notranslate">
 <!-- V5.11.6 Prueba 2 · Recordatorio mensual de soporte: sin modificar registros de usuario. -->
@@ -18966,7 +18984,8 @@ body.light #thirdVacationModal .coverage-picker-legend-mark{background:#d8f5ec;c
           <p>En el celular receptor, descargá o guardá el archivo TXT. No intentes abrirlo con otro programa: desde esta app tocá IMPORTAR ARCHIVO y buscalo en Archivos o Descargas. Los archivos JSON anteriores también siguen siendo compatibles.</p>
           
           <p class="help-tip">El selector de fechas respeta los temas Claro, Dark y Dark Blue y funciona en los seis idiomas.</p>
-          <p class="coverage-help-text">Coberturas: en cada período de vacaciones tocá Asignar cobertura. Elegí personal interno (turno y nombre opcional) o empresa tercerizada (empresa obligatoria y persona opcional), cargá las fechas efectivas y guardá. Podés dividir un período entre varios responsables. El calendario identifica días con cobertura mediante ✓ y el detalle muestra quién cubre. El resumen de jornadas programadas distingue días asignados y sin asignar según el ciclo original; los francos no se consideran pendientes. Esta información se incluye en las copias de seguridad; no modifica turnos ni asigna reemplazos automáticamente.</p>
+          <p class="coverage-help-text">Ahora podés tocar días sueltos en el calendario de Asignar cobertura. Cada toque marca o desmarca un día, incluso si no es consecutivo. Los días con ✓ ya están asignados. Si necesitás un período continuo, elegí Desde / Hasta. Al guardar se conservan las fechas exactas y también se transfieren en el archivo de vacaciones de terceros.</p>
+        <p class="coverage-help-text">Coberturas: en cada período de vacaciones tocá Asignar cobertura. Elegí personal interno (turno y nombre opcional) o empresa tercerizada (empresa obligatoria y persona opcional), cargá las fechas efectivas y guardá. Podés dividir un período entre varios responsables. El calendario identifica días con cobertura mediante ✓ y el detalle muestra quién cubre. El resumen de jornadas programadas distingue días asignados y sin asignar según el ciclo original; los francos no se consideran pendientes. Esta información se incluye en las copias de seguridad; no modifica turnos ni asigna reemplazos automáticamente.</p>
         </div>
       </section>
 
@@ -19489,13 +19508,18 @@ body.light #thirdVacationModal .coverage-picker-legend-mark{background:#d8f5ec;c
       <section class="coverage-dialog" role="dialog" aria-modal="true" aria-labelledby="coverageTitle">
         <div class="coverage-dialog-header"><h3 id="coverageTitle"></h3><button id="coverageClose" class="close-btn" type="button" aria-label="Cerrar">×</button></div>
         <div id="coverageContext" class="coverage-context"></div>
+        <div class="coverage-mode-switch" role="group" id="coverageModeSwitch" aria-label="Elegir método de fechas">
+          <button type="button" id="coverageModeDays" class="active" aria-pressed="true"></button>
+          <button type="button" id="coverageModeRange" aria-pressed="false"></button>
+        </div>
+        <p id="coverageModeHint" class="coverage-mode-hint"></p>
         <div class="coverage-fields">
           <label class="full"><span data-cover-label="type"></span><select id="coverageType"><option value="internal"></option><option value="external"></option></select></label>
           <label id="coverageInternalLabel"><span data-cover-label="turn"></span><select id="coverageTurn"><option value="T1">T1</option><option value="T2">T2</option><option value="T3">T3</option><option value="T4">T4</option><option value="T5F">T5 FIJO</option><option value="T5U">T5 UNO</option><option value="T5D">T5 DOS</option></select></label>
           <label id="coverageCompanyLabel" hidden><span data-cover-label="company"></span><input id="coverageCompany" type="text" maxlength="80" autocomplete="off"></label>
           <label id="coveragePersonLabel"><span data-cover-label="person"></span><input id="coveragePerson" type="text" maxlength="70" autocomplete="off"></label>
-          <label><span data-cover-label="from"></span><button type="button" class="coverage-date-btn" id="coverageStartBtn"></button></label>
-          <label><span data-cover-label="until"></span><button type="button" class="coverage-date-btn" id="coverageEndBtn"></button></label>
+          <label class="coverage-range-only"><span data-cover-label="from"></span><button type="button" class="coverage-date-btn" id="coverageStartBtn"></button></label>
+          <label class="coverage-range-only"><span data-cover-label="until"></span><button type="button" class="coverage-date-btn" id="coverageEndBtn"></button></label>
         </div>
         <div id="coveragePicker" class="coverage-picker" hidden>
           <div class="coverage-picker-head"><button type="button" id="coveragePrevMonth" aria-label="Mes anterior">‹</button><b id="coverageMonth"></b><button type="button" id="coverageNextMonth" aria-label="Mes siguiente">›</button></div>
@@ -19503,6 +19527,7 @@ body.light #thirdVacationModal .coverage-picker-legend-mark{background:#d8f5ec;c
           <div class="coverage-picker-legend" id="coveragePickerLegend"><span class="coverage-picker-legend-mark" aria-hidden="true">✓</span><span id="coveragePickerLegendLabel"></span></div>
           <div class="coverage-picker-actions"><button type="button" id="coverageToday"></button><button type="button" id="coverageCancel"></button><button type="button" id="coverageApply" class="apply"></button></div>
         </div>
+        <div id="coverageMultiSummary" class="coverage-multi-summary" aria-live="polite" role="status"><span id="coverageMultiSummaryText"></span><button type="button" id="coverageMultiClear"></button></div>
         <div class="coverage-buttons"><button type="button" class="btn-secondary" id="coverageClear"></button><button type="button" class="btn-primary" id="coverageSave"></button></div>
         <b id="coverageSavedTitle" style="font-size:13px"></b><div id="coverageEditorStatus" class="coverage-editor-status"></div><div class="coverage-list" id="coverageList"></div>
         <div id="coverageNote" class="coverage-note"></div>
@@ -19897,8 +19922,8 @@ body.light #thirdVacationModal .coverage-picker-legend-mark{background:#d8f5ec;c
 'use strict';
 
 const CURRENT_VERSION='5.11.8';
-const CURRENT_BUILD='5.11.8-coberturas-marcadas-prueba6'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=6; // Secuencia creciente de compilaciones dentro de 5.11.8.
+const CURRENT_BUILD='5.11.8-seleccion-dias-cobertura-prueba7'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=7; // Secuencia creciente de compilaciones dentro de 5.11.8.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -23485,6 +23510,20 @@ const COVER_TEXT={
  de:{coverage:'Vertretung',assign:'ZUTEILEN',title:'Vertretung zuweisen',type:'Vertretungsart',internal:'Eigenes Personal',external:'Fremdfirma',turn:'Schicht der Vertretung',company:'Auftragnehmer',person:'Vertretende Person (optional)',from:'Von',until:'Bis',clear:'LEEREN',save:'SPEICHERN',saved:'Gespeicherte Vertretungen',none:'Keine Vertretung zugewiesen.',unassigned:'Nicht zugewiesen',today:'HEUTE',cancel:'ABBRECHEN',apply:'ÜBERNEHMEN',close:'Schließen',delete:'Löschen',confirmDelete:'Diese Vertretung löschen?',companyRequired:'Bitte Namen der Fremdfirma eingeben.',dateInvalid:'Gültige Daten innerhalb des Urlaubszeitraums wählen.',rangeConflict:'Bitte Vertretungen außerhalb des neuen Urlaubszeitraums zuerst ändern oder löschen.',saveError:'Vertretung konnte nicht gespeichert werden.',note:'Nur tatsächliche Einsatztage eintragen. Freie Tage werden nicht automatisch zugeteilt; Schichten bleiben unverändert.',personPlaceholder:'Name (falls bekannt)',companyPlaceholder:'Name der Firma'},
  it:{coverage:'Copertura',assign:'ASSEGNA',title:'Assegna copertura',type:'Tipo di copertura',internal:'Personale interno',external:'Impresa esterna',turn:'Turno di copertura',company:'Impresa incaricata',person:'Persona incaricata (facoltativo)',from:'Da',until:'A',clear:'PULISCI',save:'SALVA',saved:'Coperture registrate',none:'Nessuna copertura assegnata.',unassigned:'Non assegnata',today:'OGGI',cancel:'ANNULLA',apply:'APPLICA',close:'Chiudi',delete:'Elimina',confirmDelete:'Eliminare questa copertura?',companyRequired:"Inserisci il nome dell'impresa esterna.",dateInvalid:'Seleziona date valide nel periodo di ferie.',rangeConflict:'Modifica o elimina le coperture fuori dal nuovo periodo di ferie.',saveError:'Impossibile salvare la copertura.',note:'Inserisci solo i giorni di copertura effettiva. I riposi non sono assegnati automaticamente e i turni non cambiano.',personPlaceholder:'Nome (se noto)',companyPlaceholder:"Nome dell'impresa"}
 };
+const COVER_MULTI_TEXT={
+ es:{method:'Método de selección de fechas',days:'Elegir días',range:'Desde / Hasta',hintDays:'Tocá cada día que querés cubrir. Otro toque lo desmarca. ✓ indica una cobertura ya guardada.',hintRange:'Elegí Desde y Hasta para asignar todos los días consecutivos del intervalo.',selected:'Días elegidos',clear:'QUITAR SELECCIÓN',none:'Ningún día elegido',required:'Seleccioná al menos un día.',occupied:'Uno o más días ya tienen cobertura asignada. Editá o eliminá la asignación anterior.',oneDay:'día',manyDays:'días'},
+ en:{method:'Date selection method',days:'Choose days',range:'From / Until',hintDays:'Tap each day to cover. Tap again to remove it. ✓ indicates coverage already saved.',hintRange:'Choose From and Until to cover every consecutive day in the range.',selected:'Selected days',clear:'CLEAR SELECTION',none:'No days selected',required:'Choose at least one day.',occupied:'One or more days are already covered. Edit or remove the previous assignment.',oneDay:'day',manyDays:'days'},
+ pt:{method:'Método de seleção de datas',days:'Escolher dias',range:'De / Até',hintDays:'Toque em cada dia a cobrir; toque novamente para retirar. ✓ indica cobertura já salva.',hintRange:'Escolha De e Até para cobrir todos os dias consecutivos do intervalo.',selected:'Dias selecionados',clear:'LIMPAR SELEÇÃO',none:'Nenhum dia selecionado',required:'Selecione ao menos um dia.',occupied:'Um ou mais dias já têm cobertura. Edite ou exclua a atribuição anterior.',oneDay:'dia',manyDays:'dias'},
+ fr:{method:'Méthode de sélection des dates',days:'Choisir les jours',range:'Du / Au',hintDays:'Touchez chaque jour à couvrir. Un deuxième appui le retire. ✓ indique un remplacement enregistré.',hintRange:'Choisissez Du et Au pour couvrir tous les jours consécutifs.',selected:'Jours choisis',clear:'EFFACER LA SÉLECTION',none:'Aucun jour choisi',required:'Choisissez au moins un jour.',occupied:'Un ou plusieurs jours sont déjà couverts. Modifiez ou supprimez l’attribution précédente.',oneDay:'jour',manyDays:'jours'},
+ de:{method:'Methode der Datumsauswahl',days:'Tage wählen',range:'Von / Bis',hintDays:'Tippe auf einzelne Vertretungstage; erneutes Tippen hebt die Auswahl auf. ✓ zeigt bereits erfasste Tage.',hintRange:'Von und Bis wählen, um alle aufeinanderfolgenden Tage zu erfassen.',selected:'Gewählte Tage',clear:'AUSWAHL LÖSCHEN',none:'Keine Tage gewählt',required:'Mindestens einen Tag wählen.',occupied:'Ein oder mehrere Tage sind bereits abgedeckt. Vorherige Zuweisung bearbeiten oder löschen.',oneDay:'Tag',manyDays:'Tage'},
+ it:{method:'Metodo di selezione delle date',days:'Scegli giorni',range:'Da / A',hintDays:'Tocca ogni giorno da coprire; tocca di nuovo per deselezionarlo. ✓ indica copertura salvata.',hintRange:'Scegli Da e A per coprire tutti i giorni consecutivi.',selected:'Giorni scelti',clear:'AZZERA SELEZIONE',none:'Nessun giorno scelto',required:'Seleziona almeno un giorno.',occupied:'Uno o più giorni hanno già una copertura. Modifica o elimina l’assegnazione precedente.',oneDay:'giorno',manyDays:'giorni'}
+};
+function coverageMultiText(key){return (COVER_MULTI_TEXT[appLanguage]||COVER_MULTI_TEXT.es)[key]||COVER_MULTI_TEXT.es[key]||key;}
+Object.assign(I18N.en, {"Ahora podés tocar días sueltos en el calendario de Asignar cobertura. Cada toque marca o desmarca un día, incluso si no es consecutivo. Los días con ✓ ya están asignados. Si necesitás un período continuo, elegí Desde / Hasta. Al guardar se conservan las fechas exactas y también se transfieren en el archivo de vacaciones de terceros.":"You can now tap individual days in the Assign coverage calendar. Each tap selects or removes a day, even if the days are not consecutive. Days with ✓ are already assigned. For a continuous period, choose From / Until. Saving preserves the exact dates, including in the coworkers’ vacation transfer file."});
+Object.assign(I18N.pt, {"Ahora podés tocar días sueltos en el calendario de Asignar cobertura. Cada toque marca o desmarca un día, incluso si no es consecutivo. Los días con ✓ ya están asignados. Si necesitás un período continuo, elegí Desde / Hasta. Al guardar se conservan las fechas exactas y también se transfieren en el archivo de vacaciones de terceros.":"Agora você pode tocar dias separados no calendário de Atribuir cobertura. Cada toque seleciona ou retira um dia, mesmo que não sejam consecutivos. Dias com ✓ já estão atribuídos. Para um período contínuo, escolha De / Até. As datas exatas são salvas e transferidas no arquivo de férias de colegas."});
+Object.assign(I18N.fr, {"Ahora podés tocar días sueltos en el calendario de Asignar cobertura. Cada toque marca o desmarca un día, incluso si no es consecutivo. Los días con ✓ ya están asignados. Si necesitás un período continuo, elegí Desde / Hasta. Al guardar se conservan las fechas exactas y también se transfieren en el archivo de vacaciones de terceros.":"Vous pouvez désormais toucher des jours isolés dans le calendrier Attribuer un remplacement. Chaque appui ajoute ou retire un jour, même non consécutif. Les jours avec ✓ sont déjà attribués. Pour une période continue, choisissez Du / Au. Les dates exactes sont enregistrées et transférées avec le fichier des congés des collègues."});
+Object.assign(I18N.de, {"Ahora podés tocar días sueltos en el calendario de Asignar cobertura. Cada toque marca o desmarca un día, incluso si no es consecutivo. Los días con ✓ ya están asignados. Si necesitás un período continuo, elegí Desde / Hasta. Al guardar se conservan las fechas exactas y también se transfieren en el archivo de vacaciones de terceros.":"Im Kalender Vertretung zuweisen kannst du nun einzelne, auch nicht aufeinanderfolgende Tage antippen. Jedes Tippen wählt einen Tag aus oder hebt die Auswahl auf. Tage mit ✓ sind bereits zugewiesen. Für einen zusammenhängenden Zeitraum Von / Bis wählen. Die genauen Tage werden gespeichert und mit der Kollegenurlaubsdatei übertragen."});
+Object.assign(I18N.it, {"Ahora podés tocar días sueltos en el calendario de Asignar cobertura. Cada toque marca o desmarca un día, incluso si no es consecutivo. Los días con ✓ ya están asignados. Si necesitás un período continuo, elegí Desde / Hasta. Al guardar se conservan las fechas exactas y también se transfieren en el archivo de vacaciones de terceros.":"Ora puoi toccare singoli giorni nel calendario Assegna copertura. Ogni tocco seleziona o deseleziona un giorno, anche non consecutivo. I giorni con ✓ sono già assegnati. Per un periodo continuo scegli Da / A. Le date esatte vengono salvate e trasferite nel file delle ferie dei colleghi."});
 function coverageText(key){return (COVER_TEXT[appLanguage]||COVER_TEXT.es)[key]||COVER_TEXT.es[key]||key;}
 function thirdVacNormalizeCoverage(c,vacStart,vacEnd){
  if(!c||typeof c!=='object')return null;
@@ -23495,11 +23534,25 @@ function thirdVacNormalizeCoverage(c,vacStart,vacEnd){
  const turn=String(c.turn||'T1');
  if(type==='external'&&!company)return null;
  if(type==='internal'&&!THIRD_TURN_LABELS[turn])return null;
- return {id:String(c.id||''),type,turn:type==='internal'?turn:'',company:type==='external'?company:'',person:String(c.person||'').trim().slice(0,70),start,end};
+ let explicitDays=null;
+ if(c.days!==undefined){
+   if(!Array.isArray(c.days)||!c.days.length||c.days.length>730)return null;
+   const unique=[...new Set(c.days)];
+   if(unique.some(day=>typeof day!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(day)||day<vacStart||day>vacEnd||dateKey(thirdVacIsoToDate(day))!==day))return null;
+   explicitDays=unique.sort();
+ }
+ const normalized={id:String(c.id||''),type,turn:type==='internal'?turn:'',company:type==='external'?company:'',person:String(c.person||'').trim().slice(0,70),start:explicitDays?explicitDays[0]:start,end:explicitDays?explicitDays[explicitDays.length-1]:end};
+ if(explicitDays)normalized.days=explicitDays;
+ return normalized;
 }
-function coverageForDay(v,iso){return (v.coverages||[]).filter(c=>c.start<=iso&&c.end>=iso);}
+function coverageForDay(v,iso){return (v.coverages||[]).filter(c=>c.start<=iso&&c.end>=iso&&(!Array.isArray(c.days)||c.days.includes(iso)));}
+function coverageDatesLabel(c){
+ if(!Array.isArray(c.days))return `${thirdVacIsoToDisplay(c.start)} – ${thirdVacIsoToDisplay(c.end)}`;
+ const count=c.days.length,preview=c.days.slice(0,5).map(thirdVacIsoToDisplay).join(' · ');
+ return `${count} ${coverageText(count===1?'oneDay':'manyDays')}: ${preview}${count>5?' … +'+(count-5):''}`;
+}
 function coverageWho(c){const base=c.type==='external'?`🏢 ${c.company}`:`${THIRD_TURN_LABELS[c.turn]||c.turn}`;return base+(c.person?` · ${c.person}`:'');}
-function coverageItemSummary(v){return (v.coverages||[]).length?(v.coverages||[]).map(c=>`${coverageWho(c)} (${thirdVacIsoToDisplay(c.start)}–${thirdVacIsoToDisplay(c.end)})`).join(' / '):coverageText('unassigned');}
+function coverageItemSummary(v){return (v.coverages||[]).length?(v.coverages||[]).map(c=>`${coverageWho(c)} (${coverageDatesLabel(c)})`).join(' / '):coverageText('unassigned');}
 /* Prueba 16: todos los indicadores son de presentación; el almacenamiento no cambia. */
 const COVER_VISUAL_TEXT={"es":{"internalLabel":"Interna","externalLabel":"Tercerizada","notAssigned":"Sin asignar","assigned":"Con cobertura","shifts":"Jornadas programadas","outstanding":"Sin asignar en jornadas","dayOff":"Franco programado","onOff":"Cobertura registrada en franco","outOf":"de","scheduledNote":"Según el ciclo original del turno; no contempla cambios manuales. Los francos no son pendientes.","coverInfo":"Cobertura registrada","internalType":"Interna","externalType":"Tercerizada","noRecord":"Sin cobertura registrada","shortMark":"Cobertura registrada: tocá el día para ver quién cubre","itemInfo":"Distribución de fechas del período","assignedDates":"fechas con cobertura","unassignedDates":"fechas sin registro","notNeeded":"Sin cobertura registrada; confirmar si necesita reemplazo"},"en":{"internalLabel":"Internal","externalLabel":"Contractor","notAssigned":"Unassigned","assigned":"Covered","shifts":"Scheduled workdays","outstanding":"Unassigned workdays","dayOff":"Scheduled day off","onOff":"Coverage logged on a day off","outOf":"of","scheduledNote":"Based on the original shift cycle; manual changes are not included. Days off are not pending.","coverInfo":"Recorded coverage","internalType":"Internal","externalType":"Contractor","noRecord":"No coverage recorded","shortMark":"Coverage logged: tap the date to see who covers","itemInfo":"Dates across the period","assignedDates":"dates with coverage","unassignedDates":"dates without records","notNeeded":"No coverage recorded; check whether a replacement is needed"},"pt":{"internalLabel":"Interna","externalLabel":"Terceirizada","notAssigned":"Sem atribuição","assigned":"Cobertas","shifts":"Jornadas programadas","outstanding":"Jornadas sem atribuição","dayOff":"Folga programada","onOff":"Cobertura registrada em folga","outOf":"de","scheduledNote":"Segundo o ciclo original do turno; alterações manuais não incluídas. Folgas não são pendências.","coverInfo":"Cobertura registrada","internalType":"Interna","externalType":"Terceirizada","noRecord":"Sem cobertura registrada","shortMark":"Cobertura registrada: toque no dia para ver o responsável","itemInfo":"Distribuição das datas do período","assignedDates":"datas com cobertura","unassignedDates":"datas sem registro","notNeeded":"Sem cobertura registrada; confirme se precisa de substituto"},"fr":{"internalLabel":"Interne","externalLabel":"Prestataire","notAssigned":"Non attribués","assigned":"Couverts","shifts":"Jours de travail prévus","outstanding":"Jours non attribués","dayOff":"Repos prévu","onOff":"Couverture enregistrée sur un repos","outOf":"sur","scheduledNote":"Selon le cycle de travail initial, sans modifications manuelles. Les repos ne sont pas en attente.","coverInfo":"Couverture enregistrée","internalType":"Interne","externalType":"Prestataire","noRecord":"Aucune couverture enregistrée","shortMark":"Couverture enregistrée : touchez le jour pour voir le remplaçant","itemInfo":"Répartition des dates de la période","assignedDates":"dates couvertes","unassignedDates":"dates sans saisie","notNeeded":"Pas de couverture enregistrée ; vérifier si un remplacement est nécessaire"},"de":{"internalLabel":"Intern","externalLabel":"Fremdfirma","notAssigned":"Nicht zugewiesen","assigned":"Abgedeckt","shifts":"Geplante Arbeitstage","outstanding":"Arbeitstage ohne Zuweisung","dayOff":"Geplanter freier Tag","onOff":"Vertretung am freien Tag erfasst","outOf":"von","scheduledNote":"Auf Basis des ursprünglichen Schichtzyklus, ohne manuelle Änderungen. Freie Tage gelten nicht als offen.","coverInfo":"Erfasste Vertretung","internalType":"Intern","externalType":"Fremdfirma","noRecord":"Keine Vertretung erfasst","shortMark":"Vertretung erfasst: Tag antippen für Details","itemInfo":"Datumsverteilung des Zeitraums","assignedDates":"Tage mit Vertretung","unassignedDates":"Tage ohne Eintrag","notNeeded":"Keine Vertretung erfasst; prüfen, ob Ersatz nötig ist"},"it":{"internalLabel":"Interna","externalLabel":"Ditta esterna","notAssigned":"Non assegnati","assigned":"Coperti","shifts":"Giornate lavorative previste","outstanding":"Giornate non assegnate","dayOff":"Riposo previsto","onOff":"Copertura registrata durante il riposo","outOf":"di","scheduledNote":"In base al ciclo originale del turno, senza modifiche manuali. I riposi non sono pendenti.","coverInfo":"Copertura registrata","internalType":"Interna","externalType":"Ditta esterna","noRecord":"Nessuna copertura registrata","shortMark":"Copertura registrata: tocca il giorno per i dettagli","itemInfo":"Distribuzione delle date del periodo","assignedDates":"date con copertura","unassignedDates":"date senza registrazione","notNeeded":"Nessuna copertura registrata; verificare se serve un sostituto"}};
 function coverVisualText(key){return (COVER_VISUAL_TEXT[appLanguage]||COVER_VISUAL_TEXT.es)[key]||COVER_VISUAL_TEXT.es[key]||key;}
@@ -23546,7 +23599,7 @@ function coveragePeopleMarkup(v){
  if(!entries.length)return `<div class="coverage-person-chip">${escapeHtml(coverVisualText('noRecord'))}</div>`;
  return entries.map(c=>`<span class="coverage-person-chip ${c.type==='external'?'external':'internal'}">
  <strong>${c.type==='external'?'🏢':'👤'} ${escapeHtml(coverVisualText(c.type==='external'?'externalType':'internalType'))}</strong>
- <span class="chip-who">${escapeHtml(coverageWho(c))} · ${escapeHtml(thirdVacIsoToDisplay(c.start))}–${escapeHtml(thirdVacIsoToDisplay(c.end))}</span></span>`).join('');
+ <span class="chip-who">${escapeHtml(coverageWho(c))} · ${escapeHtml(coverageDatesLabel(c))}</span></span>`).join('');
 }
 function coverageDayMarkerClass(items,iso){
  const covers=items.flatMap(v=>coverageForDay(v,iso));
@@ -23555,7 +23608,29 @@ function coverageDayMarkerClass(items,iso){
  return ext&&int?'both':ext?'external':'internal';
 }
 
-let coverageVacationId=null, coverageEditingId=null,coveragePickerState={field:null,value:'',year:0,month:0};
+let coverageVacationId=null,coverageEditingId=null,coveragePickerState={field:null,value:'',year:0,month:0};
+let coverageSelectionMode='days',coverageSelectedDays=[];
+function coverageSelectionSummary(){
+ const el=$('#coverageMultiSummaryText');if(!el)return;
+ el.textContent=coverageSelectedDays.length?`${coverageMultiText('selected')}: ${coverageSelectedDays.length} · ${coverageSelectedDays.slice(0,5).map(thirdVacIsoToDisplay).join(' · ')}${coverageSelectedDays.length>5?' …':''}`:coverageMultiText('none');
+}
+function coverageSetMode(mode){
+ coverageSelectionMode=mode==='range'?'range':'days';
+ const layer=$('#thirdVacCoverageLayer');if(!layer)return;
+ layer.dataset.dateMode=coverageSelectionMode;
+ const days=coverageSelectionMode==='days';
+ $('#coverageModeDays').classList.toggle('active',days);$('#coverageModeRange').classList.toggle('active',!days);
+ $('#coverageModeDays').setAttribute('aria-pressed',String(days));$('#coverageModeRange').setAttribute('aria-pressed',String(!days));
+ $('#coverageModeHint').textContent=coverageMultiText(days?'hintDays':'hintRange');
+ if(days){
+   const v=coverageEditingVacation();
+   const d=thirdVacIsoToDate(coverageSelectedDays[0]||v?.start)||new Date();
+   coveragePickerState={field:'multi',value:'',year:d.getFullYear(),month:d.getMonth()};
+   $('#coveragePicker').hidden=false;
+   coverageRenderPicker();
+ }else coverageClosePicker(true);
+ coverageSelectionSummary();
+}
 function coverageEditingVacation(){return loadThirdVacations().find(v=>v.id===coverageVacationId)||null;}
 function coverageRefreshLabels(){
  const layer=$('#thirdVacCoverageLayer');if(!layer)return;
@@ -23569,6 +23644,11 @@ function coverageRefreshLabels(){
  $('#coverageSave').textContent=coverageText('save');
  $('#coverageSavedTitle').textContent=coverageText('saved');
  $('#coverageNote').textContent=coverageText('note');
+ $('#coverageModeDays').textContent=coverageMultiText('days');$('#coverageModeRange').textContent=coverageMultiText('range');
+ $('#coverageMultiClear').textContent=coverageMultiText('clear');
+ $('#coverageModeHint').textContent=coverageMultiText(coverageSelectionMode==='days'?'hintDays':'hintRange');
+ $('#coverageModeSwitch').setAttribute('aria-label',coverageMultiText('method'));
+ coverageSelectionSummary();
  $('#coverageClose').setAttribute('aria-label',coverageText('close'));
  coverageRenderList();
  if(!$('#coveragePicker').hidden)coverageRenderPicker();
@@ -23579,7 +23659,7 @@ function coverageResetForm(){
  coverageEditingId=null; const v=coverageEditingVacation();if(!v)return;
  $('#coverageType').value='internal';$('#coverageTurn').value='T1';$('#coveragePerson').value='';$('#coverageCompany').value='';
  $('#coverageStartBtn').dataset.iso=v.start;$('#coverageEndBtn').dataset.iso=v.end;
- coverageSetType();coverageShowDates();coverageClosePicker();
+ coverageSelectedDays=[];coverageSetType();coverageShowDates();coverageSetMode('days');
 }
 function coverageRenderList(){
  const root=$('#coverageList'),v=coverageEditingVacation();if(!root||!v)return;
@@ -23589,11 +23669,13 @@ function coverageRenderList(){
  if(status)status.textContent=`${coverVisualText('shifts')}: ${metrics.assigned}/${metrics.scheduled} · ${coverVisualText('outstanding')}: ${metrics.unassigned}`;
  const entries=v.coverages||[];
  if(!entries.length){root.innerHTML=`<div class="coverage-note">${escapeHtml(coverageText('none'))}</div>`;return;}
- root.innerHTML=entries.map(c=>`<div class="coverage-item"><div class="coverage-item-copy"><b>${escapeHtml(coverageWho(c))}</b><small>${thirdVacIsoToDisplay(c.start)} – ${thirdVacIsoToDisplay(c.end)}</small></div><button type="button" data-cover-edit="${escapeHtml(c.id)}">${escapeHtml(tr('EDITAR'))}</button><button type="button" data-cover-delete="${escapeHtml(c.id)}">${escapeHtml(coverageText('delete'))}</button></div>`).join('');
+ root.innerHTML=entries.map(c=>`<div class="coverage-item"><div class="coverage-item-copy"><b>${escapeHtml(coverageWho(c))}</b><small>${escapeHtml(coverageDatesLabel(c))}</small></div><button type="button" data-cover-edit="${escapeHtml(c.id)}">${escapeHtml(tr('EDITAR'))}</button><button type="button" data-cover-delete="${escapeHtml(c.id)}">${escapeHtml(coverageText('delete'))}</button></div>`).join('');
  root.querySelectorAll('[data-cover-edit]').forEach(btn=>btn.onclick=()=>{
    const c=(coverageEditingVacation()?.coverages||[]).find(item=>item.id===btn.dataset.coverEdit);if(!c)return;
    coverageEditingId=c.id;$('#coverageType').value=c.type;$('#coverageTurn').value=c.turn||'T1';$('#coverageCompany').value=c.company;$('#coveragePerson').value=c.person;
-   $('#coverageStartBtn').dataset.iso=c.start;$('#coverageEndBtn').dataset.iso=c.end;coverageSetType();coverageShowDates();coverageClosePicker();$('#coverageType').scrollIntoView({block:'nearest',behavior:'smooth'});
+   $('#coverageStartBtn').dataset.iso=c.start;$('#coverageEndBtn').dataset.iso=c.end;
+   coverageSelectedDays=Array.isArray(c.days)?c.days.slice():[];
+   coverageSetType();coverageShowDates();coverageSetMode(Array.isArray(c.days)?'days':'range');$('#coverageType').scrollIntoView({block:'nearest',behavior:'smooth'});
  });
  root.querySelectorAll('[data-cover-delete]').forEach(btn=>btn.onclick=()=>{
    if(!confirm(coverageText('confirmDelete')))return;
@@ -23607,7 +23689,7 @@ function openCoverageEditor(id){
  coverageResetForm();coverageRefreshLabels();
  $('#thirdVacationModal .third-vac-modal-window').style.overflow='hidden';
 }
-function closeCoverageEditor(){coverageClosePicker();$('#thirdVacCoverageLayer').hidden=true;$('#thirdVacationModal .third-vac-modal-window').style.overflow='';coverageVacationId=null;coverageEditingId=null;}
+function closeCoverageEditor(){coverageClosePicker(true);$('#thirdVacCoverageLayer').hidden=true;$('#thirdVacationModal .third-vac-modal-window').style.overflow='';coverageVacationId=null;coverageEditingId=null;}
 function coverageUpdateVacation(fn){
  const items=loadThirdVacations().map(v=>v.id===coverageVacationId?fn(v):v);
  saveThirdVacations(items);renderThirdVacList();renderAll();renderYearIfOpen();
@@ -23615,19 +23697,31 @@ function coverageUpdateVacation(fn){
 function coverageSave(){
  const v=coverageEditingVacation();if(!v)return;
  const type=$('#coverageType').value,turn=$('#coverageTurn').value,company=$('#coverageCompany').value.trim(),person=$('#coveragePerson').value.trim();
- const start=$('#coverageStartBtn').dataset.iso,end=$('#coverageEndBtn').dataset.iso;
+ let days=null,start,end;
+ if(coverageSelectionMode==='days'){
+   days=[...new Set(coverageSelectedDays)].sort();
+   if(!days.length){alert(coverageMultiText('required'));return;}
+   start=days[0];end=days[days.length-1];
+ }else{start=$('#coverageStartBtn').dataset.iso;end=$('#coverageEndBtn').dataset.iso;}
  if(!start||!end||start>end||start<v.start||end>v.end){alert(coverageText('dateInvalid'));return;}
  if(type==='external'&&!company){alert(coverageText('companyRequired'));return;}
- const c=thirdVacNormalizeCoverage({id:coverageEditingId||`cover-${Date.now()}-${Math.random().toString(16).slice(2)}`,type,turn,company,person,start,end},v.start,v.end);
+ // Evitar asignar dos responsables al mismo día por accidente.
+ const assigned=(date)=>coverageForDay(v,date).some(c=>c.id!==coverageEditingId);
+ const allDays=days||(()=>{const out=[];for(let d=thirdVacIsoToDate(start),i=0;d&&dateKey(d)<=end&&i<3650;i++,d.setDate(d.getDate()+1))out.push(dateKey(d));return out;})();
+ if(allDays.some(assigned)){alert(coverageMultiText('occupied'));return;}
+ const c=thirdVacNormalizeCoverage({id:coverageEditingId||`cover-${Date.now()}-${Math.random().toString(16).slice(2)}`,type,turn,company,person,start,end,...(days?{days}:{})},v.start,v.end);
  if(!c){alert(coverageText('saveError'));return;}
  try{
- coverageUpdateVacation(vac=>({...vac,coverages:coverageEditingId?(vac.coverages||[]).map(o=>o.id===coverageEditingId?c:o):[...(vac.coverages||[]),c]}));
- coverageResetForm();coverageRenderList();vibrate(15);
+  coverageUpdateVacation(vac=>({...vac,coverages:coverageEditingId?(vac.coverages||[]).map(o=>o.id===coverageEditingId?c:o):[...(vac.coverages||[]),c]}));
+  coverageResetForm();coverageRenderList();vibrate(15);
  }catch{alert(coverageText('saveError'));}
 }
-function coverageClosePicker(){const el=$('#coveragePicker');if(el)el.hidden=true;coveragePickerState.field=null;}
+function coverageClosePicker(force=false){
+ if(coverageSelectionMode==='days'&&!force)return;
+ const el=$('#coveragePicker');if(el)el.hidden=true;coveragePickerState.field=null;
+}
 function coverageOpenPicker(field){
- const v=coverageEditingVacation();if(!v)return;
+ const v=coverageEditingVacation();if(!v||coverageSelectionMode!=='range')return;
  const iso=(field==='start'?$('#coverageStartBtn'):$('#coverageEndBtn')).dataset.iso;
  const d=thirdVacIsoToDate(iso)||thirdVacIsoToDate(v.start);
  coveragePickerState={field,value:iso,month:d.getMonth(),year:d.getFullYear()};$('#coveragePicker').hidden=false;coverageRenderPicker();$('#coveragePicker').scrollIntoView({block:'nearest',behavior:'smooth'});
@@ -23646,11 +23740,14 @@ function coverageRenderPicker(){
  for(let i=0;i<42;i++){
   const day=i-firstOffset+1;const date=new Date(state.year,state.month,day);const iso=dateKey(date);const n=day<1?prevDays+day:day>lastDay?day-lastDay:day;
   const enabled=iso>=v.start&&iso<=v.end;
-  const covered=enabled&&coverageForDay(v,iso).length>0;
-  const selected=iso===state.value;
-  const classes=[day<1||day>lastDay?'outside':'',covered?'already-covered':'',selected?'selected':''].filter(Boolean).join(' ');
+  const coverages=enabled?coverageForDay(v,iso):[];
+  const covered=coverages.length>0;
+  const occupied=coverages.some(c=>c.id!==coverageEditingId);
+  const multi=coverageSelectionMode==='days';
+  const selected=multi?coverageSelectedDays.includes(iso):iso===state.value;
+  const classes=[day<1||day>lastDay?'outside':'',covered?'already-covered':'',occupied&&multi?'covered-by-other':'',selected?(multi?'selected-multi':'selected'):''].filter(Boolean).join(' ');
   const dayLabel=covered?`${n} · ${coverVisualText('assigned')}`:String(n);
-  markup+=`<button type="button" data-cover-day="${iso}" class="${classes}" aria-label="${escapeHtml(dayLabel)}" ${covered?'data-already-covered="true"':''} ${!enabled?'disabled':''}>${n}</button>`;
+  markup+=`<button type="button" data-cover-day="${iso}" class="${classes}" aria-label="${escapeHtml(dayLabel)}" aria-pressed="${selected}" ${covered?'data-already-covered="true"':''} ${!enabled||(multi&&occupied)?'disabled':''}>${n}</button>`;
  }
  $('#coverageDays').innerHTML=markup;
  const legend=$('#coveragePickerLegendLabel');if(legend)legend.textContent=coverVisualText('assigned');
@@ -23668,10 +23765,21 @@ function initCoverageEditor(){
  $('#coverageType').onchange=coverageSetType;
  $('#coverageClear').onclick=coverageResetForm;
  $('#coverageSave').onclick=coverageSave;
+ $('#coverageModeDays').onclick=()=>coverageSetMode('days');
+ $('#coverageModeRange').onclick=()=>coverageSetMode('range');
+ $('#coverageMultiClear').onclick=()=>{coverageSelectedDays=[];coverageSelectionSummary();coverageRenderPicker();};
  $('#coverageStartBtn').onclick=()=>coverageOpenPicker('start');$('#coverageEndBtn').onclick=()=>coverageOpenPicker('end');
  $('#coveragePrevMonth').onclick=()=>{coveragePickerState.month--;if(coveragePickerState.month<0){coveragePickerState.month=11;coveragePickerState.year--;}coverageRenderPicker();};
  $('#coverageNextMonth').onclick=()=>{coveragePickerState.month++;if(coveragePickerState.month>11){coveragePickerState.month=0;coveragePickerState.year++;}coverageRenderPicker();};
- $('#coverageDays').onclick=e=>{const btn=e.target.closest('[data-cover-day]');if(!btn||btn.disabled)return;coveragePickerState.value=btn.dataset.coverDay;coverageRenderPicker();};
+ $('#coverageDays').onclick=e=>{
+  const btn=e.target.closest('[data-cover-day]');if(!btn||btn.disabled)return;
+  if(coverageSelectionMode==='days'){
+   const iso=btn.dataset.coverDay;
+   coverageSelectedDays=coverageSelectedDays.includes(iso)?coverageSelectedDays.filter(d=>d!==iso):[...coverageSelectedDays,iso].sort();
+   coverageSelectionSummary();
+  }else coveragePickerState.value=btn.dataset.coverDay;
+  coverageRenderPicker();
+ };
  $('#coverageToday').onclick=()=>{const v=coverageEditingVacation();let iso=dateKey(new Date());if(iso<v.start)iso=v.start;if(iso>v.end)iso=v.end;coveragePickerState.value=iso;coverageApplyPicker();};
  $('#coverageCancel').onclick=coverageClosePicker;$('#coverageApply').onclick=coverageApplyPicker;
 }
@@ -27164,7 +27272,7 @@ Object.assign(I18N.it,{"En el celular receptor, descargá o guardá el archivo T
  const status=msg=>{el('thirdVacTransferStatus').textContent=msg||'';};
  let staged=null;
  const FILENAME=()=>`turnos4x4-vacaciones-terceros-${dateKey(new Date())}.txt`;
- const signature=v=>JSON.stringify([v.turn,v.start,v.end,v.name,(v.coverages||[]).map(c=>[c.type,c.turn,c.company,c.person,c.start,c.end]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)))]);
+ const signature=v=>JSON.stringify([v.turn,v.start,v.end,v.name,(v.coverages||[]).map(c=>[c.type,c.turn,c.company,c.person,c.start,c.end,Array.isArray(c.days)?c.days.slice().sort():null]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)))]);
  const validDay=iso=>{
    if(typeof iso!=='string'||!/^(19|20|21)\d\d-\d\d-\d\d$/.test(iso))return false;
    const [y,m,d]=iso.split('-').map(Number);
@@ -27211,6 +27319,11 @@ Object.assign(I18N.it,{"En el celular receptor, descargá o guardá el archivo T
        if(c.type==='internal'&&!Object.prototype.hasOwnProperty.call(THIRD_TURN_LABELS,c.turn))throw Error('turn');
        if(c.type==='external'&&(typeof c.company!=='string'||!c.company.trim()||c.company.length>80))throw Error('company');
        if(typeof c.person!=='string'||c.person.length>70)throw Error('person');
+       if(c.days!==undefined){
+        if(!Array.isArray(c.days)||!c.days.length||c.days.length>730||c.days.some(day=>!validDay(day)||day<v.start||day>v.end))throw Error('days');
+        const sorted=[...new Set(c.days)].sort();
+        if(sorted.length!==c.days.length||sorted[0]!==c.start||sorted[sorted.length-1]!==c.end)throw Error('daysRange');
+       }
      }
      const normalized=thirdVacNormalize(v);
      if(!normalized||normalized.coverages.length!==v.coverages.length)throw Error('normalize');
