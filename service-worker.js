@@ -1,4 +1,4 @@
-const CACHE='turnos4x4-5.11.8-transferencia-txt-prueba5';
+const CACHE='turnos4x4-5.11.8-coberturas-marcadas-prueba6';
 const ASSETS=[
   './',
   './index.html',

@@ -18243,6 +18243,47 @@ body.light #thirdVacationModal .third-vac-actions > #thirdVacClear {
   .day.vacation-day .third-vac-cover-mark{min-width:8px;height:13px;font-size:7px;padding:0 1px}
 }
 </style>
+
+<style id="coverage-picker-saved-days-v5118-p6">
+/* Marcar coberturas ya GUARDADAS sin interferir con los botones del calendario. */
+#thirdVacationModal .coverage-picker-days button{position:relative;isolation:isolate;}
+#thirdVacationModal .coverage-picker-days button.already-covered:not(:disabled){
+  background:rgba(36,165,167,.24);
+  border-color:rgba(71,215,195,.7);
+  color:var(--text);
+  box-shadow:inset 0 0 0 1px rgba(44,190,184,.18);
+}
+#thirdVacationModal .coverage-picker-days button.already-covered::after{
+  content:'✓';position:absolute;right:3px;bottom:1px;
+  display:grid;place-items:center;width:12px;height:12px;
+  font-size:10px;line-height:1;font-weight:950;
+  color:#6af0d0;text-shadow:0 1px 2px rgba(0,18,32,.35);
+  pointer-events:none;
+}
+#thirdVacationModal .coverage-picker-days button.already-covered.selected:not(:disabled){
+  background:#39ceb4;color:#07323a;border-color:#39ceb4;
+  box-shadow:inset 0 0 0 1px rgba(5,70,71,.2);
+}
+#thirdVacationModal .coverage-picker-days button.already-covered.selected::after{
+  color:#07505b;text-shadow:none;
+}
+body.light #thirdVacationModal .coverage-picker-days button.already-covered:not(.selected):not(:disabled){
+  background:#d8f5ec;border-color:#40ad9f;color:#174c55;
+}
+body.light #thirdVacationModal .coverage-picker-days button.already-covered:not(.selected)::after{
+  color:#08726b;text-shadow:none;
+}
+#thirdVacationModal .coverage-picker-legend{display:flex;align-items:center;gap:6px;
+  margin-top:8px;padding-left:2px;color:var(--muted);font-size:11px;font-weight:750;
+}
+#thirdVacationModal .coverage-picker-legend-mark{display:grid;place-items:center;
+  flex:0 0 18px;width:18px;height:18px;
+  border:1px solid rgba(71,215,195,.7);background:rgba(36,165,167,.24);
+  border-radius:6px;color:#6af0d0;font-size:12px;font-weight:950;
+}
+body.light #thirdVacationModal .coverage-picker-legend-mark{background:#d8f5ec;color:#08726b;border-color:#40ad9f;}
+@media(max-width:360px){#thirdVacationModal .coverage-picker-days button.already-covered::after{right:2px;bottom:0;font-size:9px;width:10px;height:10px;}}
+</style>
 </head>
 <body class="notranslate">
 <!-- V5.11.6 Prueba 2 · Recordatorio mensual de soporte: sin modificar registros de usuario. -->
@@ -19459,6 +19500,7 @@ body.light #thirdVacationModal .third-vac-actions > #thirdVacClear {
         <div id="coveragePicker" class="coverage-picker" hidden>
           <div class="coverage-picker-head"><button type="button" id="coveragePrevMonth" aria-label="Mes anterior">‹</button><b id="coverageMonth"></b><button type="button" id="coverageNextMonth" aria-label="Mes siguiente">›</button></div>
           <div id="coverageWeek" class="coverage-picker-week"></div><div id="coverageDays" class="coverage-picker-days"></div>
+          <div class="coverage-picker-legend" id="coveragePickerLegend"><span class="coverage-picker-legend-mark" aria-hidden="true">✓</span><span id="coveragePickerLegendLabel"></span></div>
           <div class="coverage-picker-actions"><button type="button" id="coverageToday"></button><button type="button" id="coverageCancel"></button><button type="button" id="coverageApply" class="apply"></button></div>
         </div>
         <div class="coverage-buttons"><button type="button" class="btn-secondary" id="coverageClear"></button><button type="button" class="btn-primary" id="coverageSave"></button></div>
@@ -19855,8 +19897,8 @@ body.light #thirdVacationModal .third-vac-actions > #thirdVacClear {
 'use strict';
 
 const CURRENT_VERSION='5.11.8';
-const CURRENT_BUILD='5.11.8-transferencia-txt-prueba5'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=5; // Secuencia creciente de compilaciones dentro de 5.11.8.
+const CURRENT_BUILD='5.11.8-coberturas-marcadas-prueba6'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=6; // Secuencia creciente de compilaciones dentro de 5.11.8.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -23599,11 +23641,19 @@ function coverageRenderPicker(){
  const firstOffset=(new Date(state.year,state.month,1).getDay()+6)%7;
  const lastDay=new Date(state.year,state.month+1,0).getDate(),prevDays=new Date(state.year,state.month,0).getDate();
  let markup='';
+ // Sólo las coberturas que ya están guardadas para este período de vacaciones.
+ // La selección turquesa se conserva aunque el mismo día ya tenga cobertura.
  for(let i=0;i<42;i++){
   const day=i-firstOffset+1;const date=new Date(state.year,state.month,day);const iso=dateKey(date);const n=day<1?prevDays+day:day>lastDay?day-lastDay:day;
-  markup+=`<button type="button" data-cover-day="${iso}" class="${day<1||day>lastDay?'outside ':''}${iso===state.value?'selected':''}" ${iso<v.start||iso>v.end?'disabled':''}>${n}</button>`;
+  const enabled=iso>=v.start&&iso<=v.end;
+  const covered=enabled&&coverageForDay(v,iso).length>0;
+  const selected=iso===state.value;
+  const classes=[day<1||day>lastDay?'outside':'',covered?'already-covered':'',selected?'selected':''].filter(Boolean).join(' ');
+  const dayLabel=covered?`${n} · ${coverVisualText('assigned')}`:String(n);
+  markup+=`<button type="button" data-cover-day="${iso}" class="${classes}" aria-label="${escapeHtml(dayLabel)}" ${covered?'data-already-covered="true"':''} ${!enabled?'disabled':''}>${n}</button>`;
  }
  $('#coverageDays').innerHTML=markup;
+ const legend=$('#coveragePickerLegendLabel');if(legend)legend.textContent=coverVisualText('assigned');
 }
 function coverageApplyPicker(){
  const state=coveragePickerState;if(!state.field||!state.value)return;

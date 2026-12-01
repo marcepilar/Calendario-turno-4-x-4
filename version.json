@@ -1,6 +1,6 @@
 {
   "version": "5.11.8",
-  "build": "5.11.8-transferencia-txt-prueba5",
+  "build": "5.11.8-coberturas-marcadas-prueba6",
   "updateCheck": "version-and-build",
-  "buildNumber": 5
+  "buildNumber": 6
 }
