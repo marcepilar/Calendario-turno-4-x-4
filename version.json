@@ -1,6 +1,6 @@
 {
   "version": "5.11.9",
-  "build": "5.11.9-motorola-cabecera-compacta-prueba7",
+  "build": "5.11.9-estable-oficial-restaurada-build8",
   "updateCheck": "version-and-build",
-  "buildNumber": 7
+  "buildNumber": 8
 }
