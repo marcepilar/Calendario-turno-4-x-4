@@ -1,6 +1,6 @@
 {
-  "version": "5.11.8",
-  "build": "5.11.8-francos-cobertura-prueba8",
+  "version": "5.11.9",
+  "build": "5.11.9-trineo-nevada-diaria-prueba4",
   "updateCheck": "version-and-build",
-  "buildNumber": 8
+  "buildNumber": 4
 }

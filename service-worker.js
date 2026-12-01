@@ -1,4 +1,4 @@
-const CACHE='turnos4x4-5.11.8-francos-cobertura-prueba8';
+const CACHE='turnos4x4-5.11.9-trineo-nevada-diaria-prueba4';
 const ASSETS=[
   './',
   './index.html',
