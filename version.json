@@ -1,6 +1,6 @@
 {
   "version": "5.11.9",
-  "build": "5.11.9-trineo-nevada-update-fix-motorola-prueba6",
+  "build": "5.11.9-motorola-cabecera-compacta-prueba7",
   "updateCheck": "version-and-build",
-  "buildNumber": 6
+  "buildNumber": 7
 }

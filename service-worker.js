@@ -1,4 +1,4 @@
-const CACHE='turnos4x4-5.11.9-motorola-escala-prueba6';
+const CACHE='turnos4x4-5.11.9-motorola-cabecera-prueba7';
 const ASSETS=[
   './',
   './index.html',
