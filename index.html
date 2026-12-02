@@ -19980,9 +19980,9 @@ body.light #thirdVacationModal #thirdVacCoverageLayer .coverage-picker-off-mark{
 (() => {
 'use strict';
 
-const CURRENT_VERSION='5.11.11';
-const CURRENT_BUILD='5.11.11-oficial'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=3; // Secuencia creciente de compilaciones dentro de 5.11.11.
+const CURRENT_VERSION='5.11.12';
+const CURRENT_BUILD='5.11.12-cobertura-turno-prueba1'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=1; // Secuencia creciente de compilaciones dentro de 5.11.12.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -23755,9 +23755,30 @@ function coverageRefreshLabels(){
 }
 function coverageSetType(){const ext=$('#coverageType').value==='external';$('#coverageCompanyLabel').hidden=!ext;$('#coverageInternalLabel').hidden=ext;}
 function coverageShowDates(){$('#coverageStartBtn').textContent=thirdVacIsoToDisplay($('#coverageStartBtn').dataset.iso);$('#coverageEndBtn').textContent=thirdVacIsoToDisplay($('#coverageEndBtn').dataset.iso);}
+// V5.11.12 P1: impedir que el turno ausente se asigne a su propia cobertura.
+const COVER_TURN_VALIDATION={
+ es:{choose:'Elegí otro turno',invalid:'Elegí un turno distinto del que está de vacaciones.'},
+ en:{choose:'Choose another shift',invalid:'Choose a shift other than the one on vacation.'},
+ pt:{choose:'Escolha outro turno',invalid:'Escolha um turno diferente daquele que está de férias.'},
+ fr:{choose:'Choisissez une autre équipe',invalid:'Choisissez une équipe différente de celle en congé.'},
+ de:{choose:'Andere Schicht wählen',invalid:'Wählen Sie eine andere Schicht als die im Urlaub.'},
+ it:{choose:'Scegli un altro turno',invalid:'Scegli un turno diverso da quello in ferie.'}
+};
+function coverageTurnAllowed(v,turn){return Object.prototype.hasOwnProperty.call(THIRD_TURN_LABELS,turn)&&turn!==v.turn;}
+function coverageUpdateTurnOptions(v,preferred=null){
+ const select=$('#coverageTurn');
+ const options=Object.entries(THIRD_TURN_LABELS).filter(([turn])=>coverageTurnAllowed(v,turn)).map(([turn,label])=>new Option(label,turn));
+ // Una cobertura antigua incompatible debe corregirse explícitamente, no reasignarse en silencio.
+ if(preferred!==null&&!coverageTurnAllowed(v,preferred)){
+  const placeholder=new Option((COVER_TURN_VALIDATION[appLanguage]||COVER_TURN_VALIDATION.es).choose,'');
+  placeholder.disabled=true;options.unshift(placeholder);
+ }
+ select.replaceChildren(...options);
+ select.value=preferred===null?options[0].value:coverageTurnAllowed(v,preferred)?preferred:'';
+}
 function coverageResetForm(){
  coverageEditingId=null; const v=coverageEditingVacation();if(!v)return;
- $('#coverageType').value='internal';$('#coverageTurn').value='T1';$('#coveragePerson').value='';$('#coverageCompany').value='';
+ $('#coverageType').value='internal';coverageUpdateTurnOptions(v);$('#coveragePerson').value='';$('#coverageCompany').value='';
  $('#coverageStartBtn').dataset.iso=v.start;$('#coverageEndBtn').dataset.iso=v.end;
  coverageSelectedDays=[];coverageIncludeOff=false;$('#coverageIncludeOff').checked=false;coverageSetType();coverageShowDates();coverageSetMode('days');
 }
@@ -23772,7 +23793,7 @@ function coverageRenderList(){
  root.innerHTML=entries.map(c=>`<div class="coverage-item"><div class="coverage-item-copy"><b>${escapeHtml(coverageWho(c))}</b><small>${escapeHtml(coverageDatesLabel(c))}</small></div><button type="button" data-cover-edit="${escapeHtml(c.id)}">${escapeHtml(tr('EDITAR'))}</button><button type="button" data-cover-delete="${escapeHtml(c.id)}">${escapeHtml(coverageText('delete'))}</button></div>`).join('');
  root.querySelectorAll('[data-cover-edit]').forEach(btn=>btn.onclick=()=>{
    const c=(coverageEditingVacation()?.coverages||[]).find(item=>item.id===btn.dataset.coverEdit);if(!c)return;
-   coverageEditingId=c.id;$('#coverageType').value=c.type;$('#coverageTurn').value=c.turn||'T1';$('#coverageCompany').value=c.company;$('#coveragePerson').value=c.person;
+   coverageEditingId=c.id;$('#coverageType').value=c.type;coverageUpdateTurnOptions(v,c.type==='internal'?c.turn:null);$('#coverageCompany').value=c.company;$('#coveragePerson').value=c.person;
    $('#coverageStartBtn').dataset.iso=c.start;$('#coverageEndBtn').dataset.iso=c.end;
    coverageSelectedDays=Array.isArray(c.days)?c.days.slice():[];
    const allEditDates=Array.isArray(c.days)?c.days:coverageAllDates(c.start,c.end);
@@ -23800,6 +23821,7 @@ function coverageUpdateVacation(fn){
 function coverageSave(){
  const v=coverageEditingVacation();if(!v)return;
  const type=$('#coverageType').value,turn=$('#coverageTurn').value,company=$('#coverageCompany').value.trim(),person=$('#coveragePerson').value.trim();
+ if(type==='internal'&&!coverageTurnAllowed(v,turn)){alert((COVER_TURN_VALIDATION[appLanguage]||COVER_TURN_VALIDATION.es).invalid);return;}
  let days=null,start,end;
  if(coverageSelectionMode==='days'){
    days=[...new Set(coverageSelectedDays)].sort();
