@@ -20015,8 +20015,8 @@ body.light #thirdVacationModal #thirdVacCoverageLayer .coverage-picker-off-mark{
 'use strict';
 
 const CURRENT_VERSION='5.11.12';
-const CURRENT_BUILD='5.11.12-vacaciones-scroll-prueba2'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=2; // Secuencia creciente de compilaciones dentro de 5.11.12.
+const CURRENT_BUILD='5.11.12-cobertura-cantidad-dias-prueba3'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=3; // Secuencia creciente de compilaciones dentro de 5.11.12.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -23640,9 +23640,11 @@ function thirdVacNormalizeCoverage(c,vacStart,vacEnd){
 }
 function coverageForDay(v,iso){return (v.coverages||[]).filter(c=>c.start<=iso&&c.end>=iso&&(!Array.isArray(c.days)||c.days.includes(iso)));}
 function coverageDatesLabel(c){
- if(!Array.isArray(c.days))return `${thirdVacIsoToDisplay(c.start)} – ${thirdVacIsoToDisplay(c.end)}`;
- const count=c.days.length,preview=c.days.slice(0,5).map(thirdVacIsoToDisplay).join(' · ');
- return `${count} ${coverageMultiText(count===1?'oneDay':'manyDays')}: ${preview}${count>5?' … +'+(count-5):''}`;
+ const explicit=Array.isArray(c.days);
+ // Los intervalos se cuentan de forma inclusiva en UTC para evitar efectos del horario de verano.
+ const count=explicit?c.days.length:Math.round((Date.parse(c.end+'T00:00:00Z')-Date.parse(c.start+'T00:00:00Z'))/86400000)+1;
+ const preview=explicit?c.days.slice(0,5).map(thirdVacIsoToDisplay).join(' · '):c.start===c.end?thirdVacIsoToDisplay(c.start):`${thirdVacIsoToDisplay(c.start)} – ${thirdVacIsoToDisplay(c.end)}`;
+ return `${count} ${coverageMultiText(count===1?'oneDay':'manyDays')}: ${preview}${explicit&&count>5?' … +'+(count-5):''}`;
 }
 function coverageWho(c){const base=c.type==='external'?`🏢 ${c.company}`:`${THIRD_TURN_LABELS[c.turn]||c.turn}`;return base+(c.person?` · ${c.person}`:'');}
 function coverageItemSummary(v){return (v.coverages||[]).length?(v.coverages||[]).map(c=>`${coverageWho(c)} (${coverageDatesLabel(c)})`).join(' / '):coverageText('unassigned');}

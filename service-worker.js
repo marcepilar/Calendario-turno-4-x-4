@@ -1,6 +1,6 @@
-/* Calendario de Turnos 4x4 — V5.11.12 PRUEBA 2 */
+/* Calendario de Turnos 4x4 — V5.11.12 PRUEBA 3 */
 const PREFIX='turnos4x4-';
-const CACHE=PREFIX+'5.11.12-vacaciones-scroll-prueba2';
+const CACHE=PREFIX+'5.11.12-cobertura-cantidad-dias-prueba3';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 const INDEX=new URL('./index.html',self.registration.scope).href;
 
