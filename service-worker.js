@@ -1,12 +1,55 @@
-const CACHE='turnos4x4-5.11.10-planta-idioma-prueba1';
-const ASSETS=[
-  './',
-  './index.html',
-  './manifest.webmanifest',
-  './icon-192.png',
-  './icon-512.png'
-];
-self.addEventListener('install', event => { event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS))); self.skipWaiting(); });
-self.addEventListener('activate', event => { event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key))))); self.clients.claim(); });
-self.addEventListener('message', event => { if(event.data?.type === 'SKIP_WAITING') self.skipWaiting(); });
-self.addEventListener('fetch', event => { if(event.request.method !== 'GET') return; const url=new URL(event.request.url); if(url.pathname.endsWith('/version.json')){ event.respondWith(fetch(event.request,{cache:'no-store'})); return; } event.respondWith(fetch(event.request).then(response => { if(response && response.ok && url.origin === self.location.origin){ const copy=response.clone(); caches.open(CACHE).then(cache => cache.put(event.request,copy)); } return response; }).catch(async () => { const cached=await caches.match(event.request); return cached || caches.match('./index.html'); })); });
+/* Calendario de Turnos 4x4 — V5.11.11 OFICIAL */
+const PREFIX='turnos4x4-';
+const CACHE=PREFIX+'5.11.11-oficial';
+const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const INDEX=new URL('./index.html',self.registration.scope).href;
+
+self.addEventListener('install', event => {
+  event.waitUntil((async()=>{
+    const cache=await caches.open(CACHE);
+    await cache.addAll(ASSETS.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async()=>{
+    const keys=await caches.keys();
+    await Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('message', event=>{
+  if(event.data?.type==='SKIP_WAITING') event.waitUntil(self.skipWaiting());
+});
+
+self.addEventListener('fetch', event => {
+  const request=event.request;
+  const url=new URL(request.url);
+  if(request.method!=='GET'||url.origin!==self.location.origin||!url.href.startsWith(self.registration.scope))return;
+  if(url.pathname.endsWith('/version.json')){
+    event.respondWith(fetch(request,{cache:'no-store'}));
+    return;
+  }
+  const isNavigation=request.mode==='navigate';
+  event.respondWith((async()=>{
+    const cache=await caches.open(CACHE);
+    try{
+      const response=await fetch(request,isNavigation?{cache:'no-store'}:undefined);
+      if(response.ok){
+        const key=isNavigation&&(url.pathname===new URL(self.registration.scope).pathname||url.pathname===new URL(INDEX).pathname)?INDEX:request;
+        try{await cache.put(key,response.clone());}catch{}
+      }
+      return response;
+    }catch(error){
+      const cached=await cache.match(request);
+      if(cached)return cached;
+      if(isNavigation){
+        const index=await cache.match(INDEX);
+        if(index)return index;
+      }
+      return Response.error();
+    }
+  })());
+});

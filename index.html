@@ -18588,11 +18588,11 @@ body.light #thirdVacationModal #thirdVacCoverageLayer .coverage-picker-off-mark{
   </div>
 
   <div class="action-row settings-main-actions">
-    <button id="settingsAgendaBtn" class="btn-secondary">📅 Agenda</button>
-    <button id="settingsVacationBtn" class="btn-secondary">🏖️ Vacaciones</button>
-    <button id="settingsStatsBtn" class="btn-secondary">◔ Estadísticas</button>
+    <button id="settingsAgendaBtn" class="btn-secondary">Agenda</button>
+    <button id="settingsVacationBtn" class="btn-secondary">Vacaciones</button>
+    <button id="settingsStatsBtn" class="btn-secondary">Estadísticas</button>
   </div>
-  <div class="third-vac-settings-entry"><button type="button" id="settingsThirdVacationBtn" class="btn-secondary">👥 Vacaciones de terceros <span aria-hidden="true">›</span></button></div>
+  <div class="third-vac-settings-entry"><button type="button" id="settingsThirdVacationBtn" class="btn-secondary">Vacaciones de terceros <span aria-hidden="true">›</span></button></div>
   <div class="action-row"><button id="resetSettingsBtn" class="btn-secondary">Restaurar</button><button class="btn-primary" data-close="settingsModal">LISTO</button></div>
 </div></div></div>
 
@@ -19980,9 +19980,9 @@ body.light #thirdVacationModal #thirdVacCoverageLayer .coverage-picker-off-mark{
 (() => {
 'use strict';
 
-const CURRENT_VERSION='5.11.10';
-const CURRENT_BUILD='5.11.10-botones-planta-idioma-prueba1'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=1; // Secuencia creciente de compilaciones dentro de 5.11.9.
+const CURRENT_VERSION='5.11.11';
+const CURRENT_BUILD='5.11.11-oficial'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=3; // Secuencia creciente de compilaciones dentro de 5.11.11.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -23950,7 +23950,7 @@ Object.assign(I18N["it"], {"Tu turno y tus vacaciones no cambian.": "Il tuo turn
 
 function updateThirdVacTranslations(){
  const settingsBtn=$('#settingsThirdVacationBtn');
- if(settingsBtn)settingsBtn.innerHTML=`👥 ${escapeHtml(tr('Vacaciones de terceros'))} <span aria-hidden="true">›</span>`;
+ if(settingsBtn)settingsBtn.innerHTML=`${escapeHtml(tr('Vacaciones de terceros'))} <span aria-hidden="true">›</span>`;
  const closeBtn=document.querySelector('#thirdVacationModal .close-btn');
  if(closeBtn)closeBtn.setAttribute('aria-label',tr('Cerrar vacaciones de terceros'));
  const nameInput=$('#thirdVacName');
@@ -27572,6 +27572,8 @@ if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serv
     frame=0;
     if(!overlay.classList.contains('open')) return;
     fitEl.style.zoom='1';
+    fitEl.style.minHeight='0';
+    fitEl.style.justifyContent='flex-start';
     const computed=getComputedStyle(windowEl);
     const top=parseFloat(computed.paddingTop)||0;
     const bottom=parseFloat(computed.paddingBottom)||0;
@@ -27580,6 +27582,7 @@ if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serv
     const natural=Math.max(1,fitEl.scrollHeight);
     const factor=Math.min(1,Math.max(0.50,usable/natural));
     fitEl.style.zoom=String(Math.floor(factor*1000)/1000);
+    if(factor>=1){fitEl.style.minHeight=usable+'px';fitEl.style.justifyContent='space-between';}
     windowEl.scrollTop=0;
     overlay.scrollTop=0;
   }
@@ -28671,5 +28674,93 @@ body.dark-blue #settingsModal #languageCycleBtn{
 }
 </style>
 
+<style id="settings-compact-v51111-p1">
+/* V5.11.11 P1: only Settings; preserve all original controls and event handlers. */
+#settingsModal .settings-fit-content{gap:4px;}
+#settingsModal .modal-head{min-height:38px!important;margin:0!important;padding:0 0 3px!important;}
+#settingsModal .modal-head h2{font-size:20px!important;line-height:1.1!important;}
+#settingsModal .modal-head .close-btn{width:34px!important;height:34px!important;min-height:34px!important;}
+#settingsModal .plant-setting,#settingsModal .language-setting{margin:0!important;min-height:43px!important;padding:3px 8px!important;}
+#settingsModal #plantSelectBtn,#settingsModal #languageCycleBtn{height:35px!important;min-height:35px!important;max-height:35px!important;}
+#settingsModal .calendar-view-setting{margin:0!important;padding:5px 8px!important;gap:3px!important;min-height:0!important;height:auto!important;}
+#settingsModal .calendar-view-segment{min-height:29px!important;height:auto!important;padding:3px!important;}
+#settingsModal .calendar-view-btn{min-height:27px!important;height:auto!important;padding:4px 5px!important;}
+#settingsModal .color-profile-note{margin:0 0 -4px!important;min-height:24px!important;height:auto!important;padding:4px 8px!important;border-radius:12px 12px 0 0!important;}
+#settingsModal .settings-list{gap:4px!important;}
+#settingsModal .settings-list .color-setting-row{min-height:42px!important;height:auto!important;max-height:none!important;padding:3px 8px!important;gap:5px!important;border-radius:0!important;margin:0 0 -4px!important;box-sizing:border-box!important;}
+#settingsModal #offColorRow{border-radius:0 0 12px 12px!important;margin-bottom:0!important;}
+#settingsModal .settings-list .color-edit-control{min-height:34px!important;height:34px!important;width:clamp(101px,36vw,150px)!important;padding:3px 6px!important;gap:5px!important;border-radius:9px!important;}
+#settingsModal .settings-list .color-input{width:30px!important;height:28px!important;min-height:0!important;padding:2px!important;border-radius:6px!important;}
+#settingsModal .settings-list .color-edit-text{font-size:9px!important;letter-spacing:0!important;white-space:normal!important;text-align:center!important;}
+#settingsModal .settings-list .setting-range-row{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto 24px!important;gap:2px 6px!important;align-items:center!important;align-content:center!important;min-height:54px!important;height:auto!important;max-height:none!important;padding:4px 8px!important;}
+#settingsModal .setting-range-row > div:first-child{grid-column:1;grid-row:1;height:auto!important;min-height:0!important;padding:0!important;}
+#settingsModal .setting-range-row small{margin-top:1px!important;}
+#settingsModal .setting-range-row .range-wrap{display:contents!important;}
+#settingsModal .setting-range-row .range-wrap input[type=range]{grid-column:1/-1;grid-row:2;height:24px!important;min-height:0!important;}
+#settingsModal .setting-range-row .range-value{grid-column:2;grid-row:1;min-width:45px!important;width:auto!important;height:25px!important;min-height:0!important;padding:0 7px!important;font-size:11px!important;border-radius:9px!important;}
+#settingsModal .settings-toggle-trio{gap:4px!important;}
+#settingsModal .settings-toggle-trio .toggle-mini{height:auto!important;min-height:48px!important;max-height:none!important;padding:3px 2px!important;gap:2px!important;}
+#settingsModal .settings-toggle-trio .toggle-mini b,#settingsModal .settings-toggle-trio .toggle-mini small{white-space:normal!important;text-align:center!important;overflow-wrap:anywhere;}
+#settingsModal .settings-preview{flex:0 0 auto!important;height:auto!important;min-height:0!important;margin:0!important;padding:4px 8px!important;gap:2px!important;}
+#settingsModal .settings-preview-head{margin:0 0 3px!important;}
+#settingsModal .settings-preview-grid{height:42px!important;min-height:42px!important;gap:4px!important;}
+#settingsModal .settings-preview-day{height:100%!important;min-height:0!important;padding:3px 4px!important;}
+#settingsModal .action-row{margin:0!important;gap:5px!important;}
+#settingsModal .action-row button,#settingsModal .action-row label{min-height:37px!important;height:auto!important;padding:5px 4px!important;line-height:1.12!important;white-space:normal!important;overflow-wrap:anywhere;}
+#settingsModal .settings-main-actions button{font-size:clamp(9px,2.8vw,12px)!important;padding-inline:3px!important;}
+#settingsModal .third-vac-settings-entry{margin:0!important;}
+#settingsModal .third-vac-settings-entry #settingsThirdVacationBtn{min-height:37px!important;height:auto!important;padding:5px 25px!important;justify-content:center!important;text-align:center!important;}
+#settingsModal .third-vac-settings-entry #settingsThirdVacationBtn span{position:absolute;right:10px;top:50%;transform:translateY(-50%);}
+#settingsModal .action-row:not(.settings-main-actions) button{min-height:40px!important;}
+#settingsModal #languageCycleBtn::after,#settingsModal #plantSelectBtn::after{content:none!important;display:none!important;}
+@media(min-height:800px){
+ #settingsModal .settings-fit-content{gap:6px;}
+ #settingsModal .settings-list{gap:5px!important;}
+ #settingsModal .color-profile-note,#settingsModal .settings-list .color-setting-row{margin-bottom:-5px!important;}
+ #settingsModal #offColorRow{margin-bottom:0!important;}
+ #settingsModal .settings-list .color-setting-row{min-height:49px!important;}
+ #settingsModal .settings-list .color-edit-control{height:39px!important;min-height:39px!important;}
+ #settingsModal .plant-setting,#settingsModal .language-setting{min-height:48px!important;}
+ #settingsModal #plantSelectBtn,#settingsModal #languageCycleBtn{height:40px!important;min-height:40px!important;max-height:40px!important;}
+ #settingsModal .settings-list .setting-range-row{min-height:64px!important;}
+ #settingsModal .settings-preview-grid{height:48px!important;min-height:48px!important;}
+ #settingsModal .third-vac-settings-entry #settingsThirdVacationBtn{min-height:43px!important;}
+}
+@media(max-height:630px){
+ #settingsModal .settings-fit-content{gap:3px;}
+ #settingsModal .settings-list{gap:3px!important;}
+ #settingsModal .color-profile-note,#settingsModal .settings-list .color-setting-row{margin-bottom:-3px!important;}
+ #settingsModal #offColorRow{margin-bottom:0!important;}
+ #settingsModal .modal-head{min-height:33px!important;}
+ #settingsModal .plant-setting,#settingsModal .language-setting{min-height:38px!important;}
+ #settingsModal #plantSelectBtn,#settingsModal #languageCycleBtn{height:31px!important;min-height:31px!important;max-height:31px!important;}
+}
+</style>
+
+<style id="settings-finish-v51111-p2">
+/* P2: refinements scoped to Settings only. Keep existing layout and fit routine. */
+#settingsModal #plantSelectBtn,#settingsModal #languageCycleBtn{
+ position:relative!important;justify-content:center!important;gap:5px!important;padding-inline:15px!important;
+}
+#settingsModal #plantSelectBtn strong,#settingsModal #languageCycleBtn strong{flex:0 1 auto!important;max-width:100%!important;}
+#settingsModal #plantSelectBtn .plant-chevron,#settingsModal #languageCycleBtn .language-rectangle-chevron{position:absolute;right:7px;top:50%;transform:translateY(-50%)!important;}
+#settingsModal .settings-list .color-input{box-sizing:border-box!important;width:34px!important;height:28px!important;flex:0 0 34px!important;padding:2px!important;}
+#settingsModal .settings-list .color-input::-webkit-color-swatch-wrapper{padding:0!important;}
+#settingsModal .settings-list .color-input::-webkit-color-swatch{border:1px solid rgba(255,255,255,.23)!important;border-radius:3px!important;}
+#settingsModal .settings-list .color-input::-moz-color-swatch{border:1px solid rgba(255,255,255,.23)!important;border-radius:3px!important;}
+#settingsModal .settings-main-actions button,#settingsModal #settingsThirdVacationBtn{display:flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;}
+#settingsModal .settings-main-actions button{padding-inline:5px 9px!important;}
+#settingsModal .settings-main-actions button::before,#settingsModal #settingsThirdVacationBtn::before{content:""!important;display:block!important;flex:0 0 14px!important;width:14px!important;height:14px!important;background:currentColor!important;opacity:1!important;mask:var(--settings-icon) center/contain no-repeat;-webkit-mask:var(--settings-icon) center/contain no-repeat;position:static!important;transform:none!important;}
+#settingsModal #settingsThirdVacationBtn::before{width:17px!important;height:17px!important;flex-basis:17px!important;}
+#settingsModal .settings-fit-content > .action-row:last-child{flex:0 0 auto!important;min-height:0!important;height:auto!important;margin:0!important;gap:6px!important;}
+#settingsModal .settings-fit-content > .action-row:last-child button{height:46px!important;min-height:46px!important;max-height:46px!important;}
+@media(max-height:760px){#settingsModal .settings-fit-content > .action-row:last-child button{height:42px!important;min-height:42px!important;max-height:42px!important;}}
+@media(max-height:630px){#settingsModal .settings-fit-content > .action-row:last-child button{height:37px!important;min-height:37px!important;max-height:37px!important;}}
+@media(max-width:345px){#settingsModal #plantSelectBtn,#settingsModal #languageCycleBtn{gap:3px!important;padding-inline:13px!important;}#settingsModal .settings-main-actions button::before{width:12px!important;height:12px!important;flex-basis:12px!important;}#settingsModal .settings-main-actions button{gap:3px!important;}}
+#settingsModal #settingsAgendaBtn{--settings-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2218%22%20height%3D%2216%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M16%203v4M8%203v4M3%2010h18M8%2015h2m4%200h2%22%2F%3E%3C%2Fsvg%3E");}
+#settingsModal #settingsVacationBtn{--settings-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2013a9%209%200%200%201%2018%200H3Zm9-9v17m0%200h3M7%2013c0-4%202-8%205-9%203%201%205%205%205%209%22%2F%3E%3C%2Fsvg%3E");}
+#settingsModal #settingsStatsBtn{--settings-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%203v17h17M8%2016v-5m5%205V7m5%209V4%22%2F%3E%3C%2Fsvg%3E");}
+#settingsModal #settingsThirdVacationBtn{--settings-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%2021v-2a4%204%200%200%200-4-4H8a4%204%200%200%200-4%204v2m18%200v-2a4%204%200%200%200-3-3.87M16%203.13a4%204%200%200%201%200%207.75%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%227%22%20r%3D%224%22%2F%3E%3C%2Fsvg%3E");}
+</style>
 </body>
 </html>
