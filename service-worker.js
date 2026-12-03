@@ -1,6 +1,6 @@
-/* Calendario de Turnos 4x4 — V5.11.13 OFICIAL ESTABLE */
+/* Calendario de Turnos 4x4 — V5.11.14 PRUEBA 1 */
 const PREFIX='turnos4x4-';
-const CACHE=PREFIX+'5.11.13-oficial';
+const CACHE=PREFIX+'5.11.14-comun-centrado-prueba1';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 const INDEX=new URL('./index.html',self.registration.scope).href;
 
