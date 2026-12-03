@@ -20077,8 +20077,8 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 'use strict';
 
 const CURRENT_VERSION='5.11.13';
-const CURRENT_BUILD='5.11.13-calendario-visual-prueba5'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=5; // Secuencia creciente de compilaciones dentro de 5.11.13.
+const CURRENT_BUILD='5.11.13-calendario-visual-prueba7'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=7; // Secuencia creciente de compilaciones dentro de 5.11.13.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -21103,7 +21103,9 @@ function fitMainCalendarViewport(){
   const bottomSafety=3;
   const usableForCalendar=viewportHeight-calendarTopDocument-legendH-bottomSafety;
   const rows=Number(cal.dataset.weeks)||6;
-  const rawDayHeight=(usableForCalendar-weekdaysH)/rows;
+  // Mantener la altura de referencia de seis semanas, también en meses de cinco.
+  // Así las celdas no se estiran un 20 % al eliminar una fila vacía.
+  const rawDayHeight=(usableForCalendar-weekdaysH)/Math.max(6,rows);
 
   const minimumDayHeight=38;
   const dayHeight=Math.max(minimumDayHeight,rawDayHeight);
@@ -24209,9 +24211,9 @@ function renderCalendar(){
  const fragment=document.createDocumentFragment();
  const start=calendarDate(viewYear,viewMonth,1-calendarDate(viewYear,viewMonth,1).getDay());
 
- // Cinco o seis filas: no mostrar una semana completa adicional sin días del mes.
- const monthDays=calendarDate(viewYear,viewMonth+1,0).getDate();
- const rows=Math.max(5,Math.ceil((calendarDate(viewYear,viewMonth,1).getDay()+monthDays)/7));
+ // Seis filas constantes: mantener las proporciones aprobadas y aprovechar
+ // el espacio disponible mostrando la primera semana del mes siguiente.
+ const rows=6;
  cal.dataset.weeks=String(rows);
  for(let i=0;i<rows*7;i++){
   const d=addDays(start,i),c=codeFor(turn,d),cell=document.createElement('div');
