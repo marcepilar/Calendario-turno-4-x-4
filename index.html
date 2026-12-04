@@ -150,7 +150,7 @@ select,.field{width:100%;border:1px solid var(--line);background:var(--panel2);c
   font-weight:850;
   line-height:1;
   transform-origin:left center;
-  animation:turnSelectedPulse 2.4s ease-in-out infinite;
+  animation:turnSelectedPulse 4s ease-in-out infinite;
 }
 @keyframes turnSelectedPulse{
   0%,100%{transform:scale(.92)}
@@ -2833,10 +2833,10 @@ body.light .day.today .event-count{
    Se mantienen incluso cuando Android/Samsung solicita reducir movimiento. */
 @media (prefers-reduced-motion:reduce){
   .turn-pulse-text{
-    -webkit-animation:turnSelectedPulse 2.4s ease-in-out infinite !important;
-    animation:turnSelectedPulse 2.4s ease-in-out infinite !important;
-    -webkit-animation-duration:2.4s !important;
-    animation-duration:2.4s !important;
+    -webkit-animation:turnSelectedPulse 4s ease-in-out infinite !important;
+    animation:turnSelectedPulse 4s ease-in-out infinite !important;
+    -webkit-animation-duration:4s !important;
+    animation-duration:4s !important;
     -webkit-animation-iteration-count:infinite !important;
     animation-iteration-count:infinite !important;
   }
@@ -20214,9 +20214,9 @@ body.calendar-tiles-view #calendarCard .day.today.vacation-day .vacation-overlay
 (() => {
 'use strict';
 
-const CURRENT_VERSION='5.11.14';
-const CURRENT_BUILD='5.11.14-engranaje-metalico-prueba6'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=6; // Secuencia creciente de compilaciones dentro de 5.11.14.
+const CURRENT_VERSION='5.11.15';
+const CURRENT_BUILD='5.11.15-selector-turno-lento-prueba1'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=1; // Secuencia creciente de compilaciones dentro de 5.11.15.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -21703,6 +21703,7 @@ function startPersistentTurnPulse(el,type){
  const cssName=isMain?'turnSelectedPulse':'turn5SelectedPulse';
  const minScale=isMain?.92:.95;
  const maxScale=isMain?1.16:1.11;
+ const duration=isMain?4000:2400;
 
  // Preferimos Web Animations API porque no queda afectada por las reglas
  // CSS globales de "reducir movimiento" de algunos Samsung/One UI.
@@ -21718,7 +21719,7 @@ function startPersistentTurnPulse(el,type){
      {transform:`scale(${minScale})`,offset:1}
     ],
     {
-     duration:2400,
+     duration,
      iterations:Infinity,
      easing:'ease-in-out',
      fill:'both'
@@ -21730,9 +21731,9 @@ function startPersistentTurnPulse(el,type){
  }
 
  // Fallback para navegadores antiguos.
- el.style.setProperty('animation',`${cssName} 2.4s ease-in-out infinite`,'important');
- el.style.setProperty('-webkit-animation',`${cssName} 2.4s ease-in-out infinite`,'important');
- el.style.setProperty('animation-duration','2.4s','important');
+ el.style.setProperty('animation',`${cssName} ${duration}ms ease-in-out infinite`,'important');
+ el.style.setProperty('-webkit-animation',`${cssName} ${duration}ms ease-in-out infinite`,'important');
+ el.style.setProperty('animation-duration',`${duration}ms`,'important');
  el.style.setProperty('animation-iteration-count','infinite','important');
 }
 
