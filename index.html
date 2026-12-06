@@ -175,7 +175,7 @@ select,.field{width:100%;border:1px solid var(--line);background:var(--panel2);c
   font-weight:900;
   line-height:1;
   transform-origin:left center;
-  animation:turn5SelectedPulse 2.4s ease-in-out infinite;
+  animation:turn5SelectedPulse 4s ease-in-out infinite;
 }
 @keyframes turn5SelectedPulse{
   0%,100%{transform:scale(.95)}
@@ -2841,10 +2841,10 @@ body.light .day.today .event-count{
     animation-iteration-count:infinite !important;
   }
   .turn5-selected-pulse{
-    -webkit-animation:turn5SelectedPulse 2.4s ease-in-out infinite !important;
-    animation:turn5SelectedPulse 2.4s ease-in-out infinite !important;
-    -webkit-animation-duration:2.4s !important;
-    animation-duration:2.4s !important;
+    -webkit-animation:turn5SelectedPulse 4s ease-in-out infinite !important;
+    animation:turn5SelectedPulse 4s ease-in-out infinite !important;
+    -webkit-animation-duration:4s !important;
+    animation-duration:4s !important;
     -webkit-animation-iteration-count:infinite !important;
     animation-iteration-count:infinite !important;
   }
@@ -20277,9 +20277,9 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 (() => {
 'use strict';
 
-const CURRENT_VERSION='5.11.16';
-const CURRENT_BUILD='5.11.16-sin-navidad-prueba3'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=3; // Secuencia creciente de compilaciones dentro de 5.11.16.
+const CURRENT_VERSION='5.11.17';
+const CURRENT_BUILD='5.11.17-selectores-sincronizados-prueba1'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=1; // Secuencia creciente de compilaciones dentro de 5.11.17.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -21752,59 +21752,49 @@ function syncTurn5PulseText(){
  turn5PulseText.textContent=opt?opt.textContent:'T5';
 }
 
-function startPersistentTurnPulse(el,type){
- if(!el)return;
-
- try{
-  if(el._persistentTurnPulse){
-   el._persistentTurnPulse.cancel();
-   el._persistentTurnPulse=null;
-  }
- }catch{}
-
- const isMain=type==='main';
- const cssName=isMain?'turnSelectedPulse':'turn5SelectedPulse';
- const minScale=isMain?.92:.95;
- const maxScale=isMain?1.16:1.11;
- const duration=isMain?4000:2400;
-
- // Preferimos Web Animations API porque no queda afectada por las reglas
- // CSS globales de "reducir movimiento" de algunos Samsung/One UI.
- if(typeof el.animate==='function'){
+function ensurePersistentTurnPulses(){
+ const pulses=[
+  {el:$('#turnPulseText'),cssName:'turnSelectedPulse',minScale:.92,maxScale:1.16},
+  {el:$('#turn5PulseText'),cssName:'turn5SelectedPulse',minScale:.95,maxScale:1.11}
+ ].filter(p=>p.el);
+ if(!pulses.length)return;
+ const duration=4000;
+ // Reiniciar los dos textos en la misma fase, también al mostrar T5 o volver a la app.
+ for(const {el} of pulses){
+  try{el._persistentTurnPulse?.cancel()}catch{}
+  el._persistentTurnPulse=null;
   el.style.setProperty('animation','none','important');
   el.style.setProperty('-webkit-animation','none','important');
-
+ }
+ if(pulses.every(({el})=>typeof el.animate==='function')){
   try{
-   const anim=el.animate(
-    [
+   const startTime=document.timeline?.currentTime;
+   for(const {el,minScale,maxScale} of pulses){
+    const anim=el.animate([
      {transform:`scale(${minScale})`,offset:0},
      {transform:`scale(${maxScale})`,offset:.5},
      {transform:`scale(${minScale})`,offset:1}
-    ],
-    {
-     duration,
-     iterations:Infinity,
-     easing:'ease-in-out',
-     fill:'both'
-    }
-   );
-   el._persistentTurnPulse=anim;
+    ],{duration,iterations:Infinity,easing:'ease-in-out',fill:'both'});
+    el._persistentTurnPulse=anim;
+    if(typeof startTime==='number'&&Number.isFinite(startTime))anim.startTime=startTime;
+   }
    return;
-  }catch{}
+  }catch{
+   for(const {el} of pulses){
+    try{el._persistentTurnPulse?.cancel()}catch{}
+    el._persistentTurnPulse=null;
+   }
+  }
  }
-
- // Fallback para navegadores antiguos.
- el.style.setProperty('animation',`${cssName} ${duration}ms ease-in-out infinite`,'important');
- el.style.setProperty('-webkit-animation',`${cssName} ${duration}ms ease-in-out infinite`,'important');
- el.style.setProperty('animation-duration',`${duration}ms`,'important');
- el.style.setProperty('animation-iteration-count','infinite','important');
+ // Fallback CSS: confirmar el reinicio antes de activar ambos en el mismo frame.
+ void document.body.offsetWidth;
+ for(const {el,cssName} of pulses){
+  el.style.setProperty('animation',`${cssName} ${duration}ms ease-in-out infinite`,'important');
+  el.style.setProperty('-webkit-animation',`${cssName} ${duration}ms ease-in-out infinite`,'important');
+  el.style.setProperty('animation-duration',`${duration}ms`,'important');
+  el.style.setProperty('animation-iteration-count','infinite','important');
+ }
 }
-
-function ensurePersistentTurnPulses(){
- startPersistentTurnPulse($('#turnPulseText'),'main');
- startPersistentTurnPulse($('#turn5PulseText'),'t5');
-}
-
 
 
 // Paleta rápida retirada desde V5.0.3. Los colores se editan con EDITAR COLOR.
