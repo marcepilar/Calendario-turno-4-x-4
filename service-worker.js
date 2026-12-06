@@ -1,6 +1,6 @@
-/* Calendario de Turnos 4x4 — V5.11.18 PRUEBA 1 */
+/* Calendario de Turnos 4x4 — V5.11.19 PRUEBA 1 */
 const PREFIX='turnos4x4-';
-const CACHE=PREFIX+'5.11.18-vacaciones-terceros-qr-prueba1';
+const CACHE=PREFIX+'5.11.19-ayuda-qr-prueba1';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 const INDEX=new URL('./index.html',self.registration.scope).href;
 
