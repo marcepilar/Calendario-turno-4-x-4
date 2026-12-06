@@ -1,6 +1,6 @@
-/* Calendario de Turnos 4x4 — V5.11.16 PRUEBA 1 */
+/* Calendario de Turnos 4x4 — V5.11.16 PRUEBA 2 */
 const PREFIX='turnos4x4-';
-const CACHE=PREFIX+'5.11.16-jornada-visual-prueba1';
+const CACHE=PREFIX+'5.11.16-autor-prueba2';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 const INDEX=new URL('./index.html',self.registration.scope).href;
 
