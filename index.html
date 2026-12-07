@@ -18654,6 +18654,10 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 #thirdVacQRVideo{width:100%;max-height:48vh;aspect-ratio:4/3;object-fit:contain;background:#000;border-radius:10px;}
 #thirdVacationModal .tvqr-close{min-height:42px;border-radius:10px;background:var(--panel3);color:var(--text);border:1px solid var(--line);font:inherit;font-size:12px;font-weight:800;}
 #thirdVacationModal .tvqr-panel button:disabled{opacity:.45;}
+/* V5.11.19 P2 — QR read confirmation */
+#thirdVacationModal #thirdVacQRSuccess{margin:0 0 6px;padding:9px 10px;border:1px solid #229d73;border-radius:9px;background:#e0f8ec;color:#12563b;font-size:13px;font-weight:800;line-height:1.35;overflow-wrap:anywhere;}
+#thirdVacationModal #thirdVacQRSuccess[hidden]{display:none!important;}
+#thirdVacationModal #thirdVacQRNote[data-read="true"]{color:var(--text);font-weight:800;border-inline-start:3px solid #29b780;padding-inline-start:7px;}
 </style>
 </head>
 <body class="notranslate">
@@ -19840,6 +19844,7 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
         <input id="thirdVacImportFile" type="file" accept=".txt,.json,text/plain,application/json" hidden aria-label="Archivo de vacaciones de terceros">
         <p id="thirdVacTransferPrivacy">El archivo contiene datos de personas. Compartilo solo con quien corresponda.</p>
         <div id="thirdVacImportPreview" class="third-vac-import-preview" hidden>
+          <p id="thirdVacQRSuccess" role="status" aria-live="polite" hidden></p>
           <b id="thirdVacImportTitle">Revisar importación</b>
           <p id="thirdVacImportSummary"></p>
           <label class="third-vac-import-colors"><input id="thirdVacImportColors" type="checkbox" checked><span id="thirdVacImportColorsLabel">Aplicar también los colores del archivo</span></label>
@@ -20311,8 +20316,8 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 'use strict';
 
 const CURRENT_VERSION='5.11.19';
-const CURRENT_BUILD='5.11.19-ayuda-qr-prueba1'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=1; // Secuencia creciente de compilaciones dentro de 5.11.19.
+const CURRENT_BUILD='5.11.19-aviso-lectura-qr-prueba2'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=2; // Secuencia creciente de compilaciones dentro de 5.11.19.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -29326,6 +29331,7 @@ module.exports = QRCode;
    el('thirdVacImportColors').closest('label').hidden=!staged.colors;
  }
  function stageTransfer(raw){
+   el('thirdVacQRSuccess').hidden=true;
    staged=validateImport(raw);
    el('thirdVacImportColors').checked=!!staged.colors;
    refreshPreview();el('thirdVacImportPreview').hidden=false;status('');
@@ -29385,7 +29391,18 @@ module.exports = QRCode;
    if(qrMode==='scan')el('thirdVacQRTitle').textContent=t.scan;
    if(qrMode==='generate'&&qrParts.length)qrNote(qrFmt('part',qrIndex+1,qrParts.length)+' · '+t.guide);
  }
- const qrNote=message=>{el('thirdVacQRNote').textContent=message;};
+ const QR_READ_NOTICE={
+   es:{done:'✓ QR leído correctamente. Revisá los datos antes de importar.',part:'✓ QR leído.'},
+   en:{done:'✓ QR read successfully. Review the data before importing.',part:'✓ QR read.'},
+   pt:{done:'✓ QR lido com sucesso. Revise os dados antes de importar.',part:'✓ QR lido.'},
+   fr:{done:'✓ QR lu correctement. Vérifiez les données avant de les importer.',part:'✓ QR lu.'},
+   de:{done:'✓ QR erfolgreich gelesen. Daten vor dem Import prüfen.',part:'✓ QR gelesen.'},
+   it:{done:'✓ QR letto correttamente. Controlla i dati prima di importarli.',part:'✓ QR letto.'}
+ };
+ const qrReadNotice=()=>QR_READ_NOTICE[lang()]||QR_READ_NOTICE.es;
+ const qrNote=(message,read=false)=>{const note=el('thirdVacQRNote');note.textContent=message;note.dataset.read=String(read);};
+ function qrReadVibrate(){try{if(typeof navigator.vibrate==='function')navigator.vibrate(80);}catch{}}
+ function qrShowSuccess(){const note=el('thirdVacQRSuccess');note.textContent=qrReadNotice().done;note.hidden=false;qrReadVibrate();}
  function qrClose(){
    ++qrEpoch;qrMode='';clearTimeout(qrTimer);qrTimer=null;
    if(qrStream){qrStream.getTracks().forEach(t=>t.stop());qrStream=null;}
@@ -29462,15 +29479,16 @@ module.exports = QRCode;
    if(!qrReceived)qrReceived={id,n,mode,parts:new Map()};
    if(qrReceived.id!==id||qrReceived.n!==n||qrReceived.mode!==mode){qrNote(qt().other);return false;}
    if(qrReceived.parts.has(i)&&qrReceived.parts.get(i)!==chunk){qrNote(qt().invalid);return false;}
-   qrReceived.parts.set(i,chunk);qrNote(qrFmt('progress',qrReceived.parts.size,n));
-   if(qrReceived.parts.size!==n)return false;
+   if(qrReceived.parts.has(i))return false; // already read: no repeated feedback
+   qrReceived.parts.set(i,chunk);
+   if(qrReceived.parts.size!==n){qrNote(qrReadNotice().part+' '+qrFmt('progress',qrReceived.parts.size,n),true);qrReadVibrate();return false;}
    try{
      let bytes=fromB64(Array.from({length:n},(_,j)=>qrReceived.parts.get(j+1)).join(''));
      if(mode==='g'){if(typeof DecompressionStream!=='function')throw Error('decompress');bytes=await qrReadBytes(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')),MAX_BYTES);}
      if(epoch!==qrEpoch)return false;
      const raw=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
      // Validate before closing; staging never writes to localStorage.
-     validateImport(raw);qrClose();stageTransfer(raw);return true;
+     validateImport(raw);qrClose();stageTransfer(raw);qrShowSuccess();return true;
    }catch(e){if(epoch===qrEpoch){qrReceived=null;qrNote(qt().invalid);}return false;}
  }
  async function qrScan(){
