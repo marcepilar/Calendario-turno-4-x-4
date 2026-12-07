@@ -20327,8 +20327,8 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 'use strict';
 
 const CURRENT_VERSION='5.11.19';
-const CURRENT_BUILD='5.11.19-qr-visible-prueba6'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=6; // Secuencia creciente de compilaciones dentro de 5.11.19.
+const CURRENT_BUILD='5.11.19-qr-escaner-visible-prueba7'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=7; // Secuencia creciente de compilaciones dentro de 5.11.19.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -29522,7 +29522,19 @@ module.exports = QRCode;
      if(!navigator.mediaDevices?.getUserMedia)throw Error('camera');
      const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
      if(epoch!==qrEpoch){stream.getTracks().forEach(t=>t.stop());return;}
-     qrStream=stream;qrVideo.srcObject=stream;qrVideo.hidden=false;el('thirdVacQRViewport').hidden=false;await qrVideo.play();
+     qrStream=stream;qrVideo.srcObject=stream;qrVideo.hidden=false;el('thirdVacQRViewport').hidden=false;
+     // Center the camera viewport once it is visible and laid out.
+     requestAnimationFrame(()=>{
+       const viewport=el('thirdVacQRViewport');
+       if(epoch!==qrEpoch||qrMode!=='scan'||viewport.hidden||qrPanel.hidden||qrVideo.hidden)return;
+       const scroller=el('thirdVacScroll');
+       const bounds=scroller.getBoundingClientRect(),view=viewport.getBoundingClientRect();
+       const top=scroller.scrollTop+view.top-bounds.top-scroller.clientTop;
+       const target=top-Math.max(8,(scroller.clientHeight-view.height)/2);
+       const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+       scroller.scrollTo({top:Math.max(0,target),behavior:reduced?'auto':'smooth'});
+     });
+     await qrVideo.play();
      let native=null,decoder=null;
      if(typeof BarcodeDetector==='function')try{const formats=await BarcodeDetector.getSupportedFormats();if(formats.includes('qr_code'))native=new BarcodeDetector({formats:['qr_code']});}catch{}
      if(!native)decoder=await qrLoadDecoder();
