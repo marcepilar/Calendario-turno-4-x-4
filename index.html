@@ -18650,14 +18650,30 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 #thirdVacationModal .tvqr-panel[hidden],#thirdVacationModal .tvqr-panel [hidden]{display:none!important;}
 #thirdVacationModal .tvqr-panel>b{font-size:13px;}
 #thirdVacationModal .tvqr-panel p{margin:0;line-height:1.45;font-size:11px;color:var(--muted);overflow-wrap:anywhere;}
-#thirdVacQRCanvas{width:min(100%,320px);height:auto;aspect-ratio:1;align-self:center;image-rendering:pixelated;background:#fff;border-radius:4px;}
-#thirdVacQRVideo{width:100%;max-height:48vh;aspect-ratio:4/3;object-fit:contain;background:#000;border-radius:10px;}
+#thirdVacationModal .tvqr-viewport{position:relative;align-self:center;width:min(100%,360px);aspect-ratio:1/1;overflow:hidden;border-radius:16px;background:linear-gradient(180deg,#041624,#071e31);border:1px solid color-mix(in srgb,var(--line) 82%,#79c4ff 18%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.03),0 12px 26px rgba(0,0,0,.18);}
+#thirdVacationModal .tvqr-viewport::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04);}
+#thirdVacationModal .tvqr-guide{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:2;}
+#thirdVacationModal .tvqr-guide::before{content:'';width:68%;max-width:240px;aspect-ratio:1/1;border:2px solid rgba(255,255,255,.92);border-radius:20px;box-shadow:0 0 0 999px rgba(0,0,0,.26),0 0 0 1px rgba(255,255,255,.08) inset,0 0 22px rgba(100,190,255,.18);}
+#thirdVacationModal .tvqr-guide::after{content:'';position:absolute;width:72%;max-width:255px;aspect-ratio:1/1;border-radius:22px;background:linear-gradient(90deg,transparent 0,transparent calc(50% - 44%),rgba(67,227,181,.0) calc(50% - 44%),rgba(67,227,181,.85) 50%,rgba(67,227,181,.0) calc(50% + 44%),transparent calc(50% + 44%),transparent 100%);mix-blend-mode:screen;opacity:.42;}
+#thirdVacQRCanvas{width:100%;height:100%;display:block;image-rendering:pixelated;background:#fff;border-radius:0;}
+#thirdVacQRVideo{width:100%;height:100%;display:block;object-fit:cover;object-position:center;background:#000;border-radius:0;transform:scale(1.12);}
+#thirdVacationModal .tvqr-panel[data-mode="generate"] .tvqr-viewport{width:min(100%,330px);background:#fff;}
+#thirdVacationModal .tvqr-panel[data-mode="generate"] #thirdVacQRCanvas{object-fit:contain;padding:12px;box-sizing:border-box;}
+#thirdVacationModal .tvqr-panel[data-mode="generate"] .tvqr-guide{display:none!important;}
+#thirdVacationModal .tvqr-panel[data-mode="scan"] #thirdVacQRVideo{transform:scale(1.12);}
 #thirdVacationModal .tvqr-close{min-height:42px;border-radius:10px;background:var(--panel3);color:var(--text);border:1px solid var(--line);font:inherit;font-size:12px;font-weight:800;}
 #thirdVacationModal .tvqr-panel button:disabled{opacity:.45;}
-/* V5.11.19 P2 — QR read confirmation */
+/* V5.11.19 P3 — Improved QR reader viewport */
 #thirdVacationModal #thirdVacQRSuccess{margin:0 0 6px;padding:9px 10px;border:1px solid #229d73;border-radius:9px;background:#e0f8ec;color:#12563b;font-size:13px;font-weight:800;line-height:1.35;overflow-wrap:anywhere;}
 #thirdVacationModal #thirdVacQRSuccess[hidden]{display:none!important;}
 #thirdVacationModal #thirdVacQRNote[data-read="true"]{color:var(--text);font-weight:800;border-inline-start:3px solid #29b780;padding-inline-start:7px;}
+@media(max-width:380px){
+  #thirdVacationModal .tvqr-viewport{width:100%;max-width:330px;}
+  #thirdVacationModal .tvqr-guide::before{width:72%;}
+}
+@media(min-width:520px){
+  #thirdVacationModal .tvqr-viewport{width:min(100%,390px);aspect-ratio:1/1;}
+}
 </style>
 </head>
 <body class="notranslate">
@@ -19832,8 +19848,11 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
         <section id="thirdVacQRPanel" hidden aria-label="QR" class="tvqr-panel">
           <b id="thirdVacQRTitle"></b>
           <p id="thirdVacQRNote" role="status" aria-live="polite"></p>
-          <canvas id="thirdVacQRCanvas" hidden aria-label="QR"></canvas>
-          <video id="thirdVacQRVideo" hidden muted autoplay playsinline></video>
+          <div id="thirdVacQRViewport" class="tvqr-viewport">
+            <canvas id="thirdVacQRCanvas" hidden aria-label="QR"></canvas>
+            <video id="thirdVacQRVideo" hidden muted autoplay playsinline></video>
+            <div id="thirdVacQRGuide" class="tvqr-guide" hidden aria-hidden="true"></div>
+          </div>
           <div id="thirdVacQRNav" class="third-vac-transfer-actions" hidden>
             <button id="thirdVacQRPrev" type="button" class="btn-secondary">‹</button>
             <button id="thirdVacQRNext" type="button" class="btn-primary">›</button>
@@ -20316,8 +20335,8 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 'use strict';
 
 const CURRENT_VERSION='5.11.19';
-const CURRENT_BUILD='5.11.19-aviso-lectura-qr-prueba2'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=2; // Secuencia creciente de compilaciones dentro de 5.11.19.
+const CURRENT_BUILD='5.11.19-lector-qr-mejorado-prueba3'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=3; // Secuencia creciente de compilaciones dentro de 5.11.19.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
