@@ -18658,6 +18658,11 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 #thirdVacationModal .tvqr-guide::after{content:'';position:absolute;width:72%;max-width:255px;aspect-ratio:1/1;border-radius:22px;background:linear-gradient(90deg,transparent 0,transparent calc(50% - 44%),rgba(67,227,181,.0) calc(50% - 44%),rgba(67,227,181,.85) 50%,rgba(67,227,181,.0) calc(50% + 44%),transparent calc(50% + 44%),transparent 100%);mix-blend-mode:screen;opacity:.42;}
 #thirdVacationModal #thirdVacQRVideo{display:block;width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:cover;object-position:center;background:#000;border-radius:0;transform:scale(1.12);}
 #thirdVacationModal #thirdVacQRViewport[hidden]{display:none!important;}
+/* V5.11.19 P8: visible confirmation on the camera guide, independent of theme. */
+#thirdVacationModal #thirdVacQRViewport[data-qr-read="true"]{border-color:#36e392;box-shadow:0 0 0 2px #36e392,0 0 18px rgba(54,227,146,.35);}
+#thirdVacationModal #thirdVacQRViewport[data-qr-read="true"] .tvqr-guide::before{border:3px solid #36e392;box-shadow:0 0 0 999px rgba(0,0,0,.26),0 0 20px rgba(54,227,146,.52);}
+#thirdVacationModal #thirdVacQRViewport[data-qr-read="true"] .tvqr-guide::after{content:'✓';width:44px;height:44px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:#36e392;color:#063c23;font-size:30px;font-weight:900;opacity:1;mix-blend-mode:normal;box-shadow:0 2px 10px rgba(0,0,0,.35);}
+
 @media(max-width:380px){#thirdVacationModal .tvqr-viewport{width:100%;max-width:330px;}#thirdVacationModal .tvqr-guide::before{width:72%;}}
 @media(min-width:520px){#thirdVacationModal .tvqr-viewport{width:min(100%,390px);}}
 #thirdVacationModal .tvqr-close{min-height:42px;border-radius:10px;background:var(--panel3);color:var(--text);border:1px solid var(--line);font:inherit;font-size:12px;font-weight:800;}
@@ -20327,8 +20332,8 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 'use strict';
 
 const CURRENT_VERSION='5.11.19';
-const CURRENT_BUILD='5.11.19-qr-escaner-visible-prueba7'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=7; // Secuencia creciente de compilaciones dentro de 5.11.19.
+const CURRENT_BUILD='5.11.19-qr-confirmacion-verde-prueba8'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=8; // Secuencia creciente de compilaciones dentro de 5.11.19.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -29392,7 +29397,7 @@ module.exports = QRCode;
  const qt=()=>QRT[lang()];
  const qrPanel=el('thirdVacQRPanel'),qrVideo=el('thirdVacQRVideo'),qrCanvas=el('thirdVacQRCanvas'),qrNav=el('thirdVacQRNav');
  const QR_PART=500,QR_MAX=24,QR_TAG='TVQR1';
- let qrMode='',qrEpoch=0,qrStream=null,qrTimer=null,qrParts=[],qrIndex=0,qrReceived=null,qrDecoderPromise=null;
+ let qrMode='',qrEpoch=0,qrStream=null,qrTimer=null,qrParts=[],qrIndex=0,qrReceived=null,qrDecoderPromise=null,qrFeedbackTimer=null;
  const qrFmt=(key,i,n)=>qt()[key].replace('{i}',String(i)).replace('{n}',String(n));
  function qrRefresh(){
    const t=qt();
@@ -29413,13 +29418,23 @@ module.exports = QRCode;
  const qrReadNotice=()=>QR_READ_NOTICE[lang()]||QR_READ_NOTICE.es;
  const qrNote=(message,read=false)=>{const note=el('thirdVacQRNote');note.textContent=message;note.dataset.read=String(read);};
  function qrReadVibrate(){
-   // V5.11.19 P5: distinctive QR confirmation through the app's haptics setting.
-   // Force bypasses only the generic button debounce, never the user's OFF setting.
-   return vibrate([150,70,150],{force:true});
+   // Single longer pulse; request it while the camera is still visible.
+   // Respect the existing app haptics preference and browser/system limitations.
+   return vibrate(400,{force:true});
  }
- function qrShowSuccess(){const note=el('thirdVacQRSuccess');note.textContent=qrReadNotice().done;note.hidden=false;qrReadVibrate();note.scrollIntoView({block:'center',behavior:'auto'});}
+ function qrClearFeedback(){
+   clearTimeout(qrFeedbackTimer);qrFeedbackTimer=null;
+   delete el('thirdVacQRViewport').dataset.qrRead;
+ }
+ function qrReadFeedback(epoch,complete=false){
+   if(epoch!==qrEpoch)return;
+   qrClearFeedback();el('thirdVacQRViewport').dataset.qrRead='true';
+   qrReadVibrate();
+   if(!complete)qrFeedbackTimer=setTimeout(()=>{if(epoch===qrEpoch)qrClearFeedback();},800);
+ }
+ function qrShowSuccess(){const note=el('thirdVacQRSuccess');note.textContent=qrReadNotice().done;note.hidden=false;note.scrollIntoView({block:'center',behavior:'auto'});}
  function qrClose(){
-   ++qrEpoch;qrMode='';clearTimeout(qrTimer);qrTimer=null;
+   ++qrEpoch;qrMode='';clearTimeout(qrTimer);qrTimer=null;qrClearFeedback();
    if(qrStream){qrStream.getTracks().forEach(t=>t.stop());qrStream=null;}
    qrVideo.pause();qrVideo.srcObject=null;qrVideo.hidden=true;el('thirdVacQRViewport').hidden=true;qrCanvas.hidden=true;qrNav.hidden=true;qrPanel.hidden=true;
    qrCanvas.width=1;qrCanvas.height=1;qrParts=[];qrIndex=0;qrReceived=null;
@@ -29506,14 +29521,19 @@ module.exports = QRCode;
    if(qrReceived.parts.has(i)&&qrReceived.parts.get(i)!==chunk){qrNote(qt().invalid);return false;}
    if(qrReceived.parts.has(i))return false; // already read: no repeated feedback
    qrReceived.parts.set(i,chunk);
-   if(qrReceived.parts.size!==n){qrNote(qrReadNotice().part+' '+qrFmt('progress',qrReceived.parts.size,n),true);qrReadVibrate();return false;}
+   if(qrReceived.parts.size!==n){qrNote(qrReadNotice().part+' '+qrFmt('progress',qrReceived.parts.size,n),true);qrReadFeedback(epoch);return false;}
    try{
      let bytes=fromB64(Array.from({length:n},(_,j)=>qrReceived.parts.get(j+1)).join(''));
      if(mode==='g'){if(typeof DecompressionStream!=='function')throw Error('decompress');bytes=await qrReadBytes(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')),MAX_BYTES);}
      if(epoch!==qrEpoch)return false;
      const raw=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
      // Validate before closing; staging never writes to localStorage.
-     validateImport(raw);qrClose();stageTransfer(raw);qrShowSuccess();return true;
+     validateImport(raw);
+     // Keep the green confirmation visible before showing the import preview.
+     qrNote(qrReadNotice().done,true);qrReadFeedback(epoch,true);
+     await new Promise(resolve=>setTimeout(resolve,800));
+     if(epoch!==qrEpoch)return true; // canceled/closed during feedback: do not stage
+     qrClose();stageTransfer(raw);qrShowSuccess();return true;
    }catch(e){if(epoch===qrEpoch){qrReceived=null;qrNote(qt().invalid);}return false;}
  }
  async function qrScan(){
