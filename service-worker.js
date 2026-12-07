@@ -1,6 +1,6 @@
-/* Calendario de Turnos 4x4 — V5.11.19 PRUEBA 8 */
+/* Calendario de Turnos 4x4 — V5.11.19 PRUEBA 9 */
 const PREFIX='turnos4x4-';
-const CACHE=PREFIX+'5.11.19-qr-confirmacion-verde-prueba8';
+const CACHE=PREFIX+'5.11.19-boton-compartir-prueba9';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 const INDEX=new URL('./index.html',self.registration.scope).href;
 
