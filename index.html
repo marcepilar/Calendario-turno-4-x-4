@@ -385,7 +385,9 @@ body.light .event-count{
   padding:3px 0 7px;
   min-height:48px;
 }
-#settingsModal .modal-head h2{font-size:21px}
+#settingsModal .modal-head h2{font-size:21px;display:flex;align-items:center;gap:10px}
+#settingsModal .modal-head .settings-title-gear{display:inline-block;width:1.05em;height:1.05em;flex:0 0 auto;filter:drop-shadow(0 1px 0 rgba(255,255,255,.16)) drop-shadow(0 2px 4px rgba(0,0,0,.22));}
+#settingsModal .modal-head .settings-title-gear svg{display:block;width:100%;height:100%}
 #settingsModal .modal-head small{font-size:10px;margin-top:2px}
 #settingsModal .modal-head .close-btn{
   width:40px;
@@ -963,7 +965,7 @@ body.light .event-count{
     padding-bottom:14px;
   }
   #settingsModal .modal-head{min-height:38px;margin-bottom:3px;padding-bottom:3px}
-  #settingsModal .modal-head h2{font-size:18px}
+  #settingsModal .modal-head h2{font-size:18px;gap:8px}
   #settingsModal .modal-head small{font-size:8.5px}
   #settingsModal .modal-head .close-btn{width:34px;height:34px}
   #settingsModal .color-profile-note{min-height:26px;margin-bottom:3px;padding:3px 7px}
@@ -10042,7 +10044,7 @@ body.light.calendar-common-view .mini-day.common-mini.weekend{
     margin-bottom:3px !important;
     padding:1px 0 3px !important;
   }
-  #settingsModal .modal-head h2{font-size:19px !important}
+  #settingsModal .modal-head h2{font-size:19px !important;gap:8px}
   #settingsModal .modal-head small{font-size:8.8px !important}
   #settingsModal .modal-head .close-btn{
     width:35px !important;
@@ -18844,7 +18846,7 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 
 <!-- Settings -->
 <div id="settingsModal" class="backdrop"><div class="modal glass settings-modal-window"><div class="settings-fit-content">
-  <div class="modal-head"><div><h2>⚙️ Configuración</h2><small>Personalizá la aplicación</small></div><button class="close-btn" data-close="settingsModal">×</button></div>
+  <div class="modal-head"><div><h2><span class="settings-title-gear" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><defs><linearGradient id="settingsGearSilverTitle" x1="0" y1="0" x2="0.7" y2="1"><stop offset="0%" stop-color="#f0f4f8"/><stop offset="30%" stop-color="#cbd5df"/><stop offset="56%" stop-color="#9daab8"/><stop offset="79%" stop-color="#8493a3"/><stop offset="100%" stop-color="#c4ced8"/></linearGradient><linearGradient id="settingsGearBevelTitle" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#f9fbfd"/><stop offset="45%" stop-color="#a4b1bf"/><stop offset="100%" stop-color="#586879"/></linearGradient></defs><path fill-rule="evenodd" fill="url(#settingsGearSilverTitle)" stroke="url(#settingsGearBevelTitle)" stroke-width="0.65" stroke-linejoin="round" d="M8.900 4.517 L10.178 4.108 L10.107 1.266 L13.893 1.266 L13.822 4.108 L15.100 4.517 L16.292 5.131 L18.252 3.071 L20.929 5.748 L18.869 7.708 L19.483 8.900 L19.892 10.178 L22.734 10.107 L22.734 13.893 L19.892 13.822 L19.483 15.100 L18.869 16.292 L20.929 18.252 L18.252 20.929 L16.292 18.869 L15.100 19.483 L13.822 19.892 L13.893 22.734 L10.107 22.734 L10.178 19.892 L8.900 19.483 L7.708 18.869 L5.748 20.929 L3.071 18.252 L5.131 16.292 L4.517 15.100 L4.108 13.822 L1.266 13.893 L1.266 10.107 L4.108 10.178 L4.517 8.900 L5.131 7.708 L3.071 5.748 L5.748 3.071 L7.708 5.131 Z M12 8.2 A3.8 3.8 0 1 0 12 15.8 A3.8 3.8 0 1 0 12 8.2 Z"/><path d="M12 8.2 A3.8 3.8 0 0 1 15.8 12" fill="none" stroke="#5b6b7c" stroke-width="0.35" stroke-linecap="round"/><path d="M15.8 12 A3.8 3.8 0 0 1 12 15.8 A3.8 3.8 0 0 1 8.2 12" fill="none" stroke="#e2eaf1" stroke-width="0.35" stroke-linecap="round"/></svg></span><span>Configuración</span></h2><small>Personalizá la aplicación</small></div><button class="close-btn" data-close="settingsModal">×</button></div>
   <div class="plant-setting">
     <div class="plant-setting-copy">
       <b>Planta / Ubicación</b>
@@ -20353,8 +20355,8 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 'use strict';
 
 const CURRENT_VERSION='5.11.19';
-const CURRENT_BUILD='5.11.19-boton-compartir-prueba9'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=9; // Secuencia creciente de compilaciones dentro de 5.11.19.
+const CURRENT_BUILD='5.11.20-engranajes-configuracion-prueba1'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=1; // Secuencia creciente de compilaciones dentro de 5.11.19.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
