@@ -1,6 +1,6 @@
-/* Calendario de Turnos 4x4 — V5.11.19 PRUEBA 3 */
+/* Calendario de Turnos 4x4 — V5.11.19 PRUEBA 4 */
 const PREFIX='turnos4x4-';
-const CACHE=PREFIX+'5.11.19-lector-qr-mejorado-prueba3';
+const CACHE=PREFIX+'5.11.19-lector-qr-aviso-prueba4';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 const INDEX=new URL('./index.html',self.registration.scope).href;
 
