@@ -20327,8 +20327,8 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 'use strict';
 
 const CURRENT_VERSION='5.11.19';
-const CURRENT_BUILD='5.11.19-vibracion-qr-prueba5'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=5; // Secuencia creciente de compilaciones dentro de 5.11.19.
+const CURRENT_BUILD='5.11.19-qr-visible-prueba6'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=6; // Secuencia creciente de compilaciones dentro de 5.11.19.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -29463,6 +29463,16 @@ module.exports = QRCode;
      if(n>QR_MAX){qrNote(qt().large);return;}
      const transfer=makeId().replace(/[^a-zA-Z0-9]/g,'').slice(0,24);
      qrParts=Array.from({length:n},(_,i)=>[QR_TAG,transfer,i+1,n,mode,payload.slice(i*QR_PART,(i+1)*QR_PART)].join('|'));qrIndex=0;qrRender();
+     // Wait for the rendered QR to take its final size before scrolling.
+     requestAnimationFrame(()=>{
+       if(epoch!==qrEpoch||qrMode!=='generate'||qrCanvas.hidden||qrPanel.hidden)return;
+       const scroller=el('thirdVacScroll');
+       const bounds=scroller.getBoundingClientRect(),code=qrCanvas.getBoundingClientRect();
+       const top=scroller.scrollTop+code.top-bounds.top-scroller.clientTop;
+       const target=top-Math.max(8,(scroller.clientHeight-code.height)/2);
+       const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+       scroller.scrollTo({top:Math.max(0,target),behavior:reduced?'auto':'smooth'});
+     });
    }catch(e){if(epoch===qrEpoch)qrNote(qt().large);}
  }
  // Native QR decoding where available; otherwise fetch a verified, commit-pinned jsQR build.
