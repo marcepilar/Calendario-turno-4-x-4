@@ -18891,9 +18891,9 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 
   <div id="colorProfileNote" class="color-profile-note"><b id="colorProfileTitle">Colores · Turnos 1–4</b><span id="colorProfileText">M / N / F</span></div>
   <div class="settings-list">
-    <label id="morningColorRow" class="setting-row color-setting-row"><div><b id="morningColorTitle">Color M — Mañana</b><small id="morningColorNote">06:00 a 18:00</small></div><span class="color-edit-control"><input id="morningColor" class="color-input" type="color" value="#ffd84d" aria-label="Editar color de Mañana"><span class="color-edit-text">EDITAR COLOR ›</span></span></label>
-    <label id="nightColorRow" class="setting-row color-setting-row"><div><b>Color N — Noche</b><small>18:00 a 06:00</small></div><span class="color-edit-control"><input id="nightColor" class="color-input" type="color" value="#27aee4" aria-label="Editar color de Noche"><span class="color-edit-text">EDITAR COLOR ›</span></span></label>
-    <label id="offColorRow" class="setting-row color-setting-row"><div><b>Color F — Franco</b><small>Día libre</small></div><span class="color-edit-control"><input id="offColor" class="color-input" type="color" value="#3fbe62" aria-label="Editar color de Franco"><span class="color-edit-text">EDITAR COLOR ›</span></span></label>
+    <label id="morningColorRow" class="setting-row color-setting-row"><div><b id="morningColorTitle">Color M — Mañana</b><small id="morningColorNote">06:00 a 18:00</small></div><span class="color-edit-control"><input id="morningColor" class="color-input" type="color" value="#ffd84d" aria-label="Editar color de Mañana"><span class="color-edit-text"><span class="settings-color-label">EDITAR COLOR</span><span class="settings-color-chevron" aria-hidden="true" data-no-i18n>›</span></span></span></label>
+    <label id="nightColorRow" class="setting-row color-setting-row"><div><b>Color N — Noche</b><small>18:00 a 06:00</small></div><span class="color-edit-control"><input id="nightColor" class="color-input" type="color" value="#27aee4" aria-label="Editar color de Noche"><span class="color-edit-text"><span class="settings-color-label">EDITAR COLOR</span><span class="settings-color-chevron" aria-hidden="true" data-no-i18n>›</span></span></span></label>
+    <label id="offColorRow" class="setting-row color-setting-row"><div><b>Color F — Franco</b><small>Día libre</small></div><span class="color-edit-control"><input id="offColor" class="color-input" type="color" value="#3fbe62" aria-label="Editar color de Franco"><span class="color-edit-text"><span class="settings-color-label">EDITAR COLOR</span><span class="settings-color-chevron" aria-hidden="true" data-no-i18n>›</span></span></span></label>
 
     <div class="setting-row setting-range-row"><div><b>Tamaño M / N / F</b><small>Rango 14 a 24 px</small></div><div class="range-wrap"><input id="codeSize" type="range" min="14" max="24" value="18"><span id="codeSizeValue" class="range-value">18 px</span></div></div>
     <div class="setting-row setting-range-row"><div><b>Tamaño número del día</b><small>Rango 10 a 18 px</small></div><div class="range-wrap"><input id="dayNumberSize" type="range" min="10" max="18" value="10"><span id="dayNumberSizeValue" class="range-value">10 px</span></div></div>
@@ -20362,8 +20362,8 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 'use strict';
 
 const CURRENT_VERSION='5.11.22';
-const CURRENT_BUILD='5.11.22-configuracion-refinada-prueba2'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=2; // Secuencia creciente de compilaciones dentro de 5.11.22.
+const CURRENT_BUILD='5.11.22-configuracion-alineada-prueba3'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=3; // Secuencia creciente de compilaciones dentro de 5.11.22.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -30894,6 +30894,41 @@ body #vacationModal .vacation-item-v,body.dark-blue #vacationModal .vacation-ite
 @media(max-height:630px){
  #settingsModal .settings-fit-content > .settings-section-label{font-size:9.5px;}
  #settingsModal .settings-fit-content > .action-row:last-child{margin-top:2px!important;padding-top:3px!important;}
+}
+</style>
+
+<style id="settings-aligned-v51122-p3">
+/* V5.11.22 P3: only final visual alignment in Settings. */
+#settingsModal .settings-fit-content > .settings-tools-grid > button,
+#settingsModal .settings-fit-content > .settings-tools-grid > #settingsThirdVacationBtn{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ gap:5px!important;padding:4px 17px!important;text-align:center!important;
+}
+#settingsModal .settings-fit-content > .settings-tools-grid > button::before,
+#settingsModal .settings-fit-content > .settings-tools-grid > #settingsThirdVacationBtn::before{
+ flex:0 0 15px!important;width:15px!important;height:15px!important;position:static!important;transform:none!important;
+}
+#settingsModal .settings-fit-content > .settings-tools-grid > button::after,
+#settingsModal .settings-fit-content > .settings-tools-grid > #settingsThirdVacationBtn::after{
+ position:absolute!important;right:6px!important;top:50%!important;transform:translateY(-50%)!important;
+}
+#settingsModal .settings-tools-grid #settingsThirdVacationBtn > span{display:none!important;}
+#settingsModal .settings-list .color-edit-text{
+ display:flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:0!important;
+}
+#settingsModal .color-edit-text .settings-color-label{min-width:0;overflow-wrap:normal;}
+#settingsModal .color-edit-text .settings-color-chevron{font:900 13px/1 Arial,sans-serif!important;flex:0 0 auto;opacity:.88;}
+#settingsModal .setting-range-row .range-wrap input[type=range]{
+ width:calc(100% - 4px)!important;justify-self:center!important;margin:0!important;
+}
+@media(max-width:345px){
+ #settingsModal .settings-fit-content > .settings-tools-grid > button,
+ #settingsModal .settings-fit-content > .settings-tools-grid > #settingsThirdVacationBtn{gap:4px!important;padding-inline:14px!important;}
+ #settingsModal .settings-fit-content > .settings-tools-grid > button::before,
+ #settingsModal .settings-fit-content > .settings-tools-grid > #settingsThirdVacationBtn::before{flex-basis:13px!important;width:13px!important;height:13px!important;}
+ #settingsModal .settings-fit-content > .settings-tools-grid > button::after,
+ #settingsModal .settings-fit-content > .settings-tools-grid > #settingsThirdVacationBtn::after{right:4px!important;}
+ #settingsModal .settings-list .color-edit-text{gap:2px!important;}
 }
 </style>
 
