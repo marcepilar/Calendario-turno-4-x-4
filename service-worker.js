@@ -1,6 +1,6 @@
-/* Calendario de Turnos 4x4 — V5.11.21 PRUEBA 2 */
+/* Calendario de Turnos 4x4 — V5.11.22 PRUEBA 1 */
 const PREFIX='turnos4x4-';
-const CACHE=PREFIX+'5.11.21-margen-jornada-prueba2';
+const CACHE=PREFIX+'5.11.22-configuracion-organizada-prueba1';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 const INDEX=new URL('./index.html',self.registration.scope).href;
 

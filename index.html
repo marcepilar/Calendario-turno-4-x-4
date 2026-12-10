@@ -18851,6 +18851,7 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 <!-- Settings -->
 <div id="settingsModal" class="backdrop"><div class="modal glass settings-modal-window"><div class="settings-fit-content">
   <div class="modal-head"><div><h2><span class="settings-title-gear" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><defs><linearGradient id="settingsGearSilverTitle" x1="0" y1="0" x2="0.7" y2="1"><stop offset="0%" stop-color="#f0f4f8"/><stop offset="30%" stop-color="#cbd5df"/><stop offset="56%" stop-color="#9daab8"/><stop offset="79%" stop-color="#8493a3"/><stop offset="100%" stop-color="#c4ced8"/></linearGradient><linearGradient id="settingsGearBevelTitle" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#f9fbfd"/><stop offset="45%" stop-color="#a4b1bf"/><stop offset="100%" stop-color="#586879"/></linearGradient></defs><path fill-rule="evenodd" fill="url(#settingsGearSilverTitle)" stroke="url(#settingsGearBevelTitle)" stroke-width="0.65" stroke-linejoin="round" d="M8.900 4.517 L10.178 4.108 L10.107 1.266 L13.893 1.266 L13.822 4.108 L15.100 4.517 L16.292 5.131 L18.252 3.071 L20.929 5.748 L18.869 7.708 L19.483 8.900 L19.892 10.178 L22.734 10.107 L22.734 13.893 L19.892 13.822 L19.483 15.100 L18.869 16.292 L20.929 18.252 L18.252 20.929 L16.292 18.869 L15.100 19.483 L13.822 19.892 L13.893 22.734 L10.107 22.734 L10.178 19.892 L8.900 19.483 L7.708 18.869 L5.748 20.929 L3.071 18.252 L5.131 16.292 L4.517 15.100 L4.108 13.822 L1.266 13.893 L1.266 10.107 L4.108 10.178 L4.517 8.900 L5.131 7.708 L3.071 5.748 L5.748 3.071 L7.708 5.131 Z M12 8.2 A3.8 3.8 0 1 0 12 15.8 A3.8 3.8 0 1 0 12 8.2 Z"/><path d="M12 8.2 A3.8 3.8 0 0 1 15.8 12" fill="none" stroke="#5b6b7c" stroke-width="0.35" stroke-linecap="round"/><path d="M15.8 12 A3.8 3.8 0 0 1 12 15.8 A3.8 3.8 0 0 1 8.2 12" fill="none" stroke="#e2eaf1" stroke-width="0.35" stroke-linecap="round"/></svg></span><span>Configuración</span></h2><small>Personalizá la aplicación</small></div><button class="close-btn" data-close="settingsModal">×</button></div>
+  <div class="settings-section-label">General</div>
   <div class="plant-setting">
     <div class="plant-setting-copy">
       <b>Planta / Ubicación</b>
@@ -18875,6 +18876,7 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
     </button>
   </div>
 
+  <div class="settings-section-label">Personalización del calendario</div>
   <div class="calendar-view-setting">
     <div class="calendar-view-setting-copy">
       <b>Vista del calendario</b>
@@ -18935,12 +18937,13 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
     </div>
   </div>
 
-  <div class="action-row settings-main-actions">
+  <div class="settings-section-label">Herramientas</div>
+  <div class="action-row settings-main-actions settings-tools-grid">
     <button id="settingsAgendaBtn" class="btn-secondary">Agenda</button>
     <button id="settingsVacationBtn" class="btn-secondary">Vacaciones</button>
     <button id="settingsStatsBtn" class="btn-secondary">Estadísticas</button>
+    <button type="button" id="settingsThirdVacationBtn" class="btn-secondary">Vacaciones de terceros <span aria-hidden="true">›</span></button>
   </div>
-  <div class="third-vac-settings-entry"><button type="button" id="settingsThirdVacationBtn" class="btn-secondary">Vacaciones de terceros <span aria-hidden="true">›</span></button></div>
   <div class="action-row"><button id="resetSettingsBtn" class="btn-secondary">Restaurar</button><button class="btn-primary" data-close="settingsModal">LISTO</button></div>
 </div></div></div>
 
@@ -20358,9 +20361,9 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 (() => {
 'use strict';
 
-const CURRENT_VERSION='5.11.21';
-const CURRENT_BUILD='5.11.21-margen-jornada-prueba2'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=2; // Secuencia creciente de compilaciones dentro de 5.11.21.
+const CURRENT_VERSION='5.11.22';
+const CURRENT_BUILD='5.11.22-configuracion-organizada-prueba1'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=1; // Secuencia creciente de compilaciones dentro de 5.11.21.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -20934,6 +20937,12 @@ Object.assign(I18N["pt"],{"Colores por turno": "Cores por turno", "Personalizá 
 Object.assign(I18N["fr"],{"Colores por turno": "Couleurs par équipe", "Personalizá las marcas T1–T5": "Personnalisez les repères T1–T5", "Elegí un turno y después tocá un color.": "Choisissez une équipe, puis une couleur.", "Color para": "Couleur pour", "Restaurar colores": "Réinitialiser les couleurs", "Turnos para colorear": "Équipes à colorer", "Paleta de colores": "Palette de couleurs", "Elegir color": "Choisir une couleur", "Colores por turno: abrí la paleta, seleccioná T1–T4 o una variante de T5 y elegí un color. Las marcas, la lista y la vista anual usan el color elegido. Podés restaurar los colores originales cuando quieras.": "Couleurs par équipe : ouvrez la palette, choisissez T1–T4 ou une variante de T5, puis une couleur. Les repères, la liste et la vue annuelle utilisent cette couleur. Vous pouvez rétablir les couleurs initiales.", "Nueva función: registrá vacaciones de compañeros T1 a T5, elegí un color para cada turno, mostrá las marcas en el calendario y administrá los períodos desde Configuración.": "Nouveau : enregistrez les congés des collègues T1 à T5, choisissez une couleur par équipe, affichez les repères dans le calendrier et gérez les périodes dans les paramètres."});
 Object.assign(I18N["de"],{"Colores por turno": "Farben pro Schicht", "Personalizá las marcas T1–T5": "T1–T5-Markierungen anpassen", "Elegí un turno y después tocá un color.": "Schicht auswählen und dann auf eine Farbe tippen.", "Color para": "Farbe für", "Restaurar colores": "Farben zurücksetzen", "Turnos para colorear": "Schichten einfärben", "Paleta de colores": "Farbpalette", "Elegir color": "Farbe wählen", "Colores por turno: abrí la paleta, seleccioná T1–T4 o una variante de T5 y elegí un color. Las marcas, la lista y la vista anual usan el color elegido. Podés restaurar los colores originales cuando quieras.": "Farben pro Schicht: Farbpalette öffnen, T1–T4 oder eine T5-Variante wählen und eine Farbe auswählen. Markierungen, Liste und Jahresansicht übernehmen diese Farbe. Die Standardfarben lassen sich wiederherstellen.", "Nueva función: registrá vacaciones de compañeros T1 a T5, elegí un color para cada turno, mostrá las marcas en el calendario y administrá los períodos desde Configuración.": "Neu: Urlaub von Kollegen der Schichten T1 bis T5 erfassen, für jede Schicht eine Farbe wählen, Markierungen im Kalender anzeigen und Zeiträume in den Einstellungen verwalten."});
 Object.assign(I18N["it"],{"Colores por turno": "Colori per turno", "Personalizá las marcas T1–T5": "Personalizza le etichette T1–T5", "Elegí un turno y después tocá un color.": "Scegli un turno e poi un colore.", "Color para": "Colore per", "Restaurar colores": "Ripristina colori", "Turnos para colorear": "Turni da colorare", "Paleta de colores": "Tavolozza colori", "Elegir color": "Scegli colore", "Colores por turno: abrí la paleta, seleccioná T1–T4 o una variante de T5 y elegí un color. Las marcas, la lista y la vista anual usan el color elegido. Podés restaurar los colores originales cuando quieras.": "Colori per turno: apri la tavolozza, seleziona T1–T4 o una variante T5 e scegli un colore. I contrassegni, l’elenco e la vista annuale usano il colore scelto. Puoi ripristinare i colori predefiniti.", "Nueva función: registrá vacaciones de compañeros T1 a T5, elegí un color para cada turno, mostrá las marcas en el calendario y administrá los períodos desde Configuración.": "Novità: registra le ferie dei colleghi T1–T5, scegli un colore per turno, visualizza i contrassegni nel calendario e gestisci i periodi dalle impostazioni."});
+/* V5.11.22 P1 · Rótulos de los grupos de Configuración. */
+Object.assign(I18N.en,{"General": "General", "Personalización del calendario": "Calendar customization", "Herramientas": "Tools"});
+Object.assign(I18N.pt,{"General": "Geral", "Personalización del calendario": "Personalização do calendário", "Herramientas": "Ferramentas"});
+Object.assign(I18N.fr,{"General": "Général", "Personalización del calendario": "Personnalisation du calendrier", "Herramientas": "Outils"});
+Object.assign(I18N.de,{"General": "Allgemein", "Personalización del calendario": "Kalender anpassen", "Herramientas": "Werkzeuge"});
+Object.assign(I18N.it,{"General": "Generale", "Personalización del calendario": "Personalizzazione del calendario", "Herramientas": "Strumenti"});
 function tr(text){
  const source=String(text??'');
  if(appLanguage==='es')return source;
@@ -30795,6 +30804,34 @@ body #vacationModal .vacation-item-v,body.dark-blue #vacationModal .vacation-ite
 #vacationModal .vacation-item-actions button{min-height:38px!important;min-width:0!important;font-size:11px!important;white-space:normal;overflow-wrap:anywhere;}
 #vacationModal .vacation-legend{margin:0!important;padding:7px 4px 4px!important;font-size:10px!important;line-height:1.35!important;}
 @media(max-width:345px){#vacationModal .vacation-item{gap:6px!important;padding:8px!important;}#vacationModal .vacation-item-v{width:30px!important;height:30px!important;}#vacationModal .vacation-item-duration strong{font-size:18px;}#vacationModal .vacation-item-copy span{font-size:10px!important;}}
+</style>
+
+
+<style id="settings-organized-v51122-p1">
+/* Distribución de Configuración: mismos controles, cuatro accesos iguales. */
+#settingsModal .settings-fit-content > .settings-section-label{
+ flex:0 0 auto;min-width:0;padding:0 3px;line-height:1.1;font-size:9px;font-weight:800;
+ color:var(--muted);letter-spacing:.07em;text-transform:uppercase;display:flex;align-items:center;gap:7px;
+}
+#settingsModal .settings-section-label::after{content:"";height:1px;background:var(--line);flex:1;min-width:8px;}
+#settingsModal .settings-fit-content > .settings-tools-grid{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:5px!important;flex:0 0 auto!important;
+ height:auto!important;min-height:0!important;margin:0!important;align-items:stretch!important;
+}
+#settingsModal .settings-fit-content > .settings-tools-grid > button{
+ position:relative!important;box-sizing:border-box!important;min-width:0!important;width:100%!important;
+ min-height:37px!important;height:37px!important;max-height:none!important;justify-content:center!important;
+ align-items:center!important;gap:5px!important;padding:4px 14px 4px 7px!important;
+ font-size:clamp(10px,3.15vw,13px)!important;font-weight:800!important;line-height:1.12!important;
+ text-align:center!important;white-space:normal!important;overflow-wrap:normal!important;
+}
+#settingsModal .settings-tools-grid > button::before{width:15px!important;height:15px!important;flex:0 0 15px!important;}
+#settingsModal .settings-tools-grid > button::after{position:absolute!important;right:5px!important;top:50%!important;transform:translateY(-50%)!important;}
+#settingsModal .settings-tools-grid #settingsThirdVacationBtn > span{display:none!important;}
+@media(min-height:800px){#settingsModal .settings-fit-content > .settings-tools-grid > button{height:43px!important;min-height:43px!important;}}
+@media(max-height:630px){#settingsModal .settings-fit-content > .settings-tools-grid > button{height:34px!important;min-height:34px!important;}#settingsModal .settings-fit-content > .settings-section-label{font-size:8.5px;}}
+@media(max-width:345px){#settingsModal .settings-fit-content > .settings-tools-grid > button{gap:4px!important;padding-inline:5px 12px!important;font-size:10px!important;}#settingsModal .settings-tools-grid > button::before{width:13px!important;height:13px!important;flex-basis:13px!important;}}
 </style>
 
 </body>
