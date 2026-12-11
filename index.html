@@ -63,7 +63,7 @@ button{cursor:pointer}
 .logo{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-weight:950;color:#fff;
  background:linear-gradient(145deg,#39d2aa,#268bd7);box-shadow:0 8px 25px rgba(39,174,228,.23)}
 .brand h1{font-size:21px;margin:0;line-height:1.05}
-.author-signature{display:inline-block;margin-top:4px;font-weight:850;font-size:12px;letter-spacing:.04em;
+.author-signature{display:inline-block;margin-top:4px;font-weight:850;font-size:10.8px;letter-spacing:.04em;
  background:linear-gradient(90deg,#36c6a2,#27aee4,#b66cff,#ff5f8f,#ffd84d,#36c6a2);background-size:300% 100%;
  -webkit-background-clip:text;background-clip:text;color:transparent;animation:authorFlow 5s linear infinite,authorGlow 2.4s ease-in-out infinite}
 @keyframes authorFlow{0%{background-position:0 50%}100%{background-position:300% 50%}}
@@ -201,7 +201,7 @@ select,.field{width:100%;border:1px solid var(--line);background:var(--panel2);c
 .cycle-chip.M,.cycle-chip.D{background:var(--morning);color:var(--morning-text)}
 .cycle-chip.N{background:var(--night);color:var(--night-text)}
 .cycle-chip.F{background:var(--off);color:var(--off-text)}
-.cycle-chip.current{opacity:1;transform:translateY(-2px);box-shadow:0 4px 11px rgba(0,0,0,.25);outline:2px solid #fff}
+.cycle-chip.current{opacity:1;transform:translateY(-2px);box-shadow:0 4px 11px rgba(0,0,0,.25);outline:1.5px solid #fff}
 body.light .cycle-chip.current{outline-color:#202a37}
 /* V5.11.21 P1: keep the weekly tiles and current outline inside the card. */
 .cycle-strip.weekly-calendar-align{
@@ -2652,7 +2652,7 @@ body.light .day.today .event-count{
   }
   body.main-t5-active .author-signature{
     margin-top:2px;
-    font-size:10px;
+    font-size:9px;
   }
   body.main-t5-active .icon-btn{
     width:39px;
@@ -10825,7 +10825,7 @@ body.light.calendar-common-view .mini-day.common-mini.weekend{
     font-size:14.5px;
   }
   .author-signature{
-    font-size:10.5px;
+    font-size:9.45px;
   }
   .top-actions{
     gap:3px;
@@ -10900,7 +10900,7 @@ body.light .workday-top-btn{
   .author-signature{
     display:block !important;
     margin-top:3px !important;
-    font-size:clamp(9.3px,2.75vw,11px) !important;
+    font-size:clamp(8.37px,2.475vw,9.9px) !important;
     line-height:1.05 !important;
     letter-spacing:.025em !important;
     white-space:nowrap !important;
@@ -10962,7 +10962,7 @@ body.light .workday-top-btn{
     font-size:13px !important;
   }
   .author-signature{
-    font-size:8.8px !important;
+    font-size:7.92px !important;
   }
   .top-actions{
     gap:2px !important;
@@ -15224,7 +15224,7 @@ body.dark-blue .topbar #workdayTopBtn{
   .topbar .brand{gap:5px !important;}
   .topbar .logo{width:clamp(31px,8.5vw,39px) !important;height:clamp(31px,8.5vw,39px) !important;}
   .topbar .brand h1{font-size:clamp(12.4px,3.55vw,17.2px) !important;letter-spacing:-.04em !important;}
-  .topbar .author-signature{font-size:clamp(9px,2.65vw,11px) !important;letter-spacing:0 !important;}
+  .topbar .author-signature{font-size:clamp(8.1px,2.385vw,9.9px) !important;letter-spacing:0 !important;}
   .topbar .top-actions{gap:clamp(2px,.65vw,4px) !important;}
   .topbar .top-actions .icon-btn{
     width:clamp(30px,8.45vw,38px) !important;
@@ -15240,7 +15240,7 @@ body.dark-blue .topbar #workdayTopBtn{
   .topbar .brand{gap:7px !important;}
   .topbar .logo{width:37px !important;height:37px !important;}
   .topbar .brand h1{font-size:16px !important;}
-  .topbar .author-signature{font-size:11px !important;}
+  .topbar .author-signature{font-size:9.9px !important;}
   .topbar .top-actions{justify-content:space-between !important;width:100% !important;gap:5px !important;}
   .topbar .top-actions .icon-btn{width:42px !important;height:40px !important;flex:0 0 42px !important;border-radius:13px !important;}
   .topbar #workdayTopBtn .workday-top-icon{width:23px;height:23px;}
@@ -18364,7 +18364,7 @@ body.light #thirdVacationModal #thirdVacCoverageLayer .coverage-picker-off-mark{
 #calendarCard .day.other,body.calendar-tiles-view #calendarCard .day.other {opacity:.36!important;filter:saturate(.72) brightness(.92);}
 /* En vista común el texto sigue siendo legible sobre su fondo neutro. */
 body.calendar-common-view #calendarCard .day.common-day.other {opacity:.72!important;}
-#calendarCard .day .date {opacity:.96;}
+#calendarCard .day .date {opacity:1;font-weight:950;}
 #calendarCard .day .label {opacity:.9;}
 #calendarCard .day .day-topline {position:absolute;inset:3px 3px auto;display:flex;align-items:center;justify-content:space-between;gap:2px;min-width:0;z-index:3;pointer-events:none;}
 #calendarCard .day .day-topline .date {position:static;line-height:1.05;margin-left:auto;flex:none;}
@@ -18383,7 +18383,7 @@ body.calendar-common-view #calendarCard .day.common-day.other {opacity:.72!impor
  50%{transform:scale(1.045);}
 }
 @media(prefers-reduced-motion:reduce){#calendarCard .day.today{animation:none!important;}}
-#calendarCard .day.today::after{content:"";position:absolute;inset:1px!important;border-radius:5px!important;border:1.5px solid rgba(231,251,247,.97)!important;background:none!important;padding:0!important;box-shadow:none!important;animation:none!important;z-index:1!important;pointer-events:none;-webkit-mask:none!important;mask:none!important;}
+#calendarCard .day.today::after{content:"";position:absolute;inset:2.5px!important;border-radius:5px!important;border:1.25px solid rgba(231,251,247,.97)!important;background:none!important;padding:0!important;box-shadow:none!important;animation:none!important;z-index:1!important;pointer-events:none;-webkit-mask:none!important;mask:none!important;}
 /* Keep the date and holiday text above the frame, with safe corner spacing. */
 #calendarCard .day.today .day-topline{inset:5px 4px auto!important;z-index:4!important;}
 #calendarCard .day.today .day-topline .date{position:static;z-index:4!important;}
@@ -18397,7 +18397,7 @@ body:not(.light).calendar-common-view #calendarCard .day.common-day.today .date{
 #calendarCard .day.today .date,#calendarCard .day.today .code,#calendarCard .day.today .label,#calendarCard .day.today .event-count{animation:none!important;color:#071018!important;-webkit-text-fill-color:#071018!important;}
 #calendarCard .day.today .code{animation:none!important;}
 #calendarCard .day.today .event-dots{animation:none!important;}
-#shiftLegend {justify-content:center;gap:5px 9px;}
+#shiftLegend {justify-content:center;gap:5px 10px;}
 #shiftLegend .pill {color:var(--text);opacity:.9;white-space:nowrap;gap:4px;}
 .cycle-card .cycle-chip:not(.current) {opacity:.86;}
 @media(max-width:620px){
@@ -18413,7 +18413,7 @@ body:not(.light).calendar-common-view #calendarCard .day.common-day.today .date{
  #calendarCard .day .day-topline .holiday-badge {font-size:7.2px;padding:0 3px;height:15px;}
  #calendarCard .day.common-day .holiday-badge {font-size:7.2px;padding:0 3px;height:15px;}
  #calendarCard .day.holiday .license-badge {top:18px;}
- #shiftLegend {gap:4px 6px;}
+ #shiftLegend {gap:4px 7px;}
 }
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 body{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
@@ -18431,7 +18431,8 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 #calendarCard .day.vacation-day .vacation-badge{right:4px;bottom:4px;z-index:3;}
 #calendarCard .day.vacation-day .third-vac-tags{max-width:calc(100% - 29px);}
 /* HOY conserva su marco blanco animado; la marca violeta va por dentro. */
-#calendarCard .day.today.vacation-day .vacation-overlay{inset:3px;border-width:1px;border-radius:4px;}
+#calendarCard .day.today.vacation-day::after{inset:1.5px!important;}
+#calendarCard .day.today.vacation-day .vacation-overlay{inset:3.5px;border-width:1px;border-radius:4px;}
 #calendarCard .day.today.vacation-day .day-topline{inset:6px 5px auto!important;}
 #calendarCard .day.today.vacation-day .vacation-badge{right:5px;bottom:5px;}
 #calendarCard .day.today.vacation-day .third-vac-tags{max-width:calc(100% - 30px);}
@@ -18697,6 +18698,14 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 #thirdVacationModal .third-vac-transfer[open] .third-vac-transfer-chevron{transform:rotate(180deg);}
 @media(max-width:350px){#thirdVacationModal .third-vac-transfer>summary{gap:7px;padding:9px 8px;}#thirdVacationModal .third-vac-transfer-icon{width:29px;height:29px;}#thirdVacationModal .third-vac-transfer-chevron{width:24px;height:24px;}#thirdVacationModal .third-vac-transfer-title b{font-size:11.5px;}}
 @media(prefers-reduced-motion:reduce){#thirdVacationModal .third-vac-transfer>summary,#thirdVacationModal .third-vac-transfer-chevron{transition:none;}}
+</style>
+<style id="main-calendar-fine-v51122-p4">
+/* Visual only: lift solitary overtime badges by one pixel when there is room. */
+@media(min-height:650px){
+ #calendarCard .day:not(.common-day):not(.vacation-day):not(.third-vac-day):not(.license-day) .worklog-badges:has(.overtime):not(:has(.change)){
+   bottom:4px;
+ }
+}
 </style>
 </head>
 <body class="notranslate">
@@ -20362,8 +20371,8 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 'use strict';
 
 const CURRENT_VERSION='5.11.22';
-const CURRENT_BUILD='5.11.22-configuracion-alineada-prueba3'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=3; // Secuencia creciente de compilaciones dentro de 5.11.22.
+const CURRENT_BUILD='5.11.22-calendario-visual-prueba4'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=4; // Secuencia creciente de compilaciones dentro de 5.11.22.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
