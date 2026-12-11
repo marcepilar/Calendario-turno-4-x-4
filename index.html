@@ -18733,6 +18733,28 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 #detailGrid .detail-shift-check{width:15px;height:15px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
 @media(max-width:340px){#detailGrid .shift{grid-template-columns:29px minmax(0,1fr) auto 13px;gap:5px;padding:6px;}#detailGrid .shift .detail-shift-code{width:29px;height:29px;font-size:13px;}#detailGrid .shift .detail-shift-time{font-size:9px;}#detailGrid .detail-shift-copy b{font-size:11px;}}
 </style>
+<style id="workday-payroll-groups-v51124">
+#workdayModal #workdayPane .wd-period{min-width:0;margin:0;padding:0 0 7px;border-bottom:1px solid var(--line);}
+#workdayModal #workdayPane .wd-period:last-of-type{border-bottom:0;padding-bottom:0;}
+#workdayModal #workdayPane .wd-period + .wd-period{margin-top:3px;}
+#workdayModal #workdayPane .wd-period > summary{display:grid;grid-template-columns:minmax(0,1fr) 16px;gap:5px 7px;align-items:center;list-style:none;cursor:pointer;padding:9px 9px 8px;border:1px solid var(--line);border-inline-start:3px solid var(--accent2);border-radius:11px;background:var(--panel3);color:var(--text);min-width:0;}
+#workdayModal #workdayPane .wd-period > summary::-webkit-details-marker{display:none;}
+#workdayModal #workdayPane .wd-period > summary:focus-visible{outline:2px solid var(--accent2);outline-offset:1px;}
+#workdayModal #workdayPane .wd-period > summary .wd-period-copy{display:grid;gap:3px;min-width:0;}
+#workdayModal #workdayPane .wd-period-kicker{font-size:8px;font-weight:850;letter-spacing:.035em;color:var(--wd-secondary);overflow-wrap:anywhere;}
+#workdayModal #workdayPane .wd-period-date{font-size:11px;line-height:1.25;font-weight:900;overflow-wrap:anywhere;}
+#workdayModal #workdayPane .wd-period-total{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:3px 8px;}
+#workdayModal #workdayPane .wd-period-total strong{font-size:14px;line-height:1.2;color:var(--text);font-weight:950;}
+#workdayModal #workdayPane .wd-period-count,#workdayModal #workdayPane .wd-period-split{font-size:9px;line-height:1.3;color:var(--wd-secondary);overflow-wrap:anywhere;}
+#workdayModal #workdayPane .wd-period-arrow{justify-self:center;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-top:-3px;}
+#workdayModal #workdayPane .wd-period[open] .wd-period-arrow{transform:rotate(225deg);margin-top:3px;}
+#workdayModal #workdayPane .wd-period[open] > summary{border-inline-start-color:var(--accent2);}
+#workdayModal #workdayPane .wd-period-items{display:grid;gap:5px;padding-top:7px;min-width:0;}
+#workdayModal #workdayPane .wd-period-items .workday-saved-item{margin:0!important;min-width:0;}
+#workdayModal #workdayPane .wd-period-partial{display:block;margin-top:3px;font-weight:800;color:var(--text)!important;font-size:9px!important;}
+#workdayModal #workdayPane .wd-period-grand{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;border-top:1px solid var(--line);padding:8px 3px 1px;margin-top:3px;font-size:10px;font-weight:800;color:var(--text);}
+#workdayModal #workdayPane .wd-period-grand strong{font-size:14px;font-weight:950;}
+</style>
 </head>
 <body class="notranslate">
 
@@ -20395,9 +20417,9 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 (() => {
 'use strict';
 
-const CURRENT_VERSION='5.11.23';
-const CURRENT_BUILD='5.11.23-detalle-turnos-prueba3'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=3; // Secuencia creciente de compilaciones dentro de 5.11.23.
+const CURRENT_VERSION='5.11.24';
+const CURRENT_BUILD='5.11.24-jornadas-periodos-prueba1'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=1; // Secuencia creciente de compilaciones dentro de 5.11.23.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -21142,6 +21164,7 @@ function applyLanguage(lang,{persist=true,rerender=true}={}){
   renderStatsIfOpen();
   if(document.querySelector('#agendaSheet')?.classList.contains('open'))renderAgenda();
   if(document.querySelector('#vacationModal')?.classList.contains('open'))renderVacationList();
+  if(document.querySelector('#workdayModal')?.classList.contains('open'))renderWorkdaySavedList();
   if(
    document.querySelector('#holidayStatsDetailModal')?.classList.contains('open') &&
    holidayStatsDetailTurn &&
@@ -22657,6 +22680,43 @@ function workdaySavedBadgeMarkup(record){
   </div>`;
 }
 
+// V5.11.24 P1 · Agrupación visual: reutiliza los límites y el prorrateo de informes.
+function workdayHistoryPeriodForDate(date){
+ return overtimePayrollPeriod(date.getFullYear(),date.getMonth()+(date.getDate()>=24?1:0));
+}
+function groupWorkdayHistory(items){
+ const groups=new Map();
+ function add(period,record,hours){
+  if(!groups.has(period.startKey))groups.set(period.startKey,{...period,records:[],overtime:0});
+  const group=groups.get(period.startKey);
+  group.records.push({...record,periodOvertime:hours});
+  group.overtime+=hours;
+ }
+ for(const record of items){
+  const date=parseDateKey(record.date);
+  const period=workdayHistoryPeriodForDate(date);
+  const hours=overtimeHoursInBounds(record,period.start,period.endExclusive);
+  add(period,record,hours);
+  // Una extra nocturna puede continuar después del cierre del día 23.
+  if(record.overtime>hours+0.0001){
+   const next=workdayHistoryPeriodForDate(period.endExclusive);
+   const nextHours=overtimeHoursInBounds(record,next.start,next.endExclusive);
+   if(nextHours>0)add(next,record,nextHours);
+  }
+ }
+ return Array.from(groups.values()).sort((a,b)=>b.start-a.start);
+}
+function workdayHistoryLabels(){
+ return ({
+  es:{period:'PERÍODO LABORAL',current:'VIGENTE',extra:'h extras',record:'registro',records:'registros',total:'Total de horas extras',partial:'En este período'},
+  en:{period:'PAYROLL PERIOD',current:'CURRENT',extra:'h overtime',record:'record',records:'records',total:'Total overtime',partial:'In this period'},
+  pt:{period:'PERÍODO DE TRABALHO',current:'ATUAL',extra:'h extras',record:'registro',records:'registros',total:'Total de horas extras',partial:'Neste período'},
+  fr:{period:'PÉRIODE DE PAIE',current:'EN COURS',extra:'h supplémentaires',record:'entrée',records:'entrées',total:'Total des heures supplémentaires',partial:'Dans cette période'},
+  de:{period:'ABRECHNUNGSZEITRAUM',current:'AKTUELL',extra:'h Überstunden',record:'Eintrag',records:'Einträge',total:'Überstunden gesamt',partial:'In diesem Zeitraum'},
+  it:{period:'PERIODO RETRIBUTIVO',current:'ATTUALE',extra:'h straordinarie',record:'registrazione',records:'registrazioni',total:'Totale ore straordinarie',partial:'In questo periodo'}
+ })[appLanguage]||{period:'PERÍODO LABORAL',current:'VIGENTE',extra:'h extras',record:'registro',records:'registros',total:'Total de horas extras',partial:'En este período'};
+}
+
 function renderWorkdaySavedList(){
  const turn=workdayEditingTurn||activeTurnKey();
  const list=$('#workdaySavedList');
@@ -22671,11 +22731,20 @@ function renderWorkdaySavedList(){
  $('#workdaySavedCount').textContent=items.length;
 
  if(!items.length){
+  delete list.dataset.historyTurn;
   list.innerHTML='<div class="workday-saved-empty">Todavía no hay jornadas guardadas para este turno.</div>';
   return;
  }
 
- list.innerHTML=items.map(r=>{
+ const groups=groupWorkdayHistory(items);
+ const labels=workdayHistoryLabels();
+ const activePeriod=workdayHistoryPeriodForDate(new Date()).startKey;
+ const defaultOpen=groups.some(g=>g.startKey===activePeriod)?activePeriod:groups[0]?.startKey;
+ const previous=list.dataset.historyTurn===turn?new Map(Array.from(list.querySelectorAll('details.wd-period')).map(d=>[d.dataset.period,d.open])):new Map();
+ list.dataset.historyTurn=turn;
+ const hoursText=n=>new Intl.NumberFormat(currentLocale(),{maximumFractionDigits:2}).format(n);
+ const range=g=>`${shortDateFmt.format(g.start)} → ${shortDateFmt.format(g.end)}`;
+ const renderRecord=r=>{
   const d=parseDateKey(r.date);
   const planned=codeFor(turn,d);
   const summary=worklogSummaryParts(r);
@@ -22686,13 +22755,29 @@ function renderWorkdaySavedList(){
       <b>${escapeHtml(cap(worklogDateFmt.format(d)))}</b>
       <span>Programado: ${escapeHtml(codeText(turn,planned))}${r.workedCode?` · ${escapeHtml(worklogChangeModeLabel(r))}`:''}</span>
       <small>${summary.map(escapeHtml).join(' · ')}</small>
+      ${r.periodOvertime+0.0001<r.overtime?`<small class="wd-period-partial" data-no-i18n>${escapeHtml(labels.partial)}: ${escapeHtml(hoursText(r.periodOvertime))} h / ${escapeHtml(hoursText(r.overtime))} h</small>`:''}
     </div>
     <div class="workday-saved-actions">
       <button type="button" data-workday-edit="${escapeHtml(r.id)}">EDITAR</button>
       <button type="button" class="delete" data-workday-delete="${escapeHtml(r.id)}">ELIMINAR</button>
     </div>
    </div>`;
- }).join('');
+ };
+ list.innerHTML=groups.map(g=>{
+  const totals=overtimeTypeTotals(g.records);
+  const open=previous.has(g.startKey)?previous.get(g.startKey):g.startKey===defaultOpen;
+  const count=`${g.records.length} ${g.records.length===1?labels.record:labels.records}`;
+  const types=`M ${hoursText(totals.M)} h · N ${hoursText(totals.N)} h${totals.untyped>0?` · ${tr('Sin tipo')} ${hoursText(totals.untyped)} h`:''}`;
+  return `<details class="wd-period" data-period="${escapeHtml(g.startKey)}"${open?' open':''}>
+   <summary><div class="wd-period-copy" data-no-i18n>
+    <span class="wd-period-kicker">${escapeHtml(labels.period)}${g.startKey===activePeriod?' · '+escapeHtml(labels.current):''}</span>
+    <b class="wd-period-date">${escapeHtml(range(g))}</b>
+    <span class="wd-period-total"><strong>${escapeHtml(hoursText(g.overtime))} ${escapeHtml(labels.extra)}</strong><span class="wd-period-count">${escapeHtml(count)}</span></span>
+    <span class="wd-period-split">${escapeHtml(types)}</span>
+   </div><span class="wd-period-arrow" aria-hidden="true"></span></summary>
+   <div class="wd-period-items">${g.records.map(renderRecord).join('')}</div>
+  </details>`;
+ }).join('')+`<div class="wd-period-grand" data-no-i18n><span>${escapeHtml(labels.total)}</span><strong>${escapeHtml(hoursText(items.reduce((sum,r)=>sum+r.overtime,0)))} h</strong></div>`;
 
  $$('[data-workday-edit]').forEach(btn=>{
   btn.onclick=()=>{
