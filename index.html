@@ -18707,6 +18707,28 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
  }
 }
 </style>
+<style id="daily-shift-overview-v51123-p2">
+/* Sólo el detalle inferior: no afecta las celdas ni el ajuste de altura. */
+.app > .detail{padding:12px;margin-top:10px;}
+.app > .detail .detail-head{align-items:flex-start;gap:6px;margin-bottom:10px;}
+.app > .detail .detail-date-copy{flex:1;min-width:0;}
+.app > .detail .detail-title{font-size:14px;line-height:1.25;overflow-wrap:anywhere;}
+.app > .detail .detail-caption-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;margin-top:5px;}
+.app > .detail .detail-caption{font-size:10px;font-weight:700;color:var(--muted);}
+.app > .detail .hold-hint{display:flex;gap:4px;align-items:center;white-space:normal;font-size:9px;line-height:1.25;}
+.app > .detail .hold-hint svg{width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.app > .detail .detail-head-actions:has(.worklog-delete-quick-btn:not(.show)){display:none;}
+#detailGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;}
+#detailGrid .shift{display:grid;grid-template-columns:32px minmax(0,1fr) auto 15px;align-items:center;gap:8px;min-height:44px;padding:6px 8px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);outline:none;}
+#detailGrid .shift.active{border-color:var(--accent);outline:none;box-shadow:inset 0 0 0 .5px var(--accent);}
+#detailGrid .shift .detail-shift-code{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--detail-shift-color);color:var(--detail-shift-ink);font-weight:950;font-size:14px;line-height:1;margin:0;}
+#detailGrid .detail-shift-copy{min-width:0;}
+#detailGrid .detail-shift-copy b{font-size:12px;line-height:1.2;overflow-wrap:anywhere;}
+#detailGrid .detail-shift-copy span{font-size:10px;line-height:1.25;margin-top:2px;overflow-wrap:anywhere;}
+#detailGrid .shift .detail-shift-time{font-size:10px;font-weight:700;line-height:1.2;margin:0;text-align:right;white-space:nowrap;color:var(--text);}
+#detailGrid .detail-shift-check{width:15px;height:15px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+@media(max-width:340px){#detailGrid .shift{grid-template-columns:29px minmax(0,1fr) auto 13px;gap:5px;padding:6px;}#detailGrid .shift .detail-shift-code{width:29px;height:29px;font-size:13px;}#detailGrid .shift .detail-shift-time{font-size:9px;}#detailGrid .detail-shift-copy b{font-size:11px;}}
+</style>
 </head>
 <body class="notranslate">
 
@@ -18808,9 +18830,8 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 
   <section class="detail glass">
     <div class="detail-head">
-      <div id="detailTitle" class="detail-title"></div>
+      <div class="detail-date-copy"><div id="detailTitle" class="detail-title"></div><div class="detail-caption-row"><span class="detail-caption">Distribución de turnos</span><div class="hold-hint"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span>Mantener 450 ms → Agenda</span></div></div></div>
       <div class="detail-head-actions">
-        <div class="hold-hint">Mantener 450 ms → Agenda</div>
         <div class="workday-detail-buttons">
           <button id="worklogDeleteQuickBtn" class="worklog-delete-quick-btn" type="button" aria-label="Eliminar registro laboral">🗑 Eliminar</button>
         </div>
@@ -20371,8 +20392,8 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 'use strict';
 
 const CURRENT_VERSION='5.11.23';
-const CURRENT_BUILD='5.11.23-altura-calendario-prueba1'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=1; // Secuencia creciente de compilaciones dentro de 5.11.23.
+const CURRENT_BUILD='5.11.23-detalle-turnos-prueba2'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=2; // Secuencia creciente de compilaciones dentro de 5.11.23.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -24925,6 +24946,12 @@ function renderLegend(){
   shiftLegend.innerHTML='<div class="pill"><span class="dot m"></span>M · 06:00–18:00</div><div class="pill"><span class="dot n"></span>N · 18:00–06:00</div><div class="pill"><span class="dot f"></span>F · Franco</div>';
  }
 }
+// V5.11.23 P2: traducción de los rótulos del detalle diario.
+for(const [lang,labels] of Object.entries({en:['Shift overview','Day shift','Off'],pt:['Distribuição de turnos','Diurno','Livre'],fr:['Répartition des équipes','Journée','Repos'],de:['Schichtübersicht','Tagdienst','Frei'],it:['Distribuzione dei turni','Diurno','Riposo']})){
+ I18N[lang]['Distribución de turnos']=labels[0];
+ if(I18N[lang]['Diurno']===undefined)I18N[lang]['Diurno']=labels[1];
+ if(I18N[lang]['Libre']===undefined)I18N[lang]['Libre']=labels[2];
+}
 function showDetail(d){
  detailTitle.textContent=cap(longFmt.format(d));detailGrid.innerHTML='';
 
@@ -25015,7 +25042,21 @@ function showDetail(d){
   }
  }
 
- ['T1','T2','T3','T4','T5LV','T5A','T5B'].forEach(t=>{const c=codeFor(t,d),el=document.createElement('div');el.className=`shift${t===active?' active':''}`;el.innerHTML=`<b>${scheduleName(t)} · ${codeText(t,c)} — ${shiftNames[c][0]}</b><span>${shiftNames[c][1]}</span>`;detailGrid.appendChild(el)});
+ // V5.11.23 P2: sólo presentación de la distribución programada.
+ ['T1','T2','T3','T4','T5LV','T5B','T5A'].forEach(t=>{
+  const c=codeFor(t,d),el=document.createElement('div');
+  el.className=`shift${t===active?' active':''}`;
+  const kind=c==='N'?'night':c==='F'?'off':'morning';
+  const profile=(t.startsWith('T5')&&kind!=='night')?'t5.':'';
+  const saved=localStorage.getItem(`turno4x4.color.${profile}${kind}`);
+  const color=/^#[0-9a-f]{6}$/i.test(saved||'')?saved:defaults[kind];
+  const channels=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4));
+  const luminance=.2126*channels[0]+.7152*channels[1]+.0722*channels[2];
+  el.style.setProperty('--detail-shift-color',color);
+  el.style.setProperty('--detail-shift-ink',luminance>.179?'#000':'#fff');
+  el.innerHTML=`<span class="detail-shift-code" data-no-i18n>${codeText(t,c)}</span><div class="detail-shift-copy"><b>${scheduleName(t)}</b><span>${shiftNames[c][0]}</span></div><span class="detail-shift-time">${shiftNames[c][1]}</span>${t===active?'<svg class="detail-shift-check" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8"/><path d="m6 10 2.5 2.5L14 7"/></svg>':''}`;
+  detailGrid.appendChild(el);
+ });
 }
 
 function renderAll(){
@@ -26871,7 +26912,7 @@ function keepDetailBelowInitialFold(){
    );
   }
 
-  const bottomSafety=72;
+  const bottomSafety=4; // P2: preservar el primer viewport, sin el hueco adicional de 72 px.
   const spacerHeight=spacer.getBoundingClientRect().height;
   const naturalTop=detail.getBoundingClientRect().top+window.scrollY-spacerHeight;
   const desiredTop=belowFoldAnchorHeight+bottomSafety;
