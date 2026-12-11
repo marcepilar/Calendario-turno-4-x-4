@@ -20370,9 +20370,9 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 (() => {
 'use strict';
 
-const CURRENT_VERSION='5.11.22';
-const CURRENT_BUILD='5.11.22-calendario-visual-prueba4'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=4; // Secuencia creciente de compilaciones dentro de 5.11.22.
+const CURRENT_VERSION='5.11.23';
+const CURRENT_BUILD='5.11.23-altura-calendario-prueba1'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=1; // Secuencia creciente de compilaciones dentro de 5.11.23.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -21378,16 +21378,27 @@ function fitMainCalendarViewport(){
     Android/Chrome modifica innerHeight y visualViewport.height cuando la barra
     del navegador aparece o desaparece al hacer scroll. Esa variación NO debe
     modificar el calendario. Congelamos la altura útil al entrar y sólo la
-    renovamos ante un cambio real de ancho (rotación/cambio de dispositivo).
+    renovamos ante un cambio real de ancho o de altura visible al estar arriba, sin ventanas abiertas.
   */
-  if(!mainViewportAnchorHeight || Math.abs(width-mainViewportAnchorWidth)>24){
+  // V5.11.23 P1: una altura inicial incompleta puede quedar congelada
+  // al terminar de abrir la PWA. Actualizarla sólo en la pantalla principal
+  // arriba del todo, nunca durante scroll, zoom manual o edición de datos.
+  if(document.hidden || document.querySelector('.backdrop.open,.sheet.open'))return;
+  const vv=window.visualViewport;
+  if(vv && Math.abs(vv.scale-1)>.02)return;
+  const active=document.activeElement;
+  if(active?.matches('input:not([type=button]):not([type=checkbox]):not([type=radio]),textarea,select,[contenteditable=true]'))return;
+  const actualHeight=Math.round(window.innerHeight||document.documentElement.clientHeight||vv?.height||0);
+  if(!actualHeight)return;
+  // El viewport visual puede ser menor que el de layout (teclado/barras).
+  const visibleHeight=vv?.height>0?Math.min(actualHeight,Math.round(vv.height)):actualHeight;
+  const atTop=Math.abs(window.scrollY||window.pageYOffset||0)<=2;
+  const widthChanged=Math.abs(width-mainViewportAnchorWidth)>24;
+  if(!mainViewportAnchorHeight || widthChanged || (atTop && Math.abs(visibleHeight-mainViewportAnchorHeight)>2)){
    mainViewportAnchorWidth=width;
-   mainViewportAnchorHeight=Math.round(
-    window.innerHeight ||
-    document.documentElement.clientHeight ||
-    window.visualViewport?.height ||
-    0
-   );
+   mainViewportAnchorHeight=visibleHeight;
+   belowFoldAnchorWidth=width;
+   belowFoldAnchorHeight=visibleHeight;
   }
 
   const viewportHeight=mainViewportAnchorHeight;
@@ -21399,9 +21410,11 @@ function fitMainCalendarViewport(){
   const weekdays=calendarCard.querySelector('.weekdays');
   const weekdaysH=weekdays?weekdays.getBoundingClientRect().height:26;
   const legendH=shiftLegend.getBoundingClientRect().height||22;
-
+  const cardStyle=getComputedStyle(calendarCard);
+  const cardBorders=(parseFloat(cardStyle.borderTopWidth)||0)+(parseFloat(cardStyle.borderBottomWidth)||0);
+  const legendGap=Math.max(0,shiftLegend.getBoundingClientRect().top-calendarCard.getBoundingClientRect().bottom);
   const bottomSafety=3;
-  const usableForCalendar=viewportHeight-calendarTopDocument-legendH-bottomSafety;
+  const usableForCalendar=viewportHeight-calendarTopDocument-legendH-legendGap-cardBorders-bottomSafety;
   const rows=Number(cal.dataset.weeks)||6;
   // Mantener la altura de referencia de seis semanas, también en meses de cinco.
   // Así las celdas no se estiran un 20 % al eliminar una fila vacía.
@@ -26984,6 +26997,8 @@ if(!history.state?.[APP_NAV_STATE_KEY]){
 }
 loadSettings();loadVacationColor();loadVacationVisibility();syncPlantUI();updateWorkdayNewState();syncTurnPulseText();syncTurn5PulseText();ensurePersistentTurnPulses();updateThemeButton();$('#versionLabel').textContent=CURRENT_VERSION;if($('#copyrightVersionLabel'))$('#copyrightVersionLabel').textContent=CURRENT_VERSION;renderAll();scheduleCycleBoundaryRefresh();renderBackupStatus();applyLanguage(appLanguage,{persist:false,rerender:false});initSplash();i18nObserver.observe(document.body,{subtree:true,childList:true,characterData:true});fitMainCalendarViewport();keepDetailBelowInitialFold();setTimeout(()=>{ensurePersistentTurnPulses();fitMainCalendarViewport();keepDetailBelowInitialFold()},260);setTimeout(()=>{ensurePersistentTurnPulses();fitMainCalendarViewport();keepDetailBelowInitialFold()},700);checkUpdate();checkReminders();
 window.addEventListener('resize',scheduleViewportLayout,{passive:true});
+window.addEventListener('scroll',()=>{if(Math.abs(window.scrollY||0)<=2)scheduleMainViewportFit();},{passive:true});
+window.addEventListener('pageshow',scheduleViewportLayout,{passive:true});
 window.addEventListener('orientationchange',()=>{resetMainViewportAnchor();resetBelowFoldAnchor();scheduleViewportLayout()},{passive:true});
 
 window.addEventListener('focus',()=>{
