@@ -20417,8 +20417,8 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 'use strict';
 
 const CURRENT_VERSION='5.11.25';
-const CURRENT_BUILD='5.11.25-compartir-app-prueba2'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=2; // Secuencia creciente de compilaciones dentro de 5.11.25.
+const CURRENT_BUILD='5.11.25-compartir-refinado-prueba3'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=3; // Secuencia creciente de compilaciones dentro de 5.11.25.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -31182,6 +31182,21 @@ body:not(.light):not(.dark-blue) #shareModal .share-mini-icon{background:#26313d
 @media(max-width:345px){
  #shareModal .share-secondary-btn{padding-inline:10px;}
  #shareModal .share-secondary-btn b{font-size:9.5px;}
+}
+</style>
+
+<style id="share-final-v51125-p3">
+/* V5.11.25 P3 · Ajustes exclusivamente visuales en Compartir app. */
+#shareModal .share-secondary-btn::after{content:none!important;display:none!important;}
+#shareModal .share-secondary-btn{padding-inline:12px;}
+#shareModal #shareWhatsAppBtn::after{top:50%;right:8px;transform:translateY(-50%);font-size:15px;line-height:1;opacity:.82;}
+#shareModal .share-link-box span{font-size:9px;}
+#shareModal :is(#shareWhatsAppBtn,#shareNativeBtn,#shareCopyBtn){transition:transform .14s ease-out,filter .14s ease-out,box-shadow .14s ease-out;}
+#shareModal :is(#shareWhatsAppBtn,#shareNativeBtn,#shareCopyBtn):is(:active,.is-pressed){transform:scale(.97)!important;}
+@media(max-width:345px){#shareModal .share-secondary-btn{padding-inline:10px;}}
+@media(prefers-reduced-motion:reduce){
+ #shareModal :is(#shareWhatsAppBtn,#shareNativeBtn,#shareCopyBtn){transition:none!important;}
+ #shareModal :is(#shareWhatsAppBtn,#shareNativeBtn,#shareCopyBtn):is(:active,.is-pressed){transform:none!important;}
 }
 </style>
 
