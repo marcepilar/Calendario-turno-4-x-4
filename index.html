@@ -19129,7 +19129,6 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
       <div class="share-qr-frame">
         <img id="shareQrImage" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATgAAAE4AQAAAADnBNLHAAACBklEQVR4nO1a0WoDMQyTRv//l7UHy84VtqywUftGQmmPnuBORrHlJBReGh+vwQ7u4A7ujThIOYMFxQ+g+GhhpvPowj2ACBmYf4miQIBad6bzaI0fGHqjQIGiKEXc6OhO5zEBt8L33uf+F5ysNRHiBvfXz70zLuavBUfExBUBUFp3xvNojZ/FRseNygiuojKdRxfumusouuBGCrzem86jE0eQIKvqMpRnEwMe/7LHhW/JvCdIoLXHVOEdeHTgIEnVeSi/3JVkL3L6j+8GlXVCkf/yKrwg0gxO59GOi9gJS3kinAEnvN9QnP2Lk1+qD5EIAaSFmc6j1z/DMQREwhUFLsKnfmxG9h+EqJisIvIS5a2n82j1LwIkChKEtXyg1b7dgkcfjmRZGCtPKT0d/7wZ2ag5Vm6CFWsJgKvwfB698QOq8Y0reuFZ9ofjeXTWj1w3RYUr4kiV/MbzaPcvUYPXCsxlOabz/abjHsgie+ndnABpX9P5frfAMZqOMnsCWfuZOPXjBxzDMWv56Ny4ZM3gO/DowD2vP8MSrD4427rxPFrrb1yW+EKJ1x30+Txa6+86f7C2LekbPPlvN57OHwDI0wcVTetxOo9+/1epT94Ftpc++e9lXEUNtoMEePrf3bieP/DK82UHpEQ4nkenf8n6y2o3lg8856/246uzVu947sEd3MH9HvcJx/8FYXkDPAAAAAAASUVORK5CYII=" alt="Código QR para abrir Calendario de Turnos 4x4">
       </div>
-      <span class="share-qr-url" data-no-i18n>https://marcepilar.github.io/Calendario-turno-4-x-4/</span>
     </div>
 
 
@@ -19155,8 +19154,8 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
       </button>
 
       <button id="shareCopyBtn" class="share-secondary-btn" type="button">
-        <span class="share-mini-icon">⧉</span>
-        <span><b>Copiar enlace</b><small>Para pegar donde quieras</small></span>
+        <span class="share-mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span>
+        <span><b>Copiar enlace</b><small>Copiar al portapapeles</small></span>
       </button>
     </div>
 
@@ -19165,7 +19164,7 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
       <span id="shareAppUrl">https://marcepilar.github.io/Calendario-turno-4-x-4/</span>
     </div>
 
-    <div id="shareStatus" class="share-status" aria-live="polite"></div>
+    <div id="shareStatus" class="share-status" role="status" aria-live="polite" aria-atomic="true" data-no-i18n></div>
   </div>
 </div>
 
@@ -20418,8 +20417,8 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 'use strict';
 
 const CURRENT_VERSION='5.11.25';
-const CURRENT_BUILD='5.11.25-selectores-temas-prueba1'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=1; // Secuencia creciente de compilaciones dentro de 5.11.25.
+const CURRENT_BUILD='5.11.25-compartir-app-prueba2'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=2; // Secuencia creciente de compilaciones dentro de 5.11.25.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -20999,6 +20998,12 @@ Object.assign(I18N.pt,{"General": "Geral", "Personalización del calendario": "P
 Object.assign(I18N.fr,{"General": "Général", "Personalización del calendario": "Personnalisation du calendrier", "Herramientas": "Outils"});
 Object.assign(I18N.de,{"General": "Allgemein", "Personalización del calendario": "Kalender anpassen", "Herramientas": "Werkzeuge"});
 Object.assign(I18N.it,{"General": "Generale", "Personalización del calendario": "Personalizzazione del calendario", "Herramientas": "Strumenti"});
+/* V5.11.25 P2: mensajes de Compartir app. */
+Object.assign(I18N.en,{"Copiar al portapapeles": "Copy to clipboard", "Enlace copiado.": "Link copied.", "No se pudo copiar el enlace.": "Could not copy the link.", "Abriendo WhatsApp…": "Opening WhatsApp…", "No se pudo abrir WhatsApp. Usá “Compartir…” o “Copiar enlace”.": "Could not open WhatsApp. Use “Share…” or “Copy link”.", "Compartido.": "Shared."});
+Object.assign(I18N.pt,{"Copiar al portapapeles": "Copiar para a área de transferência", "Enlace copiado.": "Link copiado.", "No se pudo copiar el enlace.": "Não foi possível copiar o link.", "Abriendo WhatsApp…": "Abrindo WhatsApp…", "No se pudo abrir WhatsApp. Usá “Compartir…” o “Copiar enlace”.": "Não foi possível abrir o WhatsApp. Use “Compartilhar…” ou “Copiar link”.", "Compartido.": "Compartilhado."});
+Object.assign(I18N.fr,{"Copiar al portapapeles": "Copier dans le presse-papiers", "Enlace copiado.": "Lien copié.", "No se pudo copiar el enlace.": "Impossible de copier le lien.", "Abriendo WhatsApp…": "Ouverture de WhatsApp…", "No se pudo abrir WhatsApp. Usá “Compartir…” o “Copiar enlace”.": "Impossible d’ouvrir WhatsApp. Utilisez « Partager… » ou « Copier le lien ».", "Compartido.": "Partagé."});
+Object.assign(I18N.de,{"Copiar al portapapeles": "In die Zwischenablage kopieren", "Enlace copiado.": "Link kopiert.", "No se pudo copiar el enlace.": "Link konnte nicht kopiert werden.", "Abriendo WhatsApp…": "WhatsApp wird geöffnet…", "No se pudo abrir WhatsApp. Usá “Compartir…” o “Copiar enlace”.": "WhatsApp konnte nicht geöffnet werden. Nutze „Teilen…“ oder „Link kopieren“.", "Compartido.": "Geteilt."});
+Object.assign(I18N.it,{"Copiar al portapapeles": "Copia negli appunti", "Enlace copiado.": "Link copiato.", "No se pudo copiar el enlace.": "Impossibile copiare il link.", "Abriendo WhatsApp…": "Apertura di WhatsApp…", "No se pudo abrir WhatsApp. Usá “Compartir…” o “Copiar enlace”.": "Impossibile aprire WhatsApp. Usa “Condividi…” o “Copia link”.", "Compartido.": "Condiviso."});
 function tr(text){
  const source=String(text??'');
  if(appLanguage==='es')return source;
@@ -21607,7 +21612,7 @@ function cap(s){return s?s.charAt(0).toUpperCase()+s.slice(1):s}
 function setShareStatus(message,type=''){
  const el=$('#shareStatus');
  if(!el)return;
- el.textContent=message||'';
+ el.textContent=message?tr(message):'';
  el.className=`share-status${type?` ${type}`:''}`;
 }
 
@@ -21675,11 +21680,12 @@ async function copyShareLink(){
    document.body.appendChild(ta);
    ta.focus();
    ta.select();
-   document.execCommand('copy');
-   ta.remove();
+   try{if(!document.execCommand('copy'))throw new Error('copy');}
+   finally{ta.remove();}
   }
-  setShareStatus('Enlace copiado.','ok');
-  vibrate(16);
+  setShareStatus('Enlace copiado.','ok copied');
+  if($('#shareModal')?.classList.contains('open'))$('#shareStatus')?.scrollIntoView({block:'nearest',inline:'nearest'});
+  vibrate(55,{force:true});
  }catch{
   setShareStatus('No se pudo copiar el enlace.','error');
  }
@@ -31127,6 +31133,56 @@ body:not(.light):not(.dark-blue) #languageDropdown .lang-check{color:#59e4c2;}
  body:not(.light):not(.dark-blue) #languageDropdown button:not(.is-current):hover{background:rgba(167,181,198,.12);}
 }
 body:not(.light):not(.dark-blue) #languageDropdown button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;}
+</style>
+
+
+<style id="share-refined-v51125-p2">
+/* V5.11.25 P2 · Compartir app: altura intrinseca, botones y confirmacion. */
+#shareModal .share-modal-window{
+ height:auto;min-height:0;max-height:calc(100dvh - var(--safe-top,0px) - var(--safe-bottom,0px) - 16px);
+ overflow-x:hidden;overflow-y:auto;scrollbar-gutter:auto;align-self:center;
+ padding-bottom:12px;
+}
+#shareModal .share-preview > div:last-child{min-width:0;}
+#shareModal .share-preview span{font-size:8.5px;line-height:1.35;}
+#shareModal .share-qr-title{font-size:10px;}
+#shareModal .share-qr-note{font-size:7.8px;line-height:1.35;}
+#shareModal .share-main-btn{align-items:center;gap:10px;padding-right:22px;min-width:0;}
+#shareModal .share-main-btn > span:last-child{flex:1;min-width:0;}
+#shareModal .share-main-btn b{font-size:11px;line-height:1.22;overflow-wrap:anywhere;}
+#shareModal .share-main-btn small{font-size:7.5px;line-height:1.25;}
+#shareModal .share-secondary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}
+#shareModal .share-secondary-btn{
+ min-width:0;min-height:76px;flex-direction:column;justify-content:center;align-items:center;
+ gap:4px;padding:7px 12px;text-align:center;
+}
+#shareModal .share-secondary-btn > span:last-child{min-width:0;max-width:100%;text-align:center;}
+#shareModal .share-secondary-btn b{font-size:10px;line-height:1.25;overflow-wrap:anywhere;}
+#shareModal .share-secondary-btn small{font-size:7.5px;line-height:1.25;overflow-wrap:anywhere;}
+#shareModal .share-secondary-btn::after{right:6px;}
+#shareModal .share-mini-icon{width:32px;height:32px;}
+#shareModal .share-mini-icon svg{display:block;width:20px;height:20px;}
+#shareModal .share-link-box{padding:8px 9px;}
+#shareModal .share-link-box small{font-size:7.5px;}
+#shareModal .share-link-box span{font-size:8px;white-space:normal;overflow-wrap:anywhere;line-height:1.35;}
+#shareModal .share-status{min-height:0;padding:0;font-size:9px;line-height:1.3;overflow-wrap:anywhere;}
+#shareModal .share-status:not(:empty){margin-top:8px;padding:7px 9px;}
+#shareModal .share-status.copied{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #309b74;border-radius:10px;background:#163d32;color:#a4f4d2;font-weight:850;}
+#shareModal .share-status.copied::before{content:'✓';font-size:13px;line-height:1;font-weight:900;}
+body.light #shareModal .share-status.copied{background:#e0f8ec;color:#12563b;border-color:#60b895;}
+body.light #shareModal .share-status.error{color:#a7253c;}
+body.light #shareModal .share-status.ok:not(.copied){color:#146044;}
+body.light #shareModal .share-mini-icon{color:#21659c;border-color:#b3cfe5;background:#e3eff8;}
+body.light #shareModal .share-head-icon{color:#15775f;border-color:#a8d5c9;background:#e5f5ef;}
+body:not(.light):not(.dark-blue) #shareModal :is(.share-preview,.share-qr-panel,.share-secondary-btn,.share-link-box){
+ background:var(--black-surface,#161c24);border-color:var(--black-outline,rgba(167,181,198,.18));
+}
+body:not(.light):not(.dark-blue) #shareModal .share-secondary-btn{background:linear-gradient(180deg,#2b3641,#202831);}
+body:not(.light):not(.dark-blue) #shareModal .share-mini-icon{background:#26313d;border-color:rgba(167,181,198,.25);color:#b4d4ee;}
+@media(max-width:345px){
+ #shareModal .share-secondary-btn{padding-inline:10px;}
+ #shareModal .share-secondary-btn b{font-size:9.5px;}
+}
 </style>
 
 </body>
