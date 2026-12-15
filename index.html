@@ -18755,6 +18755,26 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 #workdayModal #workdayPane .wd-period-grand{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;border-top:1px solid var(--line);padding:8px 3px 1px;margin-top:3px;font-size:10px;font-weight:800;color:var(--text);}
 #workdayModal #workdayPane .wd-period-grand strong{font-size:14px;font-weight:950;}
 </style>
+<style id="workday-alignment-v51126-p2">
+/* Jornada: el margen exterior del modal ya protege las tarjetas.
+   Evitar que la barra nativa o un padding unilateral reduzcan su ancho.
+   El desplazamiento táctil, con rueda y por teclado se conserva. */
+#workdayModal .workday-modal-window{scrollbar-gutter:auto;}
+#workdayModal #workdayPane.active{
+  padding-inline:0;
+  scrollbar-gutter:auto;
+  scrollbar-width:none;
+}
+#workdayModal #workdayPane::-webkit-scrollbar,
+#workdayModal #licensePane .license-list::-webkit-scrollbar{
+  display:none;width:0;height:0;
+}
+/* Licencias conserva su desplazamiento interno y el ancho de sus tarjetas. */
+#workdayModal #licensePane .license-list{
+  scrollbar-gutter:auto;
+  scrollbar-width:none;
+}
+</style>
 </head>
 <body class="notranslate">
 
@@ -20417,8 +20437,8 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 'use strict';
 
 const CURRENT_VERSION='5.11.26';
-const CURRENT_BUILD='5.11.26-identidad-aviso-actualizacion-prueba1'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=1; // Secuencia creciente de compilaciones dentro de 5.11.26.
+const CURRENT_BUILD='5.11.26-alineacion-jornada-prueba2'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=2; // Secuencia creciente de compilaciones dentro de 5.11.26.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
