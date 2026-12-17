@@ -19515,6 +19515,7 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
           <p><strong>Feriados que caen en turno:</strong> suma sólo los FER rojos que coinciden con jornadas de trabajo. Un medio feriado de 6 h vale ½. Los puentes azules se muestran en el detalle, pero no suman al total.</p>
           <p><strong>Registro laboral:</strong> Cambios de turno, Horas extra, Licencias laborales y Feriados del período.</p>
           <p><strong>Horas extra:</strong> el total principal usa el mes contable del día 24 a las 00:00 del mes anterior hasta el cierre del día 23 del mes mostrado. En turno N, si una extra cruza el corte, sus horas se reparten entre ambos meses.</p>
+          <p>Excepción de horas extra (2026): del 24/11 al 22/12 inclusive. El período siguiente va del 23/12/2026 al 23/01/2027. El resto de las categorías mantiene su cierre habitual. Las horas nocturnas se siguen repartiendo a medianoche.</p>
           <p><strong>Feriados del período:</strong> usa el mismo 24→23 y se contabiliza en horas. En turno N, un feriado completo del día 23 se divide: 18:00–24:00 queda en el mes que cierra y 00:00–06:00 pasa al siguiente. Los puentes azules se muestran, pero no suman.</p>
           <p>También se muestran Próximo descanso y fecha estimada del Próximo sueldo.</p>
         </div>
@@ -19530,6 +19531,7 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
           <div class="help-pdf-modes">
             <p>Laboral (24 → 23): incluye del día 24 del mes anterior hasta el día 23 del mes seleccionado, para todas las categorías. Ejemplo: octubre 2026 = 24/09 al 23/10.</p><p>Mes calendario: incluye del día 1 al último día del mes elegido, para todas las categorías. Ejemplo: octubre 2026 = 01/10 al 31/10.</p><p>Personalizado: elegí las fechas Desde y Hasta. Todas las categorías seleccionadas usan ese mismo rango.</p><p>Combinado: usa el período laboral (24 → 23) para horas extra y el mes calendario (1 → último) para cambios de turno. Licencias, vacaciones y agenda usan el período laboral.</p>
           </div>
+          <p>Para las horas extra, el cierre excepcional de diciembre de 2026 también se aplica en los informes laborales y combinados. La vista previa muestra el rango real de cada categoría.</p>
           <h4>Ejemplo: informe combinado de octubre de 2026</h4>
           <p class="help-pdf-example">Horas extra: 24/09/2026 → 23/10/2026. Cambios de turno: 01/10/2026 → 31/10/2026. Así, un cambio del 26 de octubre aparece en el PDF sin excluir las horas extra del cierre laboral.</p>
           <h4>Cómo se registran los cambios pactados</h4>
@@ -20436,9 +20438,9 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 (() => {
 'use strict';
 
-const CURRENT_VERSION='5.11.26';
-const CURRENT_BUILD='5.11.26-alineacion-jornada-prueba2'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=2; // Secuencia creciente de compilaciones dentro de 5.11.26.
+const CURRENT_VERSION='5.11.27';
+const CURRENT_BUILD='5.11.27-cierre-extras-diciembre-prueba1'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=1; // Secuencia creciente de compilaciones dentro de la versión actual.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -21024,6 +21026,11 @@ Object.assign(I18N.pt,{"Copiar al portapapeles": "Copiar para a área de transfe
 Object.assign(I18N.fr,{"Copiar al portapapeles": "Copier dans le presse-papiers", "Enlace copiado.": "Lien copié.", "No se pudo copiar el enlace.": "Impossible de copier le lien.", "Abriendo WhatsApp…": "Ouverture de WhatsApp…", "No se pudo abrir WhatsApp. Usá “Compartir…” o “Copiar enlace”.": "Impossible d’ouvrir WhatsApp. Utilisez « Partager… » ou « Copier le lien ».", "Compartido.": "Partagé."});
 Object.assign(I18N.de,{"Copiar al portapapeles": "In die Zwischenablage kopieren", "Enlace copiado.": "Link kopiert.", "No se pudo copiar el enlace.": "Link konnte nicht kopiert werden.", "Abriendo WhatsApp…": "WhatsApp wird geöffnet…", "No se pudo abrir WhatsApp. Usá “Compartir…” o “Copiar enlace”.": "WhatsApp konnte nicht geöffnet werden. Nutze „Teilen…“ oder „Link kopieren“.", "Compartido.": "Geteilt."});
 Object.assign(I18N.it,{"Copiar al portapapeles": "Copia negli appunti", "Enlace copiado.": "Link copiato.", "No se pudo copiar el enlace.": "Impossibile copiare il link.", "Abriendo WhatsApp…": "Apertura di WhatsApp…", "No se pudo abrir WhatsApp. Usá “Compartir…” o “Copiar enlace”.": "Impossibile aprire WhatsApp. Usa “Condividi…” o “Copia link”.", "Compartido.": "Condiviso."});
+Object.assign(I18N.en,{"Excepción de horas extra (2026): del 24/11 al 22/12 inclusive. El período siguiente va del 23/12/2026 al 23/01/2027. El resto de las categorías mantiene su cierre habitual. Las horas nocturnas se siguen repartiendo a medianoche.": "Overtime exception (2026): 24/11 to 22/12 inclusive. The next period runs from 23/12/2026 to 23/01/2027. Other categories keep their usual cutoff. Night hours are still split at midnight.", "Para las horas extra, el cierre excepcional de diciembre de 2026 también se aplica en los informes laborales y combinados. La vista previa muestra el rango real de cada categoría.": "For overtime, the exceptional December 2026 cutoff also applies to payroll and combined reports. The preview shows the actual date range of each category.", "Por sección": "By section", "Combinado · por sección": "Combined · by section", "Cierre excepcional de horas extra. Consultá las fechas de cada sección en la vista previa.": "Exceptional overtime cutoff. Check the dates of each section in the preview."});
+Object.assign(I18N.pt,{"Excepción de horas extra (2026): del 24/11 al 22/12 inclusive. El período siguiente va del 23/12/2026 al 23/01/2027. El resto de las categorías mantiene su cierre habitual. Las horas nocturnas se siguen repartiendo a medianoche.": "Exceção de horas extras (2026): de 24/11 a 22/12 inclusive. O período seguinte vai de 23/12/2026 a 23/01/2027. As demais categorias mantêm o fechamento habitual. As horas noturnas continuam divididas à meia-noite.", "Para las horas extra, el cierre excepcional de diciembre de 2026 también se aplica en los informes laborales y combinados. La vista previa muestra el rango real de cada categoría.": "Para horas extras, o fechamento excepcional de dezembro de 2026 também se aplica aos relatórios laborais e combinados. A prévia mostra o intervalo real de cada categoria.", "Por sección": "Por seção", "Combinado · por sección": "Combinado · por seção", "Cierre excepcional de horas extra. Consultá las fechas de cada sección en la vista previa.": "Fechamento excepcional de horas extras. Consulte as datas de cada seção na prévia."});
+Object.assign(I18N.fr,{"Excepción de horas extra (2026): del 24/11 al 22/12 inclusive. El período siguiente va del 23/12/2026 al 23/01/2027. El resto de las categorías mantiene su cierre habitual. Las horas nocturnas se siguen repartiendo a medianoche.": "Exception pour les heures supplémentaires (2026) : du 24/11 au 22/12 inclus. La période suivante va du 23/12/2026 au 23/01/2027. Les autres catégories conservent leur clôture habituelle. Les heures de nuit restent réparties à minuit.", "Para las horas extra, el cierre excepcional de diciembre de 2026 también se aplica en los informes laborales y combinados. La vista previa muestra el rango real de cada categoría.": "Pour les heures supplémentaires, la clôture exceptionnelle de décembre 2026 s’applique aussi aux rapports de paie et combinés. L’aperçu affiche les dates réelles de chaque catégorie.", "Por sección": "Par section", "Combinado · por sección": "Combiné · par section", "Cierre excepcional de horas extra. Consultá las fechas de cada sección en la vista previa.": "Clôture exceptionnelle des heures supplémentaires. Consultez les dates de chaque section dans l’aperçu."});
+Object.assign(I18N.de,{"Excepción de horas extra (2026): del 24/11 al 22/12 inclusive. El período siguiente va del 23/12/2026 al 23/01/2027. El resto de las categorías mantiene su cierre habitual. Las horas nocturnas se siguen repartiendo a medianoche.": "Ausnahme für Überstunden (2026): 24.11. bis einschließlich 22.12. Der nächste Zeitraum reicht vom 23.12.2026 bis 23.01.2027. Andere Kategorien behalten ihren üblichen Stichtag. Nachtstunden werden weiterhin um Mitternacht aufgeteilt.", "Para las horas extra, el cierre excepcional de diciembre de 2026 también se aplica en los informes laborales y combinados. La vista previa muestra el rango real de cada categoría.": "Für Überstunden gilt der Sonderstichtag im Dezember 2026 auch in Abrechnungs- und Kombiberichten. Die Vorschau zeigt den tatsächlichen Zeitraum jeder Kategorie.", "Por sección": "Nach Bereich", "Combinado · por sección": "Kombi · nach Bereich", "Cierre excepcional de horas extra. Consultá las fechas de cada sección en la vista previa.": "Ausnahmestichtag für Überstunden. Die Vorschau zeigt die Daten jedes Bereichs."});
+Object.assign(I18N.it,{"Excepción de horas extra (2026): del 24/11 al 22/12 inclusive. El período siguiente va del 23/12/2026 al 23/01/2027. El resto de las categorías mantiene su cierre habitual. Las horas nocturnas se siguen repartiendo a medianoche.": "Eccezione per gli straordinari (2026): dal 24/11 al 22/12 inclusi. Il periodo successivo va dal 23/12/2026 al 23/01/2027. Le altre categorie mantengono la chiusura abituale. Le ore notturne continuano a essere ripartite a mezzanotte.", "Para las horas extra, el cierre excepcional de diciembre de 2026 también se aplica en los informes laborales y combinados. La vista previa muestra el rango real de cada categoría.": "Per gli straordinari, la chiusura eccezionale di dicembre 2026 si applica anche ai report retributivi e combinati. L’anteprima mostra l’intervallo reale di ogni categoria.", "Por sección": "Per sezione", "Combinado · por sección": "Combinato · per sezione", "Cierre excepcional de horas extra. Consultá las fechas de cada sección en la vista previa.": "Chiusura eccezionale degli straordinari. Controlla le date di ogni sezione nell’anteprima."});
 function tr(text){
  const source=String(text??'');
  if(appLanguage==='es')return source;
@@ -22711,7 +22718,8 @@ function workdaySavedBadgeMarkup(record){
 
 // V5.11.24 P1 · Agrupación visual: reutiliza los límites y el prorrateo de informes.
 function workdayHistoryPeriodForDate(date){
- return overtimePayrollPeriod(date.getFullYear(),date.getMonth()+(date.getDate()>=24?1:0));
+ const current=overtimePayrollPeriod(date.getFullYear(),date.getMonth());
+ return date>=current.endExclusive?overtimePayrollPeriod(date.getFullYear(),date.getMonth()+1):current;
 }
 function groupWorkdayHistory(items){
  const groups=new Map();
@@ -22726,7 +22734,7 @@ function groupWorkdayHistory(items){
   const period=workdayHistoryPeriodForDate(date);
   const hours=overtimeHoursInBounds(record,period.start,period.endExclusive);
   add(period,record,hours);
-  // Una extra nocturna puede continuar después del cierre del día 23.
+  // Una extra nocturna puede continuar después del cierre del período.
   if(record.overtime>hours+0.0001){
    const next=workdayHistoryPeriodForDate(period.endExclusive);
    const nextHours=overtimeHoursInBounds(record,next.start,next.endExclusive);
@@ -23172,24 +23180,25 @@ function worklogPeriodStats(turn,year,month=null){
  };
 }
 
-function overtimePayrollPeriod(year,month){
- // Mes contable: desde el día 24 a las 00:00 (inclusive) del mes anterior
- // hasta el día 24 a las 00:00 (exclusive) del mes mostrado.
- // En términos de fechas: 24 → 23 inclusive.
- const start=calendarDate(year,month-1,24,0,0,0,0);
- const endExclusive=calendarDate(year,month,24,0,0,0,0);
- const end=addDays(endExclusive,-1);
- return {
-  start,
-  end,
-  endExclusive,
-  startKey:dateKey(start),
-  endKey:dateKey(end)
- };
+// Corte normal de todas las categorías: día 24 a las 00:00.
+// Excepción ÚNICA para horas extras: el corte de diciembre 2026 es el 23 a las 00:00.
+// Al reutilizar ese mismo corte como inicio de enero no quedan huecos ni solapamientos.
+function payrollCutoff(year,month,forOvertime=false){
+ const boundary=calendarDate(year,month,24);
+ if(forOvertime&&boundary.getFullYear()===2026&&boundary.getMonth()===11)boundary.setDate(23);
+ return boundary;
 }
-
-function overtimePayrollPeriodLabel(year,month){
- const {start,end}=overtimePayrollPeriod(year,month);
+function payrollPeriod(year,month,forOvertime=false){
+ const start=payrollCutoff(year,month-1,forOvertime);
+ const endExclusive=payrollCutoff(year,month,forOvertime);
+ const end=addDays(endExclusive,-1);
+ return {start,end,endExclusive,startKey:dateKey(start),endKey:dateKey(end)};
+}
+function overtimePayrollPeriod(year,month){
+ return payrollPeriod(year,month,true);
+}
+function overtimePayrollPeriodLabel(year,month,forOvertime=true){
+ const {start,end}=payrollPeriod(year,month,forOvertime);
  const fmt=new Intl.DateTimeFormat(currentLocale(),{day:'2-digit',month:'2-digit'});
  return `${fmt.format(start)} → ${fmt.format(end)}`;
 }
@@ -23257,9 +23266,9 @@ function overtimePayrollStats(turn,year,month){
 }
 
 function overtimeAccountingYearStats(turn,year){
- // Los 12 meses contables de un año: 24/12 del año previo → 24/12 del año.
- const start=calendarDate(year-1,11,24,0,0,0,0);
- const endExclusive=calendarDate(year,11,24,0,0,0,0);
+ // Los 12 meses contables usan los mismos cortes mensuales, incluida la excepción.
+ const start=payrollCutoff(year-1,11,true);
+ const endExclusive=payrollCutoff(year,11,true);
  return {
   start,
   endExclusive,
@@ -23309,7 +23318,7 @@ function payrollSegmentText(start,end){
 }
 
 function payrollHolidayDetails(turn,year,month){
- const period=overtimePayrollPeriod(year,month);
+ const period=payrollPeriod(year,month);
  const details=[];
 
  // Escaneamos desde el día anterior porque una N del 23 puede aportar
@@ -23400,7 +23409,7 @@ function renderWorklogStats(){
  $('#worklogLicensesYear').textContent=yearLicenses.workDays;
 
  $('#worklogHolidaysPeriod').textContent=`${worklogOvertimeText(payrollHolidays.hours)} h`;
- $('#worklogHolidaysRange').textContent=`${overtimePayrollPeriodLabel(viewYear,viewMonth)} · en tu turno`;
+ $('#worklogHolidaysRange').textContent=`${overtimePayrollPeriodLabel(viewYear,viewMonth,false)} · en tu turno`;
 }
 
 function renderWorklogStatsDetail(mode){
@@ -23408,11 +23417,12 @@ function renderWorklogStatsDetail(mode){
  const turn=activeTurnKey();
  const calendarPeriodLabel=cap(monthFmt.format(calendarDate(viewYear,viewMonth,1)));
  const overtimePeriodLabel=overtimePayrollPeriodLabel(viewYear,viewMonth);
- const periodLabel=(mode==='overtime'||mode==='holidays')?overtimePeriodLabel:calendarPeriodLabel;
+ const holidayPeriodLabel=overtimePayrollPeriodLabel(viewYear,viewMonth,false);
+ const periodLabel=mode==='overtime'?overtimePeriodLabel:mode==='holidays'?holidayPeriodLabel:calendarPeriodLabel;
  const titleIcon=$('#worklogStatsHeadIcon');
  const titleText=$('#worklogStatsDetailTitleText');
 
- $('#worklogStatsDetailSubtitle').textContent=`${scheduleName(turn)} · ${(mode==='overtime'||mode==='holidays')?'Período 24→23 ':''}${periodLabel}`;
+ $('#worklogStatsDetailSubtitle').textContent=`${scheduleName(turn)} · ${(mode==='overtime'||mode==='holidays')?'Período ':''}${periodLabel}`;
  $('#worklogStatsDetailTurn').textContent=scheduleName(turn);
  $('#worklogStatsDetailPeriod').textContent=periodLabel;
 
@@ -23428,7 +23438,7 @@ function renderWorklogStatsDetail(mode){
   $('#worklogStatsDetailMetric').textContent=`${worklogOvertimeText(hs.hours)} h`;
 
   if(!hs.details.length){
-   list.innerHTML=`<div class="worklog-stats-empty">No hay horas de feriado imputables al período ${overtimePeriodLabel}.</div>`;
+   list.innerHTML=`<div class="worklog-stats-empty">No hay horas de feriado imputables al período ${holidayPeriodLabel}.</div>`;
    return;
   }
 
@@ -23498,7 +23508,7 @@ function renderWorklogStatsDetail(mode){
  const records=mode==='overtime'
   ?overtimeStats.records
   :stats.records.filter(r=>r.workedCode);
- const label=mode==='overtime'?'Horas extra · 24→23':'Cambios de turno';
+ const label=mode==='overtime'?`Horas extra · ${overtimePeriodLabel}`:'Cambios de turno';
  titleIcon.textContent=mode==='overtime'?'+H':'J';
  titleIcon.classList.remove('license','holiday-period');
  titleText.textContent='Registro laboral';
@@ -27243,16 +27253,28 @@ const REPORT_COMBINED_I18N={
 };
 function reportCombinedText(key){return (REPORT_COMBINED_I18N[appLanguage]||REPORT_COMBINED_I18N.es)[key]}
 function reportSectionBounds(bounds,type){
+ if(type==='overtime'&&bounds.overtime)return bounds.overtime;
  return bounds.mode==='combined'&&type==='changes'?bounds.calendar:bounds;
 }
+function reportPeriodGroups(report){
+ const groups=new Map();
+ for(const type of report.types){
+  const b=reportSectionBounds(report.bounds,type),key=b.startKey+'|'+b.endKey;
+  if(!groups.has(key))groups.set(key,{bounds:b,types:[]});
+  groups.get(key).types.push(type);
+ }
+ return Array.from(groups.values());
+}
+function reportHasSeparatePeriods(report){
+ return reportPeriodGroups(report).length>1;
+}
 function reportPeriodLines(report){
- const {bounds}=report;
- if(bounds.mode!=='combined')return [`${reportTx('Del')} ${reportDateText(bounds.startKey)} ${reportTx('al')} ${reportDateText(bounds.endKey)}`];
- const lines=[];
- const others=report.types.filter(type=>type!=='changes');
- if(others.length)lines.push(`${others.map(reportTypeCaption).join(' / ')}: ${reportDateText(bounds.startKey)} → ${reportDateText(bounds.endKey)}`);
- if(report.types.includes('changes'))lines.push(`${reportCombinedText('changes')}: ${reportDateText(bounds.calendar.startKey)} → ${reportDateText(bounds.calendar.endKey)}`);
- return lines;
+ const groups=reportPeriodGroups(report);
+ if(report.bounds.mode!=='combined'&&groups.length===1){
+  const b=groups[0].bounds;
+  return [`${reportTx('Del')} ${reportDateText(b.startKey)} ${reportTx('al')} ${reportDateText(b.endKey)}`];
+ }
+ return groups.map(({bounds:b,types})=>`${types.map(reportTypeCaption).join(' / ')}: ${reportDateText(b.startKey)} → ${reportDateText(b.endKey)}`);
 }
 
 
@@ -27597,7 +27619,7 @@ function openReportGenerator(){
 }
 function reportBounds(){
  const mode=reportPeriodEl.value;
- let start,end,calendar=null;
+ let start,end,calendar=null,overtime=null;
  if(mode==='custom'){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(reportStartEl.value)||!/^\d{4}-\d{2}-\d{2}$/.test(reportEndEl.value))throw Error('Elegí las dos fechas del período.');
   start=parseDateKey(reportStartEl.value);end=parseDateKey(reportEndEl.value);
@@ -27606,7 +27628,11 @@ function reportBounds(){
   if(!m)throw Error('Seleccioná el mes del informe.');
   const year=Number(m[1]),month=Number(m[2])-1;
   if(year<1900||year>2100||month<0||month>11)throw Error('Mes fuera de rango.');
-  if(mode==='payroll'||mode==='combined')({start,end}=overtimePayrollPeriod(year,month));
+  if(mode==='payroll'||mode==='combined'){
+   overtime=overtimePayrollPeriod(year,month);
+   const types=reportSelectedTypes();
+   ({start,end}=types.length===1&&types[0]==='overtime'?overtime:payrollPeriod(year,month));
+  }
   else{start=calendarDate(year,month,1);end=calendarDate(year,month+1,0)}
   if(mode==='combined'){
    const monthStart=calendarDate(year,month,1),monthEnd=calendarDate(year,month+1,0);
@@ -27617,7 +27643,7 @@ function reportBounds(){
  if(startKey>endKey)throw Error('La fecha «Desde» debe ser anterior o igual a «Hasta».');
  const days=diffDays(end,start)+1;
  if(days<1||days>366)throw Error('Elegí un período máximo de 366 días para generar el informe.');
- return {start,end,startKey,endKey,endExclusive:addDays(end,1),days,mode,calendar};
+ return {start,end,startKey,endKey,endExclusive:addDays(end,1),days,mode,calendar,overtime};
 }
 function reportDateText(key){
  const [y,m,d]=key.split('-');return `${d}/${m}/${y}`;
@@ -27720,15 +27746,20 @@ function reportUpdatePayrollPeriodOption(){
  if(!selected){option.textContent=reportTx('Laboral · del 24 al 23');return;}
  const year=Number(selected[1]),month=Number(selected[2])-1;
  if(year<1900||year>2100||month<0||month>11){option.textContent=reportTx('Laboral · del 24 al 23');return;}
- const bounds=overtimePayrollPeriod(year,month);
+ const standard=payrollPeriod(year,month),extra=overtimePayrollPeriod(year,month);
+ const types=reportSelectedTypes(),onlyExtra=types.length===1&&types[0]==='overtime';
+ const distinct=extra.startKey!==standard.startKey||extra.endKey!==standard.endKey;
+ const bounds=onlyExtra?extra:standard;
  const fmt=key=>{const [,m,d]=key.split('-');return `${d}/${m}`};
- option.textContent=`${prefix} · ${fmt(bounds.startKey)} → ${fmt(bounds.endKey)}`;
+ option.textContent=distinct&&types.includes('overtime')&&!onlyExtra?`${prefix} · ${tr('Por sección')}`:`${prefix} · ${fmt(bounds.startKey)} → ${fmt(bounds.endKey)}`;
 }
 function reportUpdateCombinedOption(){
- const option=$('#reportCombinedOption');if(option)option.textContent=reportCombinedText('option');
+ const option=$('#reportCombinedOption');
  const hint=$('#reportCombinedHint');
+ const exceptional=reportSelectedTypes().includes('overtime')&&['2026-12','2027-01'].includes(reportMonthEl.value);
+ if(option)option.textContent=exceptional?tr('Combinado · por sección'):reportCombinedText('option');
  hint.hidden=reportPeriodEl.value!=='combined';
- if(!hint.hidden)hint.textContent=reportCombinedText('hint');
+ if(!hint.hidden)hint.textContent=exceptional?tr('Cierre excepcional de horas extra. Consultá las fechas de cada sección en la vista previa.'):reportCombinedText('hint');
 }
 function refreshReportPreview(){
  reportUpdatePayrollPeriodOption();
@@ -27832,7 +27863,7 @@ function reportBuildPageCanvases(report){
   identY+=7;
  }
  y+=identityHeight+26;
- label(`${reportTx('Turno')}: ${report.turnLabel}   |   ${reportTx('Período del informe')}${report.bounds.mode==='combined'?' · '+reportCombinedText('option'):''}`,y);y+=27;
+ label(`${reportTx('Turno')}: ${report.turnLabel}   |   ${reportTx('Período del informe')}${report.bounds.mode==='combined'?' · '+(reportPeriodGroups(report).length>2?tr('Combinado · por sección'):reportCombinedText('option')):''}`,y);y+=27;
  ctx.font='bold 18px Arial';
  for(const periodLine of reportPeriodLines(report)){
   const wrapped=reportWrapText(ctx,periodLine,R-M);
@@ -27860,7 +27891,7 @@ function reportBuildPageCanvases(report){
   rect(M,y,R-M,48,'#e7eef2',9);
   text(reportTx(section.title),M+18,y+31,'bold 19px Arial','#19465b');
   y+=65;
-  if(report.bounds.mode==='combined'){
+  if(report.bounds.mode==='combined'||reportHasSeparatePeriods(report)){
    ensure(35);
    text(`${reportDateText(section.bounds.startKey)} → ${reportDateText(section.bounds.endKey)}`,M+18,y,'16px Arial','#4b7181');
    y+=32;
@@ -27939,7 +27970,10 @@ function reportDownload(){
     const a=document.createElement('a');
     const fileType=report.type==='all'?'Completo':report.type==='custom'?'Personalizado':report.type;
     a.href=url;
-    a.download=`Calendario4x4_${fileType}${report.bounds.mode==='combined'?'_Combinado':''}_${report.turn}_${report.bounds.startKey}_${report.bounds.calendar?.endKey||report.bounds.endKey}.pdf`;
+    const groups=reportPeriodGroups(report);
+    const firstKey=[report.bounds.startKey,...groups.map(g=>g.bounds.startKey)].sort()[0];
+    const lastKey=[report.bounds.calendar?.endKey||report.bounds.endKey,...groups.map(g=>g.bounds.endKey)].sort().at(-1);
+    a.download=`Calendario4x4_${fileType}${report.bounds.mode==='combined'?'_Combinado':''}_${report.turn}_${firstKey}_${lastKey}.pdf`;
     document.body.appendChild(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),45000);
     reportStatusEl.textContent=reportSuccessMessage(canvases.length);
