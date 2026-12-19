@@ -14883,45 +14883,90 @@ body.light #reportModal .report-identity-trigger{
 @media(prefers-reduced-motion:reduce){.report-safe-value:after{animation:none}}
 
 
-/* ===== V5.5.6 · IDIOMAS · DESPLEGABLE DE SEIS OPCIONES ===== */
+/* ===== V5.11.27 P2 · SELECTOR DE IDIOMA MODAL ===== */
 #languageCycleBtn{position:relative}
 #languageCycleBtn[aria-expanded="true"]{border-color:rgba(67,168,255,.64);box-shadow:0 0 0 2px rgba(67,168,255,.10)}
 #languageDropdownBackdrop{
- position:fixed;inset:0;z-index:14000;display:none;background:transparent;
+ position:fixed;inset:0;z-index:14000;display:none;
+ background:rgba(0,5,14,.64);align-items:center;justify-content:center;
+ padding:max(12px,var(--safe-top,0px)) max(15px,var(--safe-right,0px)) max(12px,var(--safe-bottom,0px)) max(15px,var(--safe-left,0px));
+ overscroll-behavior:contain;
 }
-#languageDropdownBackdrop.open{display:block}
+#languageDropdownBackdrop.open:not([hidden]){display:flex}
 #languageDropdown{
- position:fixed;z-index:14001;width:min(295px,calc(100vw - 24px));
- max-height:min(330px,calc(100dvh - 90px));overflow-y:auto;
- border-radius:15px;border:1px solid rgba(112,168,208,.38);
- background:linear-gradient(180deg,#173758,#102b49);color:#f4f8ff;
- padding:5px;box-shadow:0 12px 32px rgba(0,8,24,.35);
- overscroll-behavior:contain;display:none;
+ --language-panel:#1b2531;--language-row:#253342;--language-border:#435366;
+ --language-row-border:#3c4e61;--language-current:#193f3e;--language-focus:#65e8c7;
+ --language-current-text:#83ead2;--language-close:#273747;--language-hover:#304353;
+ display:flex;flex-direction:column;min-width:0;min-height:0;
+ width:min(380px,100%);max-height:100%;
+ padding:18px;border-radius:21px;border:1px solid var(--language-border);
+ background:var(--language-panel);color:var(--text);
+ box-shadow:0 18px 46px rgba(0,4,12,.60);overflow:hidden;
 }
-#languageDropdown.open{display:block}
-#languageDropdown button{
- display:flex;justify-content:space-between;align-items:center;width:100%;min-height:46px;
- gap:9px;padding:7px 12px;border-radius:10px;border:1px solid transparent;
- background:transparent;color:inherit;text-align:left;font-size:13px;font-weight:850;
- cursor:pointer;touch-action:manipulation;
+body.dark-blue #languageDropdown{
+ --language-panel:#122b46;--language-row:#183652;--language-border:#3b5877;
+ --language-row-border:#355471;--language-current:#194b54;--language-focus:#68e4c8;
+ --language-current-text:#87e9d4;--language-close:#193854;--language-hover:#204869;
 }
-#languageDropdown button + button{margin-top:2px}
-#languageDropdown button.is-current{background:rgba(41,195,167,.15);border-color:rgba(41,195,167,.35)}
-#languageDropdown .lang-check{color:#59e4c2;font-size:16px}
-/* V5.11.5 · Prueba 7: bandera nacional delante del idioma en el menú desplegable. */
+body.light #languageDropdownBackdrop{background:rgba(15,31,51,.46)}
+body.light #languageDropdown{
+ --language-panel:#fff;--language-row:#f3f7fb;--language-border:#acc1d3;
+ --language-row-border:#c5d5e4;--language-current:#e1f6ef;--language-focus:#13866e;
+ --language-current-text:#086c56;--language-close:#eef3f8;--language-hover:#e3edf6;
+ box-shadow:0 18px 46px rgba(23,43,66,.30);
+}
+#languageDropdown .language-dialog-head{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ flex:none;margin-bottom:16px;
+}
+#languageDropdownTitle{
+ margin:0;min-width:0;color:var(--text);font-size:clamp(17px,5.2vw,22px);
+ font-weight:850;line-height:1.18;letter-spacing:-.35px;overflow-wrap:anywhere;
+}
+#languageDropdownClose{
+ width:42px;height:42px;min-width:42px;flex:0 0 42px;display:grid;place-items:center;
+ padding:0;border-radius:13px;border:1px solid var(--language-row-border);
+ background:var(--language-close);color:var(--text);font-size:25px;font-weight:650;line-height:1;
+ touch-action:manipulation;
+}
+#languageDropdown .language-dialog-options{
+ display:flex;flex-direction:column;gap:8px;min-height:0;overflow-y:auto;overflow-x:hidden;
+ overscroll-behavior:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+#languageDropdown .language-dialog-options::-webkit-scrollbar{width:0;height:0}
+#languageDropdown .language-dialog-option{
+ display:flex;align-items:center;justify-content:flex-start;flex:none;
+ width:100%;min-height:50px;gap:10px;padding:9px 15px;
+ border-radius:14px;border:1px solid var(--language-row-border);
+ background:var(--language-row);color:var(--text);text-align:left;
+ font-size:17px;font-weight:800;line-height:1.2;touch-action:manipulation;
+}
+#languageDropdown .language-dialog-option.is-current{
+ background:var(--language-current);border-color:var(--language-focus);color:var(--language-current-text);
+}
 #languageDropdown .lang-flag{
- display:inline-flex;align-items:center;justify-content:center;
- flex:0 0 27px;width:27px;font-size:23px;line-height:1.2;
- white-space:nowrap;font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;
+ display:inline-flex;align-items:center;justify-content:center;flex:0 0 28px;
+ width:28px;font-size:24px;line-height:1.1;white-space:nowrap;
+ font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;
 }
-#languageDropdown .lang-code{font-size:10px;opacity:.65;margin-right:2px;flex:0 0 19px}
-#languageDropdown .lang-name{min-width:0}
-#languageDropdown .lang-name{flex:1}
-body.light #languageDropdown{background:linear-gradient(180deg,#fff,#eaf2fa);color:#1d3045;border-color:#aec8dc;box-shadow:0 13px 30px rgba(24,45,80,.22)}
-body.light #languageDropdown button.is-current{background:#d9f3ee;border-color:#62c9b6}
+#languageDropdown .lang-name{flex:1;min-width:0;overflow-wrap:anywhere}
+#languageDropdown .lang-check{flex:0 0 24px;font-size:23px;font-weight:900;color:var(--language-focus);line-height:1;text-align:center}
+#languageDropdown button:focus-visible{outline:2px solid var(--language-focus);outline-offset:-3px}
+@media(hover:hover){
+ #languageDropdown .language-dialog-option:not(.is-current):hover,#languageDropdownClose:hover{background:var(--language-hover)}
+}
+@media(max-width:345px){
+ #languageDropdown{padding:15px;border-radius:19px}
+ #languageDropdown .language-dialog-option{padding-inline:12px;font-size:16px}
+ #languageDropdown .language-dialog-head{gap:8px}
+}
+@media(max-height:520px){
+ #languageDropdown{padding:12px;border-radius:18px}
+ #languageDropdown .language-dialog-head{margin-bottom:10px}
+ #languageDropdown .language-dialog-option{min-height:44px;padding-block:7px}
+ #languageDropdown .language-dialog-options{gap:6px}
+}
 body.light #settingsModal .color-edit-text{color:#172536}
-body.light #languageDropdown .lang-check{color:#127d6e}
-@media(hover:hover){#languageDropdown button:hover{background:rgba(84,174,218,.18)}body.light #languageDropdown button:hover{background:#dcecf9}}
 
 
 /* ===== V5.5.8 · Selector independiente: mes y fechas, seis idiomas ===== */
@@ -18945,7 +18990,7 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
       <b>Idioma</b>
       <small>Tocá para elegir</small>
     </div>
-    <button id="languageCycleBtn" class="language-cycle-btn" type="button" aria-label="Seleccionar idioma" aria-haspopup="menu" aria-expanded="false" data-no-i18n="true">
+    <button id="languageCycleBtn" class="language-cycle-btn" type="button" aria-label="Seleccionar idioma" aria-haspopup="dialog" aria-controls="languageDropdown" aria-expanded="false" data-no-i18n="true">
       <span class="language-globe">🌐</span>
       <strong id="languageCycleLabel">ESPAÑOL</strong>
       <span class="language-rectangle-chevron" aria-hidden="true">›</span>
@@ -20434,13 +20479,24 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
   <div class="update-inner"><div style="font-size:20px">🔄</div><div class="update-copy"><b>Calendario de Turnos 4×4</b><b>Nueva versión disponible</b><span id="updateVersionText"></span></div><button id="updateLaterBtn" class="update-later">Más tarde</button><button id="updateNowBtn" class="update-now">ACTUALIZAR</button></div>
 </div>
 
+<!-- V5.11.27 P2 · Selector de idioma modal, independiente del zoom de Configuración. -->
+<div id="languageDropdownBackdrop" hidden data-no-i18n="true">
+ <section id="languageDropdown" role="dialog" aria-modal="true" aria-labelledby="languageDropdownTitle">
+  <div class="language-dialog-head">
+   <h2 id="languageDropdownTitle">Seleccionar idioma</h2>
+   <button id="languageDropdownClose" type="button" aria-label="Cerrar selector"><span aria-hidden="true">×</span></button>
+  </div>
+  <div id="languageDropdownOptions" class="language-dialog-options"></div>
+ </section>
+</div>
+
 <script>
 (() => {
 'use strict';
 
 const CURRENT_VERSION='5.11.27';
-const CURRENT_BUILD='5.11.27-cierre-extras-diciembre-prueba1'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=1; // Secuencia creciente de compilaciones dentro de la versión actual.
+const CURRENT_BUILD='5.11.27-selector-idioma-prueba2'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=2; // Secuencia creciente de compilaciones dentro de la versión actual.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -21218,46 +21274,79 @@ function applyLanguage(lang,{persist=true,rerender=true}={}){
  scheduleViewportLayout();
 }
 
-/* V5.5.6: Selector de idiomas sin reinicio ni entrada del teclado */
-const LANGUAGE_DROPDOWN_CHOICES=[['es','ES','Español','🇦🇷','Argentina'],['en','EN','English','🇺🇸','United States'],['pt','PT','Português','🇧🇷','Brasil'],['fr','FR','Français','🇫🇷','France'],['de','DE','Deutsch','🇩🇪','Deutschland'],['it','IT','Italiano','🇮🇹','Italia']];
-let languageDropdownOpen=false;
-function hideLanguageDropdown(){
- languageDropdownOpen=false;
- document.getElementById('languageDropdown')?.classList.remove('open');
- document.getElementById('languageDropdownBackdrop')?.classList.remove('open');
- document.getElementById('languageCycleBtn')?.setAttribute('aria-expanded','false');
+/* V5.11.27 P2: selector modal de idiomas, sin reinicio ni cambio en la configuración guardada. */
+const LANGUAGE_DROPDOWN_CHOICES=[['es','Español','🇦🇷'],['en','English','🇬🇧'],['pt','Português','🇧🇷'],['fr','Français','🇫🇷'],['de','Deutsch','🇩🇪'],['it','Italiano','🇮🇹']];
+const LANGUAGE_DIALOG_LABELS={
+ es:['Seleccionar idioma','Cerrar selector'],en:['Select language','Close language selector'],
+ pt:['Selecionar idioma','Fechar seletor'],fr:['Choisir la langue','Fermer le sélecteur'],
+ de:['Sprache auswählen','Sprachauswahl schließen'],it:['Seleziona lingua','Chiudi selettore']
+};
+let languageDropdownOpen=false,languageDropdownClosing=false;
+function hideLanguageDropdown(restoreFocus=true){
+ const wasOpen=languageDropdownOpen;
+ languageDropdownOpen=false;languageDropdownClosing=false;
+ const backdrop=document.getElementById('languageDropdownBackdrop');
+ backdrop.classList.remove('open');backdrop.hidden=true;
+ const settings=document.getElementById('settingsModal');
+ settings.inert=false;
+ const btn=document.getElementById('languageCycleBtn');
+ btn.setAttribute('aria-expanded','false');
+ if(wasOpen&&restoreFocus&&settings.classList.contains('open'))btn.focus({preventScroll:true});
+}
+function dismissLanguageDropdown(){
+ if(!languageDropdownOpen||languageDropdownClosing)return;
+ if(currentAppView()==='language'){
+  languageDropdownClosing=true;
+  returnFromAppView();
+ }else hideLanguageDropdown();
 }
 function openLanguageDropdown(){
- const menu=document.getElementById('languageDropdown'),btn=document.getElementById('languageCycleBtn');
- if(!menu||!btn)return;
- menu.replaceChildren();
- for(const [code,short,name,flag,country] of LANGUAGE_DROPDOWN_CHOICES){
-  const option=document.createElement('button');option.type='button';
-  option.setAttribute('role','menuitemradio');option.setAttribute('aria-checked',String(code===appLanguage));
+ const backdrop=document.getElementById('languageDropdownBackdrop'),list=document.getElementById('languageDropdownOptions');
+ const btn=document.getElementById('languageCycleBtn'),close=document.getElementById('languageDropdownClose');
+ if(!backdrop||!list||!btn||!close)return;
+ const [title,closeLabel]=LANGUAGE_DIALOG_LABELS[appLanguage]||LANGUAGE_DIALOG_LABELS.es;
+ document.getElementById('languageDropdownTitle').textContent=title;
+ close.setAttribute('aria-label',closeLabel);
+ list.replaceChildren();
+ for(const [code,name,flag] of LANGUAGE_DROPDOWN_CHOICES){
+  const option=document.createElement('button');option.type='button';option.className='language-dialog-option';
+  option.lang=code;option.setAttribute('aria-pressed',String(code===appLanguage));
   if(code===appLanguage)option.classList.add('is-current');
-  option.setAttribute('aria-label',name+' ('+country+')');
   const flagEl=document.createElement('span');flagEl.className='lang-flag';flagEl.textContent=flag;flagEl.setAttribute('aria-hidden','true');
-  const langCode=document.createElement('span');langCode.className='lang-code';langCode.textContent=short;
   const label=document.createElement('span');label.className='lang-name';label.textContent=name;
-  const check=document.createElement('span');check.className='lang-check';check.textContent=code===appLanguage?'✓':'›';
-  option.append(flagEl,langCode,label,check);
-  option.onclick=()=>{hideLanguageDropdown();if(code!==appLanguage){applyLanguage(code,{persist:true,rerender:true});vibrate(12);}};
-  menu.append(option);
+  const check=document.createElement('span');check.className='lang-check';check.setAttribute('aria-hidden','true');check.textContent=code===appLanguage?'✓':'';
+  option.append(flagEl,label,check);
+  option.onclick=()=>{
+   if(languageDropdownClosing)return;
+   try{if(code!==appLanguage){applyLanguage(code,{persist:true,rerender:true});vibrate(12);}}
+   finally{dismissLanguageDropdown();}
+  };
+  list.append(option);
  }
- const r=btn.getBoundingClientRect(),vw=window.innerWidth,vh=window.innerHeight;
- menu.style.left=Math.max(10,Math.min(vw-305,r.right-295))+'px';
- menu.style.top=Math.max(8,Math.min(vh-334,r.bottom+5))+'px';
- document.getElementById('languageDropdownBackdrop')?.classList.add('open');
- menu.classList.add('open');btn.setAttribute('aria-expanded','true');
- languageDropdownOpen=true;
+ backdrop.hidden=false;backdrop.classList.add('open');
+ document.getElementById('settingsModal').inert=true;
+ btn.setAttribute('aria-expanded','true');
+ languageDropdownOpen=true;languageDropdownClosing=false;
+ list.scrollTop=0;close.focus({preventScroll:true});
 }
 function cycleLanguage(){
- if(languageDropdownOpen)hideLanguageDropdown();else openLanguageDropdown();
+ if(languageDropdownOpen){dismissLanguageDropdown();return;}
+ rememberAppView('language');
+ openLanguageDropdown();
 }
-document.getElementById('languageDropdownBackdrop')?.addEventListener('click',hideLanguageDropdown);
-document.addEventListener('keydown',e=>{if(languageDropdownOpen&&e.key==='Escape'){hideLanguageDropdown();e.preventDefault()}});
-window.addEventListener('resize',()=>{if(languageDropdownOpen)hideLanguageDropdown()},{passive:true});
-window.addEventListener('popstate',()=>{if(languageDropdownOpen)hideLanguageDropdown()});
+document.getElementById('languageDropdownBackdrop').addEventListener('click',e=>{
+ if(e.target===e.currentTarget)dismissLanguageDropdown();
+});
+document.getElementById('languageDropdownClose').addEventListener('click',dismissLanguageDropdown);
+document.addEventListener('keydown',e=>{
+ if(!languageDropdownOpen)return;
+ if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();dismissLanguageDropdown();return;}
+ if(e.key==='Tab'){
+  const controls=Array.from(document.querySelectorAll('#languageDropdown button')),first=controls[0],last=controls[controls.length-1];
+  if(e.shiftKey&&(document.activeElement===first||!controls.includes(document.activeElement))){e.preventDefault();last.focus();}
+  else if(!e.shiftKey&&(document.activeElement===last||!controls.includes(document.activeElement))){e.preventDefault();first.focus();}
+ }
+},true);
 
 const nativeAlert=window.alert.bind(window);
 const nativeConfirm=window.confirm.bind(window);
@@ -25317,6 +25406,7 @@ function rememberAppView(view){
 }
 
 function closeAppNavigationViews(){
+ if(languageDropdownOpen)hideLanguageDropdown(false);
  if(!$('#thirdVacCoverageLayer').hidden)closeCoverageEditor();
  
 
@@ -25360,14 +25450,20 @@ function openModalWithoutHistory(id){
 }
 
 function showAppViewFromHistory(view){
+ // Android Atrás / cierre del selector: conservar Configuración tal como estaba.
+ if(view==='settings'&&languageDropdownOpen&&$('#settingsModal').classList.contains('open')){
+  hideLanguageDropdown();
+  return;
+ }
  appHistoryApplying=true;
  closeAppNavigationViews();
 
- if(view==='settings'){
+ if(view==='settings'||view==='language'){
   updateColorSettingsUI();
   
   syncPlantUI();
   openModalWithoutHistory('settingsModal');
+  if(view==='language')openLanguageDropdown();
  }
  else if(view==='plant'){
   syncPlantUI();
@@ -27168,7 +27264,7 @@ try{
   history.replaceState(history.state,'',startupURL.href);
  }
 }catch{}
-if(!history.state?.[APP_NAV_STATE_KEY]){
+if(!history.state?.[APP_NAV_STATE_KEY]||currentAppView()==='language'){
  history.replaceState({...history.state,[APP_NAV_STATE_KEY]:'main'},'',location.href);
 }
 loadSettings();loadVacationColor();loadVacationVisibility();syncPlantUI();updateWorkdayNewState();syncTurnPulseText();syncTurn5PulseText();ensurePersistentTurnPulses();updateThemeButton();$('#versionLabel').textContent=CURRENT_VERSION;if($('#copyrightVersionLabel'))$('#copyrightVersionLabel').textContent=CURRENT_VERSION;renderAll();scheduleCycleBoundaryRefresh();renderBackupStatus();applyLanguage(appLanguage,{persist:false,rerender:false});initSplash();i18nObserver.observe(document.body,{subtree:true,childList:true,characterData:true});fitMainCalendarViewport();keepDetailBelowInitialFold();setTimeout(()=>{ensurePersistentTurnPulses();fitMainCalendarViewport();keepDetailBelowInitialFold()},260);setTimeout(()=>{ensurePersistentTurnPulses();fitMainCalendarViewport();keepDetailBelowInitialFold()},700);checkUpdate();checkReminders();
@@ -30107,8 +30203,7 @@ body.light .agenda-time-actions #agendaTimeClear { color:#9c4338; }
   <div id="appSelectList" class="app-select-list"></div>
 </section>
 
-<div id="languageDropdownBackdrop" aria-hidden="true" data-no-i18n="true"></div>
-<div id="languageDropdown" role="menu" aria-label="Idiomas" data-no-i18n="true"></div>
+
 
 <script>
 /* ===== V5.8.5 · CONTROLES UNIFICADOS · SELECTORES PROPIOS ===== */
@@ -31181,22 +31276,6 @@ body:not(.light):not(.dark-blue) #settingsModal #languageCycleBtn[aria-expanded=
  border-color:rgba(66,214,176,.52)!important;
  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 2px rgba(66,214,176,.10)!important;
 }
-/* El menu de idiomas vive fuera del modal: no hereda su paleta grafito. */
-body:not(.light):not(.dark-blue) #languageDropdown{
- background:linear-gradient(180deg,#252d37,#161c24);
- color:var(--text);
- border-color:rgba(167,181,198,.32);
- box-shadow:0 12px 32px rgba(0,0,0,.48);
-}
-body:not(.light):not(.dark-blue) #languageDropdown button.is-current{
- background:rgba(66,214,176,.13);
- border-color:rgba(66,214,176,.36);
-}
-body:not(.light):not(.dark-blue) #languageDropdown .lang-check{color:#59e4c2;}
-@media(hover:hover){
- body:not(.light):not(.dark-blue) #languageDropdown button:not(.is-current):hover{background:rgba(167,181,198,.12);}
-}
-body:not(.light):not(.dark-blue) #languageDropdown button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;}
 </style>
 
 
