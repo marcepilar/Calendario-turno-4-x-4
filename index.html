@@ -20495,8 +20495,8 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 'use strict';
 
 const CURRENT_VERSION='5.11.27';
-const CURRENT_BUILD='5.11.27-selector-idioma-prueba2'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=2; // Secuencia creciente de compilaciones dentro de la versión actual.
+const CURRENT_BUILD='5.11.27-registro-idiomas-prueba3'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=3; // Secuencia creciente de compilaciones dentro de la versión actual.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -21250,6 +21250,7 @@ function applyLanguage(lang,{persist=true,rerender=true}={}){
   renderAll();
   renderYearIfOpen();
   renderStatsIfOpen();
+  if(document.getElementById('worklogStatsDetailModal')?.classList.contains('open'))renderWorklogStatsDetail(worklogStatsDetailMode);
   if(document.querySelector('#agendaSheet')?.classList.contains('open'))renderAgenda();
   if(document.querySelector('#vacationModal')?.classList.contains('open'))renderVacationList();
   if(document.querySelector('#workdayModal')?.classList.contains('open'))renderWorkdaySavedList();
@@ -23508,10 +23509,11 @@ function renderWorklogStatsDetail(mode){
  const overtimePeriodLabel=overtimePayrollPeriodLabel(viewYear,viewMonth);
  const holidayPeriodLabel=overtimePayrollPeriodLabel(viewYear,viewMonth,false);
  const periodLabel=mode==='overtime'?overtimePeriodLabel:mode==='holidays'?holidayPeriodLabel:calendarPeriodLabel;
+ $('#worklogStatsDetailMetricLabel').removeAttribute('data-no-i18n');
  const titleIcon=$('#worklogStatsHeadIcon');
  const titleText=$('#worklogStatsDetailTitleText');
 
- $('#worklogStatsDetailSubtitle').textContent=`${scheduleName(turn)} · ${(mode==='overtime'||mode==='holidays')?'Período ':''}${periodLabel}`;
+ $('#worklogStatsDetailSubtitle').textContent=`${scheduleName(turn)} · ${(mode==='overtime'||mode==='holidays')?tr('Período')+' ':''}${periodLabel}`;
  $('#worklogStatsDetailTurn').textContent=scheduleName(turn);
  $('#worklogStatsDetailPeriod').textContent=periodLabel;
 
@@ -23581,7 +23583,7 @@ function renderWorklogStatsDetail(mode){
      </div>
      <div class="worklog-stat-row-actions">
        <span class="worklog-stat-row-value">${work} d</span>
-       <button type="button" class="worklog-stat-delete" data-license-stat-delete="${escapeHtml(l.id)}">ELIMINAR</button>
+       <button type="button" class="worklog-stat-delete" data-license-stat-delete="${escapeHtml(l.id)}">${tr('ELIMINAR')}</button>
      </div>
     </div>`;
   }).join('');
@@ -23597,17 +23599,26 @@ function renderWorklogStatsDetail(mode){
  const records=mode==='overtime'
   ?overtimeStats.records
   :stats.records.filter(r=>r.workedCode);
- const label=mode==='overtime'?`Horas extra · ${overtimePeriodLabel}`:'Cambios de turno';
+ $('#worklogStatsDetailMetricLabel').setAttribute('data-no-i18n','');
+ const words={
+  es:['h extra','de # h registradas','No hay horas extra registradas en este período','No hay cambios de turno registrados en este mes','Sin nota'],
+  en:['h overtime','of # h logged','No overtime logged for this period','No shift changes logged this month','No note'],
+  pt:['h extras','de # h registradas','Nenhuma hora extra registrada neste período','Nenhuma mudança de turno registrada neste mês','Sem nota'],
+  fr:['h supplémentaires','sur # h enregistrées','Aucune heure supplémentaire enregistrée pour cette période','Aucun changement d’équipe enregistré ce mois-ci','Sans note'],
+  de:['h Mehrarbeit','von # h erfasst','Keine Überstunden in diesem Zeitraum','Keine Schichtwechsel in diesem Monat','Keine Notiz'],
+  it:['h di straordinario','su # h registrate','Nessuno straordinario registrato in questo periodo','Nessun cambio turno registrato questo mese','Nessuna nota']
+ }[appLanguage];
+ const label=mode==='overtime'?`${tr('Horas extra')} · ${overtimePeriodLabel}`:tr('Cambios de turno');
  titleIcon.textContent=mode==='overtime'?'+H':'J';
  titleIcon.classList.remove('license','holiday-period');
- titleText.textContent='Registro laboral';
+ titleText.textContent=tr('Registro laboral');
  $('#worklogStatsDetailMetricLabel').textContent=label;
  $('#worklogStatsDetailMetric').textContent=mode==='overtime'
   ?`${worklogOvertimeText(overtimeStats.overtime)} h`
   :stats.changes;
 
  if(!records.length){
-  list.innerHTML=`<div class="worklog-stats-empty">No hay ${mode==='overtime'?`horas extra registradas entre ${overtimePeriodLabel} inclusive`:'cambios de turno registrados en este mes'}.</div>`;
+  list.innerHTML=`<div class="worklog-stats-empty">${mode==='overtime'?words[2]+' · '+escapeHtml(overtimePeriodLabel):words[3]}.</div>`;
   return;
  }
 
@@ -23618,13 +23629,11 @@ function renderWorklogStatsDetail(mode){
   const iconClass=mode==='overtime'?' overtime':'';
   const icon=mode==='overtime'?'+H':'C';
   const mainText=r.workedCode
-   ?`${worklogChangeModeLabel(r)} · ${worklogChangeCounterpartLabel(r)}: ${worklogCodeLabel(cover)}`
-   :`${codeText(turn,planned)} · Sin cambio`;
+   ?`${worklogChangeModeLabel(r)} · ${worklogChangeCounterpartLabel(r)}: ${translateRuntimeText(worklogCodeLabel(cover))}`
+   :`${codeText(turn,planned)} · ${tr('Sin cambio')}`;
   const detailText=[
    r.workedCode?`${tr('Jornada completa')} 12 h · ${tr('Programado')}: ${codeText(turn,planned)}`:'',
-   r.overtime>0?(mode==='overtime'
-    ?`${worklogOvertimeText(r.periodOvertime??r.overtime)} h extra${r.overtimeCode?` · ${worklogOvertimeTypeLabel(r.overtimeCode)}`:''}${r.splitAcrossPeriod?` · de ${worklogOvertimeText(r.overtimeTotal??r.overtime)} h registradas`:''}`
-    :worklogOvertimeDetailText(r)):'',
+   r.overtime>0?`${worklogOvertimeText(mode==='overtime'?(r.periodOvertime??r.overtime):r.overtime)} ${words[0]}${r.overtimeCode?` · ${worklogOvertimeTypeLabel(r.overtimeCode)}`:''}${mode==='overtime'&&r.splitAcrossPeriod?' · '+words[1].replace('#',worklogOvertimeText(r.overtimeTotal??r.overtime)):''}`:'',
    r.swapDate?`${tr('Intercambio pactado')} · ${tr('Fecha recíproca')}: ${reportPickerFormat('swapDate',r.swapDate)}`:'',
    r.note||''
   ].filter(Boolean).join(' · ');
@@ -23637,12 +23646,12 @@ function renderWorklogStatsDetail(mode){
       <small>${escapeHtml(worklogFullDateFmt.format(d))}</small>
     </div>
     <div class="worklog-stat-row-copy">
-      <b>${escapeHtml(mainText)}</b>
-      <small>${escapeHtml(detailText||'Sin nota')}</small>
+      <b data-no-i18n>${escapeHtml(mainText)}</b>
+      <small data-no-i18n>${escapeHtml(detailText||words[4])}</small>
     </div>
     <div class="worklog-stat-row-actions">
       <span class="worklog-stat-row-value">${mode==='overtime'?`${worklogOvertimeText(r.periodOvertime??r.overtime)} h${r.overtimeCode?` · ${r.overtimeCode}`:''}`:'12 h'}</span>
-      <button type="button" class="worklog-stat-delete" data-worklog-delete="${escapeHtml(r.id)}">ELIMINAR</button>
+      <button type="button" class="worklog-stat-delete" data-worklog-delete="${escapeHtml(r.id)}">${tr('ELIMINAR')}</button>
     </div>
    </div>`;
  }).join('');
