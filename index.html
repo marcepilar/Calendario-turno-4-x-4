@@ -20495,8 +20495,8 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 'use strict';
 
 const CURRENT_VERSION='5.11.27';
-const CURRENT_BUILD='5.11.27-registro-idiomas-prueba3'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=3; // Secuencia creciente de compilaciones dentro de la versión actual.
+const CURRENT_BUILD='5.11.27-feriados-idiomas-prueba4'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=4; // Secuencia creciente de compilaciones dentro de la versión actual.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -22268,6 +22268,85 @@ const HOLIDAY_NAME_I18N={
  }
 };
 
+Object.assign(HOLIDAY_NAME_I18N,{
+ "fr": {
+  "año nuevo": "Jour de l’An",
+  "carnaval": "Carnaval",
+  "puente turístico no laborable": "Pont touristique chômé",
+  "día nacional de la memoria por la verdad y la justicia": "Journée nationale de la mémoire pour la vérité et la justice",
+  "día de la memoria por la verdad y la justicia": "Journée de la mémoire pour la vérité et la justice",
+  "día del veterano y de los caídos en la guerra de malvinas": "Journée des anciens combattants et des morts de la guerre des Malouines",
+  "viernes santo": "Vendredi saint",
+  "día del trabajador": "Fête du Travail",
+  "día de la revolución de mayo": "Révolution de Mai",
+  "paso a la inmortalidad del general martín güemes (17/6)": "Commémoration du général Martín Güemes (17/6)",
+  "paso a la inmortalidad del general don martín miguel de güemes": "Commémoration du général Martín Miguel de Güemes",
+  "paso a la inmortalidad del general manuel belgrano": "Commémoration du général Manuel Belgrano",
+  "día de la independencia": "Fête de l’indépendance",
+  "paso a la inmortalidad del gral. josé de san martín": "Commémoration du général José de San Martín",
+  "paso a la inmortalidad del general josé de san martín": "Commémoration du général José de San Martín",
+  "día del respeto a la diversidad cultural": "Journée du respect de la diversité culturelle",
+  "visita del papa león xiv": "Visite du pape Léon XIV",
+  "día de la soberanía nacional (20/11)": "Journée de la souveraineté nationale (20/11)",
+  "día de la soberanía nacional": "Journée de la souveraineté nationale",
+  "día de la inmaculada concepción de maría": "Immaculée Conception",
+  "navidad": "Noël",
+  "día del metalúrgico": "Journée des métallurgistes"
+ },
+ "de": {
+  "año nuevo": "Neujahr",
+  "carnaval": "Karneval",
+  "puente turístico no laborable": "Arbeitsfreier Brückentag",
+  "día nacional de la memoria por la verdad y la justicia": "Nationaler Gedenktag für Wahrheit und Gerechtigkeit",
+  "día de la memoria por la verdad y la justicia": "Gedenktag für Wahrheit und Gerechtigkeit",
+  "día del veterano y de los caídos en la guerra de malvinas": "Gedenktag für die Veteranen und Gefallenen des Falklandkriegs",
+  "viernes santo": "Karfreitag",
+  "día del trabajador": "Tag der Arbeit",
+  "día de la revolución de mayo": "Mairevolution",
+  "paso a la inmortalidad del general martín güemes (17/6)": "Gedenktag für General Martín Güemes (17.6.)",
+  "paso a la inmortalidad del general don martín miguel de güemes": "Gedenktag für General Martín Miguel de Güemes",
+  "paso a la inmortalidad del general manuel belgrano": "Gedenktag für General Manuel Belgrano",
+  "día de la independencia": "Unabhängigkeitstag",
+  "paso a la inmortalidad del gral. josé de san martín": "Gedenktag für General José de San Martín",
+  "paso a la inmortalidad del general josé de san martín": "Gedenktag für General José de San Martín",
+  "día del respeto a la diversidad cultural": "Tag der Achtung der kulturellen Vielfalt",
+  "visita del papa león xiv": "Besuch von Papst Leo XIV.",
+  "día de la soberanía nacional (20/11)": "Tag der nationalen Souveränität (20.11.)",
+  "día de la soberanía nacional": "Tag der nationalen Souveränität",
+  "día de la inmaculada concepción de maría": "Mariä Empfängnis",
+  "navidad": "Weihnachten",
+  "día del metalúrgico": "Tag der Metallarbeiter"
+ },
+ "it": {
+  "año nuevo": "Capodanno",
+  "carnaval": "Carnevale",
+  "puente turístico no laborable": "Ponte turistico non lavorativo",
+  "día nacional de la memoria por la verdad y la justicia": "Giornata nazionale della memoria per la verità e la giustizia",
+  "día de la memoria por la verdad y la justicia": "Giornata della memoria per la verità e la giustizia",
+  "día del veterano y de los caídos en la guerra de malvinas": "Giornata dei veterani e dei caduti della guerra delle Malvine",
+  "viernes santo": "Venerdì santo",
+  "día del trabajador": "Festa dei lavoratori",
+  "día de la revolución de mayo": "Rivoluzione di maggio",
+  "paso a la inmortalidad del general martín güemes (17/6)": "Commemorazione del generale Martín Güemes (17/6)",
+  "paso a la inmortalidad del general don martín miguel de güemes": "Commemorazione del generale Martín Miguel de Güemes",
+  "paso a la inmortalidad del general manuel belgrano": "Commemorazione del generale Manuel Belgrano",
+  "día de la independencia": "Festa dell’indipendenza",
+  "paso a la inmortalidad del gral. josé de san martín": "Commemorazione del generale José de San Martín",
+  "paso a la inmortalidad del general josé de san martín": "Commemorazione del generale José de San Martín",
+  "día del respeto a la diversidad cultural": "Giornata del rispetto della diversità culturale",
+  "visita del papa león xiv": "Visita di papa Leone XIV",
+  "día de la soberanía nacional (20/11)": "Giornata della sovranità nazionale (20/11)",
+  "día de la soberanía nacional": "Giornata della sovranità nazionale",
+  "día de la inmaculada concepción de maría": "Immacolata Concezione",
+  "navidad": "Natale",
+  "día del metalúrgico": "Giornata dei metalmeccanici"
+ }
+});
+HOLIDAY_NAME_I18N.en['puente turístico no laborable']='Non-working bridge day';
+for(const names of Object.values(HOLIDAY_NAME_I18N)){
+ names['día no laborable con fines turísticos']=names['puente turístico no laborable'];
+ names['puente turístico']=names['puente turístico no laborable'];
+}
 function holidayNameForLanguage(name){
  const raw=String(name||'');
  if(appLanguage==='es'||!raw)return raw;
@@ -22297,6 +22376,12 @@ function holidayTypeForLanguage(typeText){
  }
  if(appLanguage==='es')return raw;
 
+ const types={
+  fr:['Jour férié national','Pont / jour chômé','Jour férié syndical','Toutes les équipes','½ jour férié'],
+  de:['Nationaler Feiertag','Arbeitsfreier Brückentag','Gewerkschaftsfeiertag','Alle Schichten','½ Feiertag'],
+  it:['Festività nazionale','Ponte / giorno non lavorativo','Festività sindacale','Tutti i turni','½ festività']
+ }[appLanguage];
+ if(types)return raw.replace('Feriado nacional',types[0]).replace('Puente / no laborable',types[1]).replace('Feriado gremial',types[2]).replace('Todos los turnos',types[3]).replace('½ feriado',types[4]);
  if(appLanguage==='en'){
   return raw
    .replace('Feriado gremial · Todos los turnos','Union holiday · All shifts')
@@ -23520,16 +23605,24 @@ function renderWorklogStatsDetail(mode){
  const list=$('#worklogStatsDetailList');
 
  if(mode==='holidays'){
+  const [badge,title,metric,inPeriod,segment,excluded,empty]={
+   es:['FER','Feriados del período','Horas de feriado','en período','tramo','no suma','No hay horas de feriado imputables al período'],
+   en:['HOL','Holidays in this period','Holiday hours','in this period','time range','not counted','No holiday hours credited for this period'],
+   pt:['FER','Feriados do período','Horas de feriado','no período','intervalo','não conta','Nenhuma hora de feriado contabilizada no período'],
+   fr:['FÉR','Jours fériés de la période','Heures fériées','sur la période','créneau','non compté','Aucune heure de jour férié comptabilisée pour la période'],
+   de:['FT','Feiertage im Zeitraum','Feiertagsstunden','im Zeitraum','Teilzeitraum','nicht angerechnet','Keine Feiertagsstunden im Zeitraum'],
+   it:['FES','Festività del periodo','Ore festive','nel periodo','fascia','non conteggiato','Nessuna ora festiva conteggiata nel periodo']
+  }[appLanguage];
   const hs=payrollHolidayDetails(turn,viewYear,viewMonth);
-  titleIcon.textContent='FER';
+  titleIcon.textContent=badge;
   titleIcon.classList.remove('license');
   titleIcon.classList.add('holiday-period');
-  titleText.textContent='Feriados del período';
-  $('#worklogStatsDetailMetricLabel').textContent='Horas de feriado';
+  titleText.textContent=title;
+  $('#worklogStatsDetailMetricLabel').textContent=metric;
   $('#worklogStatsDetailMetric').textContent=`${worklogOvertimeText(hs.hours)} h`;
 
   if(!hs.details.length){
-   list.innerHTML=`<div class="worklog-stats-empty">No hay horas de feriado imputables al período ${holidayPeriodLabel}.</div>`;
+   list.innerHTML=`<div class="worklog-stats-empty">${empty} ${holidayPeriodLabel}.</div>`;
    return;
   }
 
@@ -23537,14 +23630,14 @@ function renderWorklogStatsDetail(mode){
    const codeLabel=codeText(turn,item.code);
    return `
     <div class="worklog-stat-row holiday-period-row">
-     <span class="worklog-stat-row-icon holiday-period${item.bridge?' bridge':''}">FER</span>
+     <span class="worklog-stat-row-icon holiday-period${item.bridge?' bridge':''}">${badge}</span>
      <div class="worklog-stat-row-date">
        <b>${escapeHtml(cap(worklogDateFmt.format(item.date)))}</b>
        <small>${escapeHtml(worklogFullDateFmt.format(item.date))}</small>
      </div>
-     <div class="worklog-stat-row-copy">
-       <b>${escapeHtml(item.name)}</b>
-       <small>${escapeHtml(item.type)} · ${escapeHtml(codeLabel)} · ${escapeHtml(worklogOvertimeText(item.periodHours))} h en período${item.split?` · tramo ${escapeHtml(item.segmentText)}`:''}${item.bridge?' · no suma':''}</small>
+     <div class="worklog-stat-row-copy" data-no-i18n>
+       <b>${escapeHtml(holidayNameForLanguage(item.name))}</b>
+       <small>${escapeHtml(holidayTypeForLanguage(item.type))} · ${escapeHtml(codeLabel)} · ${escapeHtml(worklogOvertimeText(item.periodHours))} h ${inPeriod}${item.split?` · ${segment} ${escapeHtml(item.segmentText)}`:''}${item.bridge?' · '+excluded:''}</small>
      </div>
      <div class="worklog-stat-row-actions">
        <span class="worklog-stat-row-value">${item.bridge?'0':escapeHtml(worklogOvertimeText(item.creditedHours))} h</span>
