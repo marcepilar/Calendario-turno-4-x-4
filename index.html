@@ -20511,8 +20511,8 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 'use strict';
 
 const CURRENT_VERSION='5.11.27';
-const CURRENT_BUILD='5.11.27-botones-colores-prueba10'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=10; // Secuencia creciente de compilaciones dentro de la versión actual.
+const CURRENT_BUILD='5.11.27-actualizacion-prueba11'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=11; // Secuencia creciente de compilaciones dentro de la versión actual.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -27211,6 +27211,11 @@ let latestVersion=CURRENT_VERSION;
 let latestBuild=CURRENT_BUILD;
 let latestUpdateId='';
 let updateCheckPromise=null;
+let applyingUpdate=false;
+let latestNumber=0;
+function retryMessage(){
+ return ({es:'No se pudo actualizar. Intentá más tarde.',en:'Update failed. Try again later.',pt:'Falha ao atualizar. Tente mais tarde.',fr:'Échec de la mise à jour. Réessayez plus tard.',de:'Update fehlgeschlagen. Später erneut versuchen.',it:'Aggiornamento non riuscito. Riprova più tardi.'})[appLanguage];
+}
 const UPDATE_DISMISS_KEY='turno4x4.updateDismissedVersion';
 /*
  * V5.11.9 Prueba 5: «Más tarde» se conserva entre aperturas.
@@ -27251,6 +27256,7 @@ function compareAppVersions(a,b){
   ni del evento focus, que algunos Android/PWA no emiten al volver de segundo plano.
 */
 async function checkUpdate(){
+ if(applyingUpdate)return;
  if(updateCheckPromise)return updateCheckPromise;
  updateCheckPromise=(async()=>{
   try{
@@ -27263,6 +27269,7 @@ async function checkUpdate(){
     if(!r.ok)return;
     data=await r.json();
    }finally{clearTimeout(timeout);}
+   if(applyingUpdate)return;
    const remote=String(data.version||'').trim();
    const remoteBuild=String(data.build||'').trim();
    if(!/^\d+\.\d+\.\d+$/.test(remote))return;
@@ -27276,6 +27283,7 @@ async function checkUpdate(){
      remoteBuildNumber>CURRENT_BUILD_NUMBER && !!remoteBuild && remoteBuild!==CURRENT_BUILD;
    if(hasNewVersion||hasNewBuild){
     latestVersion=remote;
+    latestNumber=remoteBuildNumber;
     latestBuild=remoteBuild;
     latestUpdateId=remote+'|'+(remoteBuild||'');
     const dismissed=getDismissedUpdateId();
@@ -27330,23 +27338,37 @@ $('#updateLaterBtn').onclick=()=>{
 };
 
 $('#updateNowBtn').onclick=async()=>{
- const b=$('#updateNowBtn');
- b.disabled=true;
- b.textContent='ACTUALIZANDO…';
- $('#updateBanner').classList.remove('show');
- clearDismissedUpdateId();
+ if(applyingUpdate||!latestUpdateId)return;
+ applyingUpdate=true;
+ const btn=$('#updateNowBtn'),label=btn.textContent;
+ btn.disabled=true;
+ btn.textContent='…';
+ $('#updateLaterBtn').disabled=true;
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),12000);
  try{
-  const reg=await navigator.serviceWorker?.getRegistration();
-  if(reg){
-   await reg.update();
-   if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});
-  }
- }catch{}
- // Preservar localStorage y usar navegación con parámetro único para evitar un index obsoleto.
- setTimeout(()=>{
-  const target=`./index.html?update=${Date.now()}&v=${encodeURIComponent(latestVersion||'')}&b=${encodeURIComponent(latestBuild||'')}`;
+  const query=new URLSearchParams({update:String(Date.now()),v:latestVersion,b:latestBuild});
+  const target='./index.html?'+query;
+  const res=await fetch(target,{cache:'no-store',signal:controller.signal});
+  if(!res.ok)throw Error('HTTP');
+  const html=await res.text();
+  if(!html.includes("const CURRENT_VERSION='"+latestVersion+"'")||
+     (latestBuild&&!html.includes("const CURRENT_BUILD='"+latestBuild+"'"))||
+     (Number.isInteger(latestNumber)&&!html.includes('const CURRENT_BUILD_NUMBER='+latestNumber+';'))||
+     !/<\/html>\s*$/i.test(html))throw Error('Incomplete release');
+  // No bloquear la navegación esperando al instalador.
+  navigator.serviceWorker?.getRegistration().then(reg=>reg?.update()).catch(()=>{});
+  setDismissedUpdateId(latestUpdateId);
+  $('#updateBanner').classList.remove('show');
   location.replace(target);
- },900);
+ }catch{
+  $('#updateVersionText').textContent=retryMessage();
+  $('#updateBanner').classList.add('show');
+  btn.disabled=false;
+  btn.textContent=label;
+  $('#updateLaterBtn').disabled=false;
+  applyingUpdate=false;
+ }finally{clearTimeout(timer);}
 };
 
 let belowFoldAnchorWidth=0;
@@ -27500,6 +27522,8 @@ document.addEventListener('dragstart',ev=>{
 try{
  const startupURL=new URL(location.href);
  if(startupURL.searchParams.has('update')){
+  const v=startupURL.searchParams.get('v'),b=startupURL.searchParams.get('b');
+  if(v&&b&&b!==CURRENT_BUILD&&compareAppVersions(v,CURRENT_VERSION)>=0)setDismissedUpdateId(v+'|'+b);
   for(const key of ['update','v','b'])startupURL.searchParams.delete(key);
   history.replaceState(history.state,'',startupURL.href);
  }
@@ -30199,7 +30223,7 @@ module.exports = QRCode;
  refresh();
 })();
 
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js',{updateViaCache:'none'}).catch(()=>{}));
 })();
 </script>
 
