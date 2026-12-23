@@ -17694,7 +17694,7 @@ body.light .third-vac-fields input,body.light .third-vac-fields select{color-sch
   #thirdVacationModal .third-vac-actions button { min-height: 44px; }
 }
 
-/* V5.11.7 PRUEBA 6 — Vista compacta de Vacaciones de terceros.
+/* V5.11.7 PRUEBA 7 — Vista compacta de Vacaciones de terceros.
    Todos los controles esenciales visibles sin scroll en viewport de smartphone típico;
    scroll interno para listas largas y desplazamiento de respaldo ante teclado/pantallas pequeñas. */
 #thirdVacationModal .third-vac-modal-window {
@@ -18873,7 +18873,7 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
           <circle cx="18" cy="18.5" r="2.6"></circle>
         </svg>
       </button>
-      <button id="helpBtn" class="icon-btn help-top-btn" aria-label="Ayuda" title="Ayuda">?<span id="helpWhatsNewBadge" class="help-whatsnew-badge" aria-hidden="true">NUEVO</span></button>
+      <button id="helpBtn" class="icon-btn help-top-btn" aria-label="Ayuda" title="Ayuda">?<span id="helpWhatsNewBadge" data-no-i18n class="help-whatsnew-badge" aria-hidden="true">NUEVO</span></button>
       <button id="settingsBtn" class="icon-btn" aria-label="Configuración" title="Configuración"><svg class="settings-gear-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="display:block;width:1.1em;height:1.1em;max-width:85%;max-height:85%;flex-shrink:0;pointer-events:none"><defs><linearGradient id="settingsGearSilver" x1="0" y1="0" x2="0.7" y2="1"><stop offset="0%" stop-color="#f0f4f8"/><stop offset="30%" stop-color="#cbd5df"/><stop offset="56%" stop-color="#9daab8"/><stop offset="79%" stop-color="#8493a3"/><stop offset="100%" stop-color="#c4ced8"/></linearGradient><linearGradient id="settingsGearBevel" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#f9fbfd"/><stop offset="45%" stop-color="#a4b1bf"/><stop offset="100%" stop-color="#586879"/></linearGradient></defs><path fill-rule="evenodd" fill="url(#settingsGearSilver)" stroke="url(#settingsGearBevel)" stroke-width="0.65" stroke-linejoin="round" d="M8.900 4.517 L10.178 4.108 L10.107 1.266 L13.893 1.266 L13.822 4.108 L15.100 4.517 L16.292 5.131 L18.252 3.071 L20.929 5.748 L18.869 7.708 L19.483 8.900 L19.892 10.178 L22.734 10.107 L22.734 13.893 L19.892 13.822 L19.483 15.100 L18.869 16.292 L20.929 18.252 L18.252 20.929 L16.292 18.869 L15.100 19.483 L13.822 19.892 L13.893 22.734 L10.107 22.734 L10.178 19.892 L8.900 19.483 L7.708 18.869 L5.748 20.929 L3.071 18.252 L5.131 16.292 L4.517 15.100 L4.108 13.822 L1.266 13.893 L1.266 10.107 L4.108 10.178 L4.517 8.900 L5.131 7.708 L3.071 5.748 L5.748 3.071 L7.708 5.131 Z M12 8.2 A3.8 3.8 0 1 0 12 15.8 A3.8 3.8 0 1 0 12 8.2 Z"/><path d="M12 8.2 A3.8 3.8 0 0 1 15.8 12" fill="none" stroke="#5b6b7c" stroke-width="0.35" stroke-linecap="round"/><path d="M15.8 12 A3.8 3.8 0 0 1 12 15.8 A3.8 3.8 0 0 1 8.2 12" fill="none" stroke="#e2eaf1" stroke-width="0.35" stroke-linecap="round"/></svg><i class="update-dot"></i></button>
       <button id="themeBtn" class="icon-btn" aria-label="Cambiar tema">🌙</button>
     </div>
@@ -19270,6 +19270,12 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
       <button type="button" data-help-go="help-ip">Autor</button>
     </div>
 
+    <section id="colorGuide" class="help-whatsnew-guide" data-no-i18n aria-labelledby="colorGuideTitle">
+      <div class="help-whatsnew-heading"><b id="colorGuideTitle" data-guide="1"></b><span id="colorGuideNew" class="help-whatsnew-tag" data-guide="0" hidden></span></div>
+      <p data-guide="2"></p>
+      <div class="color-guide-tiles" aria-hidden="true"><div><b>M</b><small></small></div><div><b>N</b><small></small></div><div><b>F</b><small></small></div></div>
+      <p data-guide="3"></p><p data-guide="4"></p>
+    </section>
     <div class="help-intro">
       <div class="help-intro-logo">4×4</div>
       <div>
@@ -20505,8 +20511,8 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 'use strict';
 
 const CURRENT_VERSION='5.11.27';
-const CURRENT_BUILD='5.11.27-color-texto-prueba5'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=5; // Secuencia creciente de compilaciones dentro de la versión actual.
+const CURRENT_BUILD='5.11.27-ayuda-colores-prueba7'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=7; // Secuencia creciente de compilaciones dentro de la versión actual.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -21247,6 +21253,7 @@ function applyLanguage(lang,{persist=true,rerender=true}={}){
  document.body?.classList.add('notranslate');
  document.title=({en:'4×4 Shift Calendar',pt:'Calendário de Turnos 4×4',fr:'Calendrier des équipes 4×4',de:'4×4 Schichtkalender',it:'Calendario turni 4×4'})[appLanguage]||'Calendario de Turnos 4×4';
  updateLanguageButton();
+ refreshColorGuide();
  if(document.getElementById('helpModal')?.classList.contains('open'))renderHelpNewsHistory();
  if(document.getElementById('reportMonthPick')?.dataset.pickerReady==='yes'){
   reportPickerUpdateButtons();
@@ -21883,7 +21890,7 @@ const inkWords={
  de:['FLÄCHE','TEXT','Textfarbe','Automatisch','Andere Farbe','Geringer Kontrast. Automatik empfohlen.','Abbrechen','Anwenden','Früh','Nacht','Frei','Tagschicht'],
  it:['SFONDO','TESTO','Colore del testo','Automatico','Altro colore','Contrasto basso. Prova la modalità automatica.','Annulla','Applica','Mattina','Notte','Riposo','Diurno']
 };
-const inkKinds=['morning','night','off'],inkDefaults=['#2d2600','#041d2a','#06220d'];
+const inkKinds=['morning','night','off'],inkDefaults=['#000000','#000000','#000000'];
 const inkDialog=$('#inkDialog');
 let inkEditing=null,inkChoice=null;
 function inkRatio(a,b){
@@ -21933,7 +21940,7 @@ for(const hex of ['#000000','#ffffff','#12264a','#64213e','#17623d','#ffda45']){
 }
 for(const k of inkKinds)$('#'+k+'Ink').onclick=()=>{
  inkEditing=k;inkChoice=localStorage.getItem(activeColorStorageKey(k+'.ink'));
- if(inkChoice===null&&$('#'+k+'Color').value!==defaults[k])inkChoice=inkDefaults[inkKinds.indexOf(k)];
+ if(inkChoice===null)inkChoice=inkDefaults[inkKinds.indexOf(k)];
  if(!/^#[a-f0-9]{6}$/i.test(inkChoice))inkChoice=null;
  inkSync();inkDialog.showModal();
 };
@@ -26593,6 +26600,45 @@ $('#shareCopyBtn').onclick=copyShareLink;
    traducciones al bloque I18N correspondiente. NO modificar esta lógica.
    Una versión sin nuevas funciones no necesita agregar entrada y no reabre el aviso.
    Este mecanismo usa una sola clave exclusiva de Ayuda y no altera los demás datos. */
+const colorGuideText={
+ es:['NUEVO','Personalizá tu calendario','En Configuración → Colores, elegí FONDO o TEXTO para cada turno.','El color del texto se aplica al número, la letra y la descripción. El negro es el color inicial.','Mirá los cambios en la vista previa. Si hay poco contraste, elegí Automático y tocá Aplicar.'],
+ en:['NEW','Customize your calendar','In Settings → Colors, choose FILL or TEXT for each shift.','Text color applies to the date, shift letter and description. The default is black.','Check the live preview. If contrast is low, select Automatic and tap Apply.'],
+ pt:['NOVO','Personalize seu calendário','Em Configurações → Cores, escolha FUNDO ou TEXTO para cada turno.','A cor do texto vale para o número, a letra e a descrição. A cor padrão é preta.','Confira a prévia em tempo real. Se houver pouco contraste, escolha Automático e toque em Aplicar.'],
+ fr:['NOUVEAU','Personnalisez votre calendrier','Dans Paramètres → Couleurs, choisissez FOND ou TEXTE pour chaque équipe.','La couleur du texte s’applique au numéro du jour, à la lettre et à la description. Par défaut, le texte est noir.','Consultez l’aperçu en direct. Si le contraste est faible, choisissez Automatique puis Appliquer.'],
+ de:['NEU','Kalender anpassen','Wähle unter Einstellungen → Farben für jede Schicht FLÄCHE oder TEXT.','Die Textfarbe gilt für die Tageszahl, den Buchstaben und die Beschreibung. Die Standardfarbe ist Schwarz.','Prüfe die Vorschau in Echtzeit. Bei geringem Kontrast wähle Automatisch und tippe auf Anwenden.'],
+ it:['NOVITÀ','Personalizza il calendario','In Impostazioni → Colori scegli SFONDO o TESTO per ogni turno.','Il colore del testo vale per il numero, la lettera e la descrizione. Il colore predefinito è il nero.','Controlla l’anteprima in tempo reale. Se il contrasto è basso, scegli Automatico e tocca Applica.']
+};
+const colorGuideVersion='5.11.27';
+for(const [lang,w] of Object.entries(colorGuideText)){
+ if(lang!=='es')Object.assign(I18N[lang],{[colorGuideText.es[1]]:w[1],[colorGuideText.es[2]]:w[2]});
+}
+function refreshColorGuide(){
+ const w=colorGuideText[appLanguage]||colorGuideText.es;
+ const labels=inkWords[appLanguage]||inkWords.es;
+ const card=document.getElementById('colorGuide');
+ card.querySelectorAll('[data-guide]').forEach(el=>el.textContent=w[Number(el.dataset.guide)]);
+ card.querySelectorAll('small').forEach((el,i)=>el.textContent=labels[8+i]);
+ document.getElementById('helpWhatsNewBadge').textContent=w[0];
+}
+let colorReadTimer;
+function checkColorGuide(){
+ if(!document.getElementById("helpModal").classList.contains("open"))return;
+ clearTimeout(colorReadTimer);
+ if(!pendingHelpNews().some(n=>n.version===colorGuideVersion))return;
+ const modal=document.getElementById('helpModal'),card=document.getElementById('colorGuide');
+ const visible=()=>{
+  if(document.hidden||!modal.classList.contains('open'))return false;
+  const r=card.getBoundingClientRect(),box=modal.querySelector('.help-modal-window').getBoundingClientRect();
+  const h=Math.min(box.bottom,r.bottom,innerHeight)-Math.max(box.top,r.top,0);
+  return r.height>0&&h>=.65*Math.min(r.height,box.height,innerHeight);
+ };
+ if(visible())colorReadTimer=setTimeout(()=>{
+  if(!visible())return;
+  markHelpNewsRead();
+  renderHelpNewsHistory();
+ },750);
+}
+
 const HELP_NEWS_STORAGE_KEY='turno4x4.helpLastReadNewsVersion.v1';
 const HELP_LEGACY_583_SEEN_KEY='turno4x4.helpWhatsNewSeen.v5.8.3';
 const HELP_NEWS=[
@@ -26601,7 +26647,8 @@ const HELP_NEWS=[
  {version:'5.11.7',title:'Vacaciones de terceros',description:'Nueva función: registrá vacaciones de compañeros T1 a T5, elegí colores y asigná cobertura con personal interno o empresas tercerizadas, sin cambiar los turnos del calendario.'},
  {version:'5.11.7.1',title:'Vacaciones de terceros: cómo se usa',description:'En Configuración, elegí el turno T1–T5 y las fechas, guardá el período y asigná la cobertura interna o tercerizada cuando corresponda.'},
  {version:'5.11.8',title:'Compartir vacaciones entre teléfonos',description:'Ahora podés generar un archivo con vacaciones de terceros, coberturas y colores e importarlo en otro teléfono sin borrar sus registros.'},
- {version:'5.11.18',title:"Compartir vacaciones mediante QR",description:"Generá y escaneá códigos QR entre teléfonos para transferir vacaciones de terceros, coberturas y colores opcionales. Revisá el resumen antes de confirmar."}
+ {version:'5.11.18',title:"Compartir vacaciones mediante QR",description:"Generá y escaneá códigos QR entre teléfonos para transferir vacaciones de terceros, coberturas y colores opcionales. Revisá el resumen antes de confirmar."},
+ {version:colorGuideVersion,title:colorGuideText.es[1],description:colorGuideText.es[2]}
 ];
 function compareHelpNewsVersion(a,b){
  const aa=String(a||'0').split('.').map(v=>Number(v)||0);
@@ -26629,10 +26676,10 @@ function syncHelpWhatsNewBadge(){
  const hasPending=pendingHelpNews().length>0;
  const badge=document.getElementById('helpWhatsNewBadge');
  if(badge)badge.hidden=!hasPending;
- // Las etiquetas destacadas de Ayuda eran estáticas y seguían mostrando NUEVO
- // incluso después de marcar las novedades como leídas.
- document.querySelectorAll('#helpModal .help-third-vac-new-tag, #helpModal .help-third-vac-inline-new, #helpModal .help-whatsnew-tag')
-  .forEach(tag=>{tag.hidden=!hasPending;});
+ const pending=new Set(pendingHelpNews().map(n=>n.version));
+ document.getElementById('colorGuideNew').hidden=!pending.has(colorGuideVersion);
+ document.querySelectorAll('#helpModal .help-third-vac-new-tag,#helpModal .help-third-vac-inline-new').forEach(tag=>tag.hidden=!pending.has('5.11.7'));
+ document.querySelectorAll('#helpWhatsNewGuide .help-whatsnew-tag').forEach(tag=>tag.hidden=!pending.has('5.8.3'));
 }
 function renderHelpNewsHistory(){
  const root=document.getElementById('helpNewsEntries');
@@ -26658,10 +26705,14 @@ function markHelpNewsRead(){
  try{localStorage.setItem(HELP_NEWS_STORAGE_KEY,latest.version);}catch{}
  syncHelpWhatsNewBadge();
 }
+refreshColorGuide();
 syncHelpWhatsNewBadge();
+$('#helpModal .help-modal-window').addEventListener('scroll',checkColorGuide,{passive:true});
+document.addEventListener('visibilitychange',checkColorGuide);
+if(typeof IntersectionObserver==='function')new IntersectionObserver(checkColorGuide,{threshold:[0,.65,1]}).observe($('#colorGuide'));
 helpBtn.onclick=()=>{
  $('#helpModal')?.classList.remove('help-author-focus');
- markHelpNewsRead();
+ syncHelpWhatsNewBadge();
  renderHelpNewsHistory();
  const nav=$('#helpModal .help-index');
  if(nav)nav.scrollLeft=0; // Reiniciar índice horizontal al abrir Ayuda.
@@ -26673,6 +26724,7 @@ helpBtn.onclick=()=>{
  setTimeout(()=>{
   const modal=$('#helpModal .help-modal-window');
   if(modal)modal.scrollTop=0;
+  checkColorGuide();
  },0);
 };
 settingsBtn.onclick=()=>pushAppView('settings');
@@ -26690,7 +26742,7 @@ calendarViewCommonBtn?.addEventListener('click',()=>setCalendarViewMode('common'
 calendarViewTilesBtn?.addEventListener('click',()=>setCalendarViewMode('tiles'));
 languageCycleBtn?.addEventListener('click',cycleLanguage);
 
-[morningColor,nightColor,offColor].forEach(x=>x.oninput=()=>{const key=activeColorStorageKey(x.id.replace('Color','.ink'));if(localStorage.getItem(key)===null)localStorage.setItem(key,'auto');saveSettings();renderQuickPalette()});
+[morningColor,nightColor,offColor].forEach(x=>x.oninput=()=>{saveSettings();renderQuickPalette()});
 codeSize.oninput=()=>{codeSizeValue.textContent=`${codeSize.value} px`;saveSettings()};
 dayNumberSize.oninput=()=>{dayNumberSizeValue.textContent=`${dayNumberSize.value} px`;saveSettings()};
 showLabels.onchange=saveSettings;showHolidays.onchange=saveSettings;hapticsToggle.onchange=onHapticsToggleChange;
@@ -31597,5 +31649,18 @@ body:not(.light):not(.dark-blue) #shareModal .share-mini-icon{background:#26313d
 #calendarCard .day.daytime :is(.date,.label,.code),#settingsModal .settings-preview-day.daytime :is(strong,small,.settings-preview-date){color:var(--card-morning)!important;-webkit-text-fill-color:var(--card-morning)!important}
 #calendarCard .day.night :is(.date,.label,.code),#settingsModal .settings-preview-day.night :is(strong,small,.settings-preview-date){color:var(--card-night)!important;-webkit-text-fill-color:var(--card-night)!important}
 #calendarCard .day.off :is(.date,.label,.code),#settingsModal .settings-preview-day.off :is(strong,small,.settings-preview-date){color:var(--card-off)!important;-webkit-text-fill-color:var(--card-off)!important}
+</style><style>
+#calendarCard .day:is(.morning,.night,.off,.daytime) .label,
+#settingsModal .settings-preview-day:is(.morning,.night,.off) small{opacity:1!important}
+</style><style>
+#helpModal #colorGuide{margin:8px 0 10px;padding:12px;flex:none}
+#colorGuide .help-whatsnew-heading{justify-content:space-between}
+#helpModal #colorGuide p{color:var(--text);font-size:12px;line-height:1.4}
+#colorGuide .color-guide-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:9px 0}
+#colorGuide .color-guide-tiles div{background:#ffd84d;color:#000;text-align:center;border-radius:10px;padding:8px 1px}
+#colorGuide .color-guide-tiles div:nth-child(2){background:#27aee4}
+#colorGuide .color-guide-tiles div:last-child{background:#3fbe62}
+#helpModal #colorGuide .color-guide-tiles b,#helpModal #colorGuide .color-guide-tiles small{color:#000;display:block;font-size:18px;font-weight:900;line-height:1.25}
+#helpModal #colorGuide .color-guide-tiles small{font-size:10px}
 </style></body>
 </html>
