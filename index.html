@@ -18969,6 +18969,16 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 </div>
 
 
+<dialog id="inkDialog" data-no-i18n aria-labelledby="inkHeading">
+<h2 id="inkHeading"></h2>
+<div id="inkTile"><i>12</i><b></b><small></small></div>
+<div id="inkSwatches"></div>
+<label><input type="color" id="inkPicker"><span id="inkCustom"></span></label>
+<button id="inkAuto" type="button"></button>
+<div id="inkWarn" role="status"></div>
+<footer><button id="inkBack" type="button"></button><button id="inkApply" type="button"></button></footer>
+</dialog>
+
 <!-- Settings -->
 <div id="settingsModal" class="backdrop"><div class="modal glass settings-modal-window"><div class="settings-fit-content">
   <div class="modal-head"><div><h2><span class="settings-title-gear" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><defs><linearGradient id="settingsGearSilverTitle" x1="0" y1="0" x2="0.7" y2="1"><stop offset="0%" stop-color="#f0f4f8"/><stop offset="30%" stop-color="#cbd5df"/><stop offset="56%" stop-color="#9daab8"/><stop offset="79%" stop-color="#8493a3"/><stop offset="100%" stop-color="#c4ced8"/></linearGradient><linearGradient id="settingsGearBevelTitle" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0%" stop-color="#f9fbfd"/><stop offset="45%" stop-color="#a4b1bf"/><stop offset="100%" stop-color="#586879"/></linearGradient></defs><path fill-rule="evenodd" fill="url(#settingsGearSilverTitle)" stroke="url(#settingsGearBevelTitle)" stroke-width="0.65" stroke-linejoin="round" d="M8.900 4.517 L10.178 4.108 L10.107 1.266 L13.893 1.266 L13.822 4.108 L15.100 4.517 L16.292 5.131 L18.252 3.071 L20.929 5.748 L18.869 7.708 L19.483 8.900 L19.892 10.178 L22.734 10.107 L22.734 13.893 L19.892 13.822 L19.483 15.100 L18.869 16.292 L20.929 18.252 L18.252 20.929 L16.292 18.869 L15.100 19.483 L13.822 19.892 L13.893 22.734 L10.107 22.734 L10.178 19.892 L8.900 19.483 L7.708 18.869 L5.748 20.929 L3.071 18.252 L5.131 16.292 L4.517 15.100 L4.108 13.822 L1.266 13.893 L1.266 10.107 L4.108 10.178 L4.517 8.900 L5.131 7.708 L3.071 5.748 L5.748 3.071 L7.708 5.131 Z M12 8.2 A3.8 3.8 0 1 0 12 15.8 A3.8 3.8 0 1 0 12 8.2 Z"/><path d="M12 8.2 A3.8 3.8 0 0 1 15.8 12" fill="none" stroke="#5b6b7c" stroke-width="0.35" stroke-linecap="round"/><path d="M15.8 12 A3.8 3.8 0 0 1 12 15.8 A3.8 3.8 0 0 1 8.2 12" fill="none" stroke="#e2eaf1" stroke-width="0.35" stroke-linecap="round"/></svg></span><span>Configuración</span></h2><small>Personalizá la aplicación</small></div><button class="close-btn" data-close="settingsModal">×</button></div>
@@ -19012,9 +19022,9 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 
   <div id="colorProfileNote" class="color-profile-note"><b id="colorProfileTitle">Colores · Turnos 1–4</b><span id="colorProfileText">M / N / F</span></div>
   <div class="settings-list">
-    <label id="morningColorRow" class="setting-row color-setting-row"><div><b id="morningColorTitle">Color M — Mañana</b><small id="morningColorNote">06:00 a 18:00</small></div><span class="color-edit-control"><input id="morningColor" class="color-input" type="color" value="#ffd84d" aria-label="Editar color de Mañana"><span class="color-edit-text"><span class="settings-color-label">EDITAR COLOR</span><span class="settings-color-chevron" aria-hidden="true" data-no-i18n>›</span></span></span></label>
-    <label id="nightColorRow" class="setting-row color-setting-row"><div><b>Color N — Noche</b><small>18:00 a 06:00</small></div><span class="color-edit-control"><input id="nightColor" class="color-input" type="color" value="#27aee4" aria-label="Editar color de Noche"><span class="color-edit-text"><span class="settings-color-label">EDITAR COLOR</span><span class="settings-color-chevron" aria-hidden="true" data-no-i18n>›</span></span></span></label>
-    <label id="offColorRow" class="setting-row color-setting-row"><div><b>Color F — Franco</b><small>Día libre</small></div><span class="color-edit-control"><input id="offColor" class="color-input" type="color" value="#3fbe62" aria-label="Editar color de Franco"><span class="color-edit-text"><span class="settings-color-label">EDITAR COLOR</span><span class="settings-color-chevron" aria-hidden="true" data-no-i18n>›</span></span></span></label>
+    <div id="morningColorRow" class="setting-row color-setting-row"><div><b id="morningColorTitle">Color M — Mañana</b><small id="morningColorNote">06:00 a 18:00</small></div><label class="color-edit-control" data-no-i18n><input id="morningColor" class="color-input" type="color" value="#ffd84d" aria-label="Editar color de Mañana"><span>FONDO</span></label><button type="button" data-no-i18n class="color-edit-control" id="morningInk"><i></i><span>TEXTO</span></button></div>
+    <div id="nightColorRow" class="setting-row color-setting-row"><div><b>Color N — Noche</b><small>18:00 a 06:00</small></div><label class="color-edit-control" data-no-i18n><input id="nightColor" class="color-input" type="color" value="#27aee4" aria-label="Editar color de Noche"><span>FONDO</span></label><button type="button" data-no-i18n class="color-edit-control" id="nightInk"><i></i><span>TEXTO</span></button></div>
+    <div id="offColorRow" class="setting-row color-setting-row"><div><b>Color F — Franco</b><small>Día libre</small></div><label class="color-edit-control" data-no-i18n><input id="offColor" class="color-input" type="color" value="#3fbe62" aria-label="Editar color de Franco"><span>FONDO</span></label><button type="button" data-no-i18n class="color-edit-control" id="offInk"><i></i><span>TEXTO</span></button></div>
 
     <div class="setting-row setting-range-row"><div><b>Tamaño M / N / F</b><small>Rango 14 a 24 px</small></div><div class="range-wrap"><input id="codeSize" type="range" min="14" max="24" value="18"><span id="codeSizeValue" class="range-value">18 px</span></div></div>
     <div class="setting-row setting-range-row"><div><b>Tamaño número del día</b><small>Rango 10 a 18 px</small></div><div class="range-wrap"><input id="dayNumberSize" type="range" min="10" max="18" value="10"><span id="dayNumberSizeValue" class="range-value">10 px</span></div></div>
@@ -20495,8 +20505,8 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 'use strict';
 
 const CURRENT_VERSION='5.11.27';
-const CURRENT_BUILD='5.11.27-feriados-idiomas-prueba4'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=4; // Secuencia creciente de compilaciones dentro de la versión actual.
+const CURRENT_BUILD='5.11.27-color-texto-prueba5'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=5; // Secuencia creciente de compilaciones dentro de la versión actual.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -21865,7 +21875,80 @@ function setCalendarViewMode(mode,{persist=true,render=true}={}){
  }
 }
 
+const inkWords={
+ es:['FONDO','TEXTO','Color del texto','Automático','Elegir otro color','Poco contraste. Probá el modo automático.','Cancelar','Aplicar','Mañana','Noche','Franco','Diurno'],
+ en:['FILL','TEXT','Text color','Automatic','Choose another color','Low contrast. Try automatic mode.','Cancel','Apply','Morning','Night','Off','Day shift'],
+ pt:['FUNDO','TEXTO','Cor do texto','Automático','Escolher outra cor','Pouco contraste. Tente o modo automático.','Cancelar','Aplicar','Manhã','Noite','Folga','Diurno'],
+ fr:['FOND','TEXTE','Couleur du texte','Automatique','Autre couleur','Contraste faible. Essayez le mode automatique.','Annuler','Appliquer','Matin','Nuit','Repos','Journée'],
+ de:['FLÄCHE','TEXT','Textfarbe','Automatisch','Andere Farbe','Geringer Kontrast. Automatik empfohlen.','Abbrechen','Anwenden','Früh','Nacht','Frei','Tagschicht'],
+ it:['SFONDO','TESTO','Colore del testo','Automatico','Altro colore','Contrasto basso. Prova la modalità automatica.','Annulla','Applica','Mattina','Notte','Riposo','Diurno']
+};
+const inkKinds=['morning','night','off'],inkDefaults=['#2d2600','#041d2a','#06220d'];
+const inkDialog=$('#inkDialog');
+let inkEditing=null,inkChoice=null;
+function inkRatio(a,b){
+ const lum=c=>c.slice(1).match(/../g).reduce((sum,v,i)=>{
+ const f=parseInt(v,16)/255;
+ return sum+[.2126,.7152,.0722][i]*(f<=.04045?f/12.92:Math.pow((f+.055)/1.055,2.4));
+ },.05);
+ const x=lum(a),y=lum(b);return Math.max(x/y,y/x);
+}
+function inkSync(){
+ const w=inkWords[appLanguage]||inkWords.es;
+ inkKinds.forEach((k,i)=>{
+ const bg=$('#'+k+'Color'),btn=$('#'+k+'Ink'),name=w[i===0&&activeTurnKey()==='T5LV'?11:8+i];
+ const saved=localStorage.getItem(activeColorStorageKey(k+'.ink'));
+ const choice=inkEditing===k?inkChoice:(/^#[a-f0-9]{6}$/i.test(saved)?saved:null);
+ const auto=bg.value===defaults[k]?inkDefaults[i]:inkRatio(bg.value,'#000000')>=inkRatio(bg.value,'#ffffff')?'#000000':'#ffffff';
+ const color=choice||(saved===null&&inkEditing!==k?inkDefaults[i]:auto),low=inkRatio(bg.value,color)<4.5;
+ document.documentElement.style.setProperty('--card-'+k,color);
+ bg.parentNode.querySelector('span').textContent=w[0];
+ bg.setAttribute('aria-label',w[0]+' · '+name);
+ btn.querySelector('span').textContent=w[1];
+ btn.style.setProperty('--sample',color);
+ btn.classList.toggle('inkLow',low);
+ btn.title=w[2]+' · '+name+' · '+(choice||w[3])+(low?' · '+w[5]:'');
+ btn.setAttribute('aria-label',btn.title);
+ if(inkEditing!==k)return;
+ $('#inkHeading').textContent=w[2]+' · '+name;
+ const tile=$('#inkTile');
+ tile.style.background=bg.value;tile.style.color=color;
+ tile.querySelector('b').textContent=i===0&&activeTurnKey()==='T5LV'?'T5':'MNF'[i];
+ tile.querySelector('small').textContent=name;
+ $('#inkWarn').textContent=low?'⚠ '+w[5]:'';
+ $('#inkAuto').textContent=w[3];
+ $('#inkAuto').setAttribute('aria-pressed',String(!choice));
+ $('#inkCustom').textContent=w[4];
+ $('#inkPicker').value=color;
+ $('#inkPicker').setAttribute('aria-label',w[4]);
+ $('#inkBack').textContent=w[6];$('#inkApply').textContent=w[7];
+ for(const b of $('#inkSwatches').children)b.setAttribute('aria-pressed',String(b.dataset.hex===choice));
+ });
+}
+for(const hex of ['#000000','#ffffff','#12264a','#64213e','#17623d','#ffda45']){
+ const b=document.createElement('button');b.type='button';b.dataset.hex=hex;
+ b.style.background=hex;b.setAttribute('aria-label',hex);
+ b.onclick=()=>{inkChoice=hex;inkSync()};
+ $('#inkSwatches').append(b);
+}
+for(const k of inkKinds)$('#'+k+'Ink').onclick=()=>{
+ inkEditing=k;inkChoice=localStorage.getItem(activeColorStorageKey(k+'.ink'));
+ if(inkChoice===null&&$('#'+k+'Color').value!==defaults[k])inkChoice=inkDefaults[inkKinds.indexOf(k)];
+ if(!/^#[a-f0-9]{6}$/i.test(inkChoice))inkChoice=null;
+ inkSync();inkDialog.showModal();
+};
+$('#inkPicker').oninput=$('#inkPicker').onchange=e=>{inkChoice=e.target.value;inkSync()};
+$('#inkAuto').onclick=()=>{inkChoice=null;inkSync()};
+$('#inkBack').onclick=()=>inkDialog.close();
+inkDialog.onclose=()=>{inkEditing=null;inkSync()};
+$('#inkApply').onclick=()=>{
+ const key=activeColorStorageKey(inkEditing+'.ink');
+ if(inkChoice)localStorage.setItem(key,inkChoice);else localStorage.setItem(key,'auto');
+ inkDialog.close();
+};
+
 function updateColorSettingsUI(){
+ inkSync();
  const t5=isTurn5Profile();
  const localize=text=>appLanguage==='es'?String(text):translateRuntimeText(String(text));
 
@@ -22005,6 +22088,7 @@ function updateSettingsRangeVisuals(){
  updateSettingsRangeVisual(dayNumberSize);
 }
 function applySettings(){
+ inkSync();
  document.documentElement.style.setProperty('--morning',morningColor.value);
  document.documentElement.style.setProperty('--night',nightColor.value);
  document.documentElement.style.setProperty('--off',offColor.value);
@@ -26606,11 +26690,12 @@ calendarViewCommonBtn?.addEventListener('click',()=>setCalendarViewMode('common'
 calendarViewTilesBtn?.addEventListener('click',()=>setCalendarViewMode('tiles'));
 languageCycleBtn?.addEventListener('click',cycleLanguage);
 
-[morningColor,nightColor,offColor].forEach(x=>x.oninput=()=>{saveSettings();renderQuickPalette()});
+[morningColor,nightColor,offColor].forEach(x=>x.oninput=()=>{const key=activeColorStorageKey(x.id.replace('Color','.ink'));if(localStorage.getItem(key)===null)localStorage.setItem(key,'auto');saveSettings();renderQuickPalette()});
 codeSize.oninput=()=>{codeSizeValue.textContent=`${codeSize.value} px`;saveSettings()};
 dayNumberSize.oninput=()=>{dayNumberSizeValue.textContent=`${dayNumberSize.value} px`;saveSettings()};
 showLabels.onchange=saveSettings;showHolidays.onchange=saveSettings;hapticsToggle.onchange=onHapticsToggleChange;
 $('#resetSettingsBtn').onclick=()=>{
+ inkKinds.forEach(k=>localStorage.removeItem(activeColorStorageKey(k+'.ink')));
  // RESTAURAR devuelve también el idioma y la planta a sus valores por defecto.
  applyLanguage('es',{persist:true,rerender:false});
  setPlantProfile('ar-pilar',{persist:true});
@@ -31482,5 +31567,35 @@ body:not(.light):not(.dark-blue) #shareModal .share-mini-icon{background:#26313d
 #settingsModal.preview-no-labels .settings-preview-day small{display:none!important;}
 </style>
 
-</body>
+<style>#settingsModal .settings-list .color-setting-row:not(.settings-hidden){display:grid!important;grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,26%))!important;cursor:default}
+#settingsModal .settings-list .color-setting-row.settings-hidden{display:none!important}
+#settingsModal .settings-list .color-setting-row>div{min-width:0!important;width:auto!important}
+#settingsModal .settings-list .color-setting-row b{white-space:normal!important;line-height:1.05!important}
+#settingsModal .settings-list .color-setting-row .color-edit-control{
+ position:relative!important;width:100%!important;min-width:0!important;max-width:none!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;padding:2px!important;box-sizing:border-box;cursor:pointer;color:var(--text);font:850 clamp(8px,2.45vw,11px)/1 system-ui!important;letter-spacing:0!important}
+#settingsModal .settings-list .color-setting-row .color-edit-control span{color:inherit!important;font:inherit!important}
+#settingsModal .settings-list .color-setting-row .color-edit-control input.color-input,#settingsModal .settings-list .color-setting-row .color-edit-control i{
+ display:block!important;min-width:0!important;width:clamp(16px,5.3vw,24px)!important;height:22px!important;padding:0!important;margin:0!important;border:1px solid #8597a9!important;border-radius:5px!important;background:var(--sample,transparent);overflow:hidden;cursor:pointer;box-sizing:border-box}
+#settingsModal .color-edit-control input::-webkit-color-swatch-wrapper{padding:0!important}
+#settingsModal .color-edit-control input::-webkit-color-swatch{border:none!important}
+#settingsModal .color-edit-control.inkLow:after{content:"!";position:absolute;right:-3px;top:-4px;border-radius:50%;background:#ffcb45;color:#231800;width:15px;font:bold 12px/15px system-ui}
+#inkDialog{width:min(330px,94vw);max-height:90dvh;overflow:auto;box-sizing:border-box;margin:auto;padding:17px;border-radius:22px;background:var(--bg2);color:var(--text);border:1px solid var(--line);box-shadow:0 18px 55px #0006}
+#inkDialog::backdrop{background:#020b19aa}
+#inkHeading{font-size:18px;line-height:1.2;margin:0 0 14px}
+#inkTile{position:relative;padding:12px;border-radius:14px;text-align:center;font-weight:900}
+#inkTile i{position:absolute;top:6px;right:10px;font-style:normal}
+#inkTile b{display:block;font-size:28px}
+#inkSwatches,#inkDialog footer{display:flex;gap:7px;margin-top:14px}
+#inkDialog button,#inkDialog label{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font:bold 14px system-ui;min-height:43px;border-radius:12px;color:var(--text);border:1px solid var(--line);background:var(--panel3);cursor:pointer}
+#inkDialog label,#inkAuto{margin-top:10px;width:100%}
+#inkDialog input{width:36px;height:30px;padding:0;border:0}
+#inkDialog #inkSwatches button{min-height:36px;padding:0;border:1px solid #8798aa}
+#inkDialog [aria-pressed=true]{outline:2px solid var(--accent2);outline-offset:2px}
+#inkDialog #inkApply{background:var(--accent);color:#052a29}
+#inkWarn:not(:empty){font-size:13px;font-weight:700;margin-top:12px;padding:8px;background:#ffe3a0;color:#492d00;border-radius:9px}
+#calendarCard .day.morning :is(.date,.label,.code),#settingsModal .settings-preview-day.morning :is(strong,small,.settings-preview-date){color:var(--card-morning)!important;-webkit-text-fill-color:var(--card-morning)!important}
+#calendarCard .day.daytime :is(.date,.label,.code),#settingsModal .settings-preview-day.daytime :is(strong,small,.settings-preview-date){color:var(--card-morning)!important;-webkit-text-fill-color:var(--card-morning)!important}
+#calendarCard .day.night :is(.date,.label,.code),#settingsModal .settings-preview-day.night :is(strong,small,.settings-preview-date){color:var(--card-night)!important;-webkit-text-fill-color:var(--card-night)!important}
+#calendarCard .day.off :is(.date,.label,.code),#settingsModal .settings-preview-day.off :is(strong,small,.settings-preview-date){color:var(--card-off)!important;-webkit-text-fill-color:var(--card-off)!important}
+</style></body>
 </html>

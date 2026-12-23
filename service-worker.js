@@ -1,6 +1,6 @@
-/* Calendario de Turnos 4x4 — V5.11.27 PRUEBA 4 */
+/* Calendario de Turnos 4x4 — V5.11.27 PRUEBA 5 */
 const PREFIX='turnos4x4-';
-const CACHE=PREFIX+'5.11.27-feriados-idiomas-prueba4';
+const CACHE=PREFIX+'5.11.27-color-texto-prueba5';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 const INDEX=new URL('./index.html',self.registration.scope).href;
 
