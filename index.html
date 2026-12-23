@@ -197,10 +197,10 @@ select,.field{width:100%;border:1px solid var(--line);background:var(--panel2);c
 .cycle-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
 .cycle-head b{font-size:12px}.cycle-head span{font-size:10px;color:var(--muted)}
 .cycle-strip{display:grid;grid-template-columns:repeat(16,1fr);gap:3px}
-.cycle-chip{height:25px;border-radius:7px;display:grid;place-items:center;font-size:9px;font-weight:950;opacity:.72;border:1px solid rgba(0,0,0,.08)}
-.cycle-chip.M,.cycle-chip.D{background:var(--morning);color:var(--morning-text)}
-.cycle-chip.N{background:var(--night);color:var(--night-text)}
-.cycle-chip.F{background:var(--off);color:var(--off-text)}
+.cycle-chip{height:25px;border-radius:7px;display:grid;place-items:center;font-size:9px;font-weight:950;opacity:1;border:1px solid rgba(0,0,0,.08)}
+.cycle-chip.M,.cycle-chip.D{background:var(--morning);color:var(--card-morning,#000000);-webkit-text-fill-color:currentColor}
+.cycle-chip.N{background:var(--night);color:var(--card-night,#000000);-webkit-text-fill-color:currentColor}
+.cycle-chip.F{background:var(--off);color:var(--card-off,#000000);-webkit-text-fill-color:currentColor}
 .cycle-chip.current{opacity:1;transform:translateY(-2px);box-shadow:0 4px 11px rgba(0,0,0,.25);outline:1.5px solid #fff}
 body.light .cycle-chip.current{outline-color:#202a37}
 /* V5.11.21 P1: keep the weekly tiles and current outline inside the card. */
@@ -18444,7 +18444,7 @@ body:not(.light).calendar-common-view #calendarCard .day.common-day.today .date{
 #calendarCard .day.today .event-dots{animation:none!important;}
 #shiftLegend {justify-content:center;gap:5px 10px;}
 #shiftLegend .pill {color:var(--text);opacity:.9;white-space:nowrap;gap:4px;}
-.cycle-card .cycle-chip:not(.current) {opacity:.86;}
+
 @media(max-width:620px){
  body:not(.main-t5-active) .controls {padding-top:9px;padding-bottom:9px;margin-bottom:9px;}
  body:not(.main-t5-active) .controls .turn-row {margin-bottom:8px;}
@@ -20511,8 +20511,8 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 'use strict';
 
 const CURRENT_VERSION='5.11.27';
-const CURRENT_BUILD='5.11.27-ayuda-colores-prueba7'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=7; // Secuencia creciente de compilaciones dentro de la versión actual.
+const CURRENT_BUILD='5.11.27-ciclo-colores-prueba8'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=8; // Secuencia creciente de compilaciones dentro de la versión actual.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
