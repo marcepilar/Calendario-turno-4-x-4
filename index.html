@@ -18820,7 +18820,24 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
   scrollbar-width:none;
 }
 </style>
-</head>
+<style>
+#agendaReceipt{position:absolute;bottom:calc(100% + 7px);left:6px;right:6px;max-width:420px;margin:auto;display:flex;align-items:center;gap:11px;padding:11px 14px;border-radius:16px;background:#08342e;color:white;border:1px solid #52e2b9;box-shadow:0 5px 20px #0005;pointer-events:none;opacity:0;text-align:left;line-height:1.28}
+#agendaReceipt.visible{opacity:1}
+#agendaReceipt.failed{background:#471c26;border-color:#ff93a3}
+#agendaReceipt i{display:grid;place-items:center;border-radius:50%;flex:0 0 32px;height:32px;background:#56e4b8;color:#07342b;font:900 21px/1 system-ui}
+#agendaReceipt.failed i{background:#ff93a3;color:#461322}
+#agendaReceipt div{min-width:0}
+#agendaReceipt strong{display:block;color:white;font-size:15px;font-weight:850}
+#agendaReceipt small{display:block;color:#dbfff6;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#agendaReceipt.failed small{color:white;white-space:normal}
+#agendaSheet .agenda-fixed-actions #agendaSaveBtn.confirmed{background:#75f6c6!important;color:#04382a!important;box-shadow:0 0 0 2px #9affa855,0 0 16px #45ffb55c!important;text-shadow:none!important;opacity:1!important}
+#agendaSheet #agendaSaveBtn.confirmed::after{content:none!important}
+#agendaSheet .agenda-item.just-saved{border-color:#2cd6a3!important;box-shadow:inset 0 0 0 1px #2cd6a3!important}
+@media(prefers-reduced-motion:no-preference){
+ #agendaReceipt.visible{animation:receiptIn .22s ease-out}
+ @keyframes receiptIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+}
+</style></head>
 <body class="notranslate">
 
 <!-- V5.11.6 Prueba 2 · Recordatorio mensual de soporte: sin modificar registros de usuario. -->
@@ -20208,6 +20225,7 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 </div>
 
 <div class="agenda-fixed-actions">
+  <div id="agendaReceipt" role="status" aria-live="polite" aria-atomic="true" data-no-i18n><i aria-hidden="true"></i><div><strong></strong><small></small></div></div>
   <button id="agendaClearBtn" class="clear">LIMPIAR</button>
   <button id="agendaSaveBtn" class="save">GUARDAR</button>
 </div>
@@ -20511,8 +20529,8 @@ body.light #workdayModal #workdayPane .workday-section-head > span{color:#83520c
 'use strict';
 
 const CURRENT_VERSION='5.11.27';
-const CURRENT_BUILD='5.11.27-actualizacion-prueba11'; // Identificador interno de compilación. No afecta numeración oficial.
-const CURRENT_BUILD_NUMBER=11; // Secuencia creciente de compilaciones dentro de la versión actual.
+const CURRENT_BUILD='5.11.27-agenda-prueba12'; // Identificador interno de compilación. No afecta numeración oficial.
+const CURRENT_BUILD_NUMBER=12; // Secuencia creciente de compilaciones dentro de la versión actual.
 const APP_SHARE_URL='https://marcepilar.github.io/Calendario-turno-4-x-4/';
 const APP_SHARE_TITLE='Calendario de Turnos 4×4';
 const APP_SHARE_TEXTS={es:'Te comparto Calendario de Turnos 4×4. Podés abrirlo e instalarlo como app en Android o iPhone.',en:'I’m sharing the 4×4 Shift Calendar. You can open it and install it as an app on Android or iPhone.',pt:'Estou compartilhando o Calendário de Turnos 4×4. Você pode abrir e instalar como app no Android ou iPhone.'};
@@ -25504,9 +25522,10 @@ function loadAgendaData(){
  return appDataCache.agenda;
 }
 function saveAgendaData(a){
- appDataCache.agenda=Array.isArray(a)?a:[];
+ const next=Array.isArray(a)?a:[];
+ localStorage.setItem(AGENDA_KEY,JSON.stringify(next));
+ appDataCache.agenda=next;
  clearAgendaQueryCache();
- localStorage.setItem(AGENDA_KEY,JSON.stringify(appDataCache.agenda));
 }
 function normalizedItem(x){return{category:'personal',repeat:'none',turn:activeTurnKey(),...x}}
 function eventOccurs(item,d){
@@ -25539,6 +25558,7 @@ function agendaForDate(d){
 function repeatLabel(r){return({none:'Una vez',daily:'Todos los días',weekly:'Semanal',yearly:'Anual',shiftM:'Todos mis días M',shiftN:'Todos mis días N',shiftD:'Todos mis días T5 FIJO',shiftF:'Todos mis francos'})[r]||'Una vez'}
 function reminderLabel(r){return({none:'Sin recordatorio','0':'A la hora','15':'15 min antes','60':'1 hora antes','1440':'1 día antes'})[String(r)]||'Sin recordatorio'}
 function clearAgendaForm(){
+ resetAgendaReceipt();
  agendaEditingId=null;
  agendaTitleInput.value='';agendaTimeInput.value='';agendaCategoryInput.value='personal';agendaReminderInput.value='none';agendaRepeatInput.value='none';agendaNotesInput.value='';
  $('#agendaSaveBtn').textContent='GUARDAR';
@@ -25555,6 +25575,7 @@ function openAgenda(d){
  if(!appHistoryApplying)rememberAppView('agenda');
 }
 function closeAgenda(){
+ resetAgendaReceipt();
  // iOS: soltar el foco antes de ocultar Agenda evita conservar el teclado y
  // dimensiones del viewport visual luego de cerrar el panel.
  const focused=document.activeElement;
@@ -25741,7 +25762,7 @@ function renderAgenda(){
  if(agendaTodaySummary)agendaTodaySummary.textContent=items.length?`${items.length} evento${items.length===1?'':'s'} en esta fecha`:'Nada agendado para esta fecha';
  if(!items.length)agendaDayList.innerHTML='<div class="agenda-empty">Todavía no hay nada agendado para este día.</div>';
  items.forEach(item=>{
-  const [catName,catColor]=categoryInfo[item.category]||categoryInfo.personal,card=document.createElement('div');card.className='agenda-item';card.style.setProperty('--cat-color',catColor);
+  const [catName,catColor]=categoryInfo[item.category]||categoryInfo.personal,card=document.createElement('div');card.className='agenda-item';card.dataset.eventId=item.id;card.style.setProperty('--cat-color',catColor);
   card.innerHTML=`<div class="agenda-item-top"><div class="agenda-item-title">${escapeHtml(item.title)}</div><div class="agenda-item-time">${item.time||'Todo el día'}</div></div>${item.notes?`<div class="agenda-item-notes">${escapeHtml(item.notes)}</div>`:''}<div class="agenda-item-meta">${catName} · ${repeatLabel(item.repeat)} · 🔔 ${reminderLabel(item.reminder)}</div><div class="agenda-actions"><button data-edit="${item.id}">✏️ Editar</button><button data-gcal="${item.id}" data-gcal-occ="${item._occurrenceDate}">📅 Google Calendar</button><button data-ics="${item.id}" data-occ="${item._occurrenceDate}">⬇ .ICS</button><button class="danger" data-del="${item.id}">🗑 Borrar</button></div>`;
   agendaDayList.appendChild(card);
  });
@@ -25751,15 +25772,63 @@ function renderAgenda(){
  agendaDayList.querySelectorAll('[data-ics]').forEach(b=>b.onclick=()=>downloadICS(b.dataset.ics,b.dataset.occ));
  renderAllAgendaEvents();renderBackupStatus();
 }
+let receiptTimer,receiptCard;
+function resetAgendaReceipt(){
+ clearTimeout(receiptTimer);
+ const box=$('#agendaReceipt'),btn=$('#agendaSaveBtn');
+ box.classList.remove('visible','failed');
+ box.querySelector('strong').textContent=box.querySelector('small').textContent='';
+ receiptCard?.classList.remove('just-saved');
+ receiptCard=null;
+ if(btn.classList.contains('confirmed')){
+  btn.classList.remove('confirmed');
+  btn.removeAttribute('data-no-i18n');
+  btn.textContent=tr('GUARDAR');
+ }
+}
+function showAgendaReceipt(item,editing,failed=false){
+ resetAgendaReceipt();
+ const words=({
+ es:['Evento guardado','Cambios guardados','GUARDADO','No se pudo guardar','Revisá el almacenamiento y volvé a intentar.'],
+ en:['Event saved','Changes saved','SAVED','Could not save','Check your storage and try again.'],
+ pt:['Evento salvo','Alterações salvas','SALVO','Não foi possível salvar','Verifique o armazenamento e tente novamente.'],
+ fr:['Événement enregistré','Modifications enregistrées','ENREGISTRÉ','Échec de l’enregistrement','Vérifiez le stockage et réessayez.'],
+ de:['Termin gespeichert','Änderungen gespeichert','GESPEICHERT','Speichern fehlgeschlagen','Speicher prüfen und erneut versuchen.'],
+ it:['Evento salvato','Modifiche salvate','SALVATO','Salvataggio non riuscito','Controlla lo spazio disponibile e riprova.']
+ })[appLanguage];
+ const box=$('#agendaReceipt'),btn=$('#agendaSaveBtn');
+ box.querySelector('i').textContent=failed?'!':'✓';
+ box.querySelector('strong').textContent=words[failed?3:editing?1:0];
+ box.querySelector('small').textContent=failed?words[4]:item.title;
+ box.classList.toggle('failed',failed);
+ box.classList.add('visible');
+ receiptTimer=setTimeout(resetAgendaReceipt,failed?5500:2500);
+ if(failed)return;
+ btn.setAttribute('data-no-i18n','');
+ btn.textContent='✓ '+words[2];
+ btn.classList.add('confirmed');
+ receiptCard=Array.from(agendaDayList.children).find(card=>card.dataset.eventId===String(item.id));
+ receiptCard?.classList.add('just-saved');
+ vibrate([48,45,65],{force:true});
+}
+agendaSheet.addEventListener('input',resetAgendaReceipt);
 function saveAgenda(){
+ if($('#agendaSaveBtn').classList.contains('confirmed')&&!agendaTitleInput.value.trim())return;
  const title=agendaTitleInput.value.trim();if(!title){agendaTitleInput.focus();return}
  if(agendaReminderInput.value!=='none'&&!agendaTimeInput.value){alert('Para usar un recordatorio elegí también una hora.');agendaTimeInput.focus();return}
- let items=loadAgendaData(),data={title,time:agendaTimeInput.value,category:agendaCategoryInput.value,reminder:agendaReminderInput.value,repeat:agendaRepeatInput.value,notes:agendaNotesInput.value.trim(),date:dateKey(agendaSelectedDate),turn:activeTurnKey()};
- if(agendaEditingId){const i=items.findIndex(x=>x.id===agendaEditingId);if(i>=0)items[i]={...items[i],...data}}
- else items.push({id:'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),createdAt:Date.now(),...data});
- saveAgendaData(items);clearAgendaForm();vibrate(22);renderAgenda();renderCalendar();if(data.reminder!=='none')requestNotificationPermission()
+ const items=loadAgendaData().slice(),data={title,time:agendaTimeInput.value,category:agendaCategoryInput.value,reminder:agendaReminderInput.value,repeat:agendaRepeatInput.value,notes:agendaNotesInput.value.trim(),date:dateKey(agendaSelectedDate),turn:activeTurnKey()};
+ const editing=!!agendaEditingId;
+ const index=editing?items.findIndex(x=>x.id===agendaEditingId):items.length;
+ if(index<0){showAgendaReceipt(data,editing,true);return}
+ const previous=editing?items[index]:{id:'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),createdAt:Date.now()};
+ items[index]={...previous,...data};
+ try{saveAgendaData(items)}catch{showAgendaReceipt(data,editing,true);return}
+ clearAgendaForm();renderAgenda();renderCalendar();
+ showAgendaReceipt(items[index],editing);
+ if(data.reminder!=='none')requestNotificationPermission();
 }
 function editAgenda(id){
+ resetAgendaReceipt();
  const item=loadAgendaData().find(x=>x.id===id);if(!item)return;
  const n=normalizedItem(item);agendaEditingId=id;
  agendaTitleInput.value=n.title||'';agendaTimeInput.value=n.time||'';agendaCategoryInput.value=n.category;agendaReminderInput.value=String(n.reminder||'none');agendaRepeatInput.value=n.repeat;agendaNotesInput.value=n.notes||'';

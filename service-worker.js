@@ -1,6 +1,6 @@
-/* Calendario de Turnos 4x4 — V5.11.27 PRUEBA 11 */
+/* Calendario de Turnos 4x4 — V5.11.27 PRUEBA 12 */
 const PREFIX='turnos4x4-';
-const BUILD='5.11.27-actualizacion-prueba11';
+const BUILD='5.11.27-agenda-prueba12';
 const CACHE=PREFIX+BUILD;
 const ASSETS=['./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 const INDEX=new URL('./index.html',self.registration.scope).href;
